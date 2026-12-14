@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:SG;font-weight:400;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2)}
+@font-face{font-family:SG;font-weight:700;src:url(node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2)}
+@font-face{font-family:PM;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:Serif;src:url(node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2)}
+:root{--menta:#3dffb0;--lima:#e6ff3c;--coral:#ff4f5e;--txt:#effff7;--tinta:#13231d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;width:1920px}
+.s{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:SG;color:var(--txt)}
+.grain::after{content:"";position:absolute;inset:0;background:url(tex/fundo_mapa_granulado.png);mix-blend-mode:screen;opacity:.0}
+.map{background:url(tex/fundo_mapa_granulado.png) center/cover}
+.paper{background:url(tex/fundo_papel.png) center/cover}
+.film{background:url(tex/fundo_filme.png) center/cover}
+/* ---------- palco com refletores ---------- */
+.stage{background:radial-gradient(ellipse at 50% 55%,#0d2a22 0%,#071812 45%,#030a08 100%)}
+.stage .noise{position:absolute;inset:0;background:url(tex/fundo_mapa_granulado.png) center/cover;opacity:.55;mix-blend-mode:lighten}
+.lamp{position:absolute;top:0;width:150px;height:46px}
+.lamp .fx{position:absolute;left:30px;top:0;width:90px;height:26px;background:linear-gradient(#2a3a34,#0f1a16);border-radius:0 0 8px 8px}
+.lamp .lip{position:absolute;left:18px;top:24px;width:114px;height:14px;border-radius:50%;background:radial-gradient(ellipse,#fffbe0 0%,#d9ffe9 40%,#7fffc8 75%,transparent 80%);filter:drop-shadow(0 0 14px #bfffe0)}
+.cone{position:absolute;top:34px;width:620px;height:1050px;background:linear-gradient(180deg,rgba(190,255,225,.26),rgba(120,255,190,.10) 55%,rgba(60,255,170,0) 95%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(10px)}
+.pool{position:absolute;width:640px;height:120px;border-radius:50%;background:radial-gradient(ellipse,rgba(120,255,190,.16),transparent 70%)}
+.title{position:absolute;left:0;right:0;text-align:center;font-family:Anton;font-size:84px;letter-spacing:2px;color:#f3fff9;text-shadow:0 0 18px rgba(61,255,176,.55),0 0 2px #fff}
+.kicker{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:22px;letter-spacing:6px;color:#bfe9d8}
+.card{position:absolute;width:400px;height:300px;border-radius:22px;padding:34px 20px;text-align:center;backdrop-filter:blur(2px)}
+.card.g{background:rgba(8,40,30,.72);border:2px solid var(--menta);box-shadow:0 0 28px rgba(61,255,176,.35),inset 0 0 30px rgba(61,255,176,.08)}
+.card.r{background:rgba(40,12,16,.55);border:2px solid rgba(255,79,94,.55);box-shadow:0 0 22px rgba(255,79,94,.18)}
+.card .lab{font-weight:700;font-size:22px;letter-spacing:3px}
+.card .big{font-family:Anton;font-size:104px;line-height:1.15;margin-top:6px}
+.card .sm{font-size:19px;letter-spacing:2px;opacity:.75;margin-top:2px}
+.pill{display:inline-block;margin-top:16px;padding:8px 18px;border-radius:10px;font-weight:700;font-size:18px;letter-spacing:2px}
+.sub{position:absolute;left:150px;right:150px;bottom:44px;padding:20px 34px;border-radius:14px;background:rgba(4,14,11,.86);border:1px solid rgba(239,255,247,.12);text-align:center;font-weight:700;font-size:34px;line-height:1.3}
+.sub b{color:var(--lima)}
+/* ---------- painel gráfico ---------- */
+.panel{position:absolute;border-radius:26px;background:rgba(6,22,18,.78);border:2px solid rgba(61,255,176,.6);box-shadow:0 0 40px rgba(61,255,176,.25)}
+.tag{position:absolute;padding:10px 26px;border-radius:14px;border:2px solid var(--menta);background:rgba(6,30,23,.9);font-weight:700;letter-spacing:3px;font-size:22px;box-shadow:0 0 18px rgba(61,255,176,.4)}
+.hud{position:absolute;left:150px;top:46px;padding:8px 14px;border:1px solid rgba(239,255,247,.25);border-radius:6px;font-size:15px;letter-spacing:2px;opacity:.8}
+/* ---------- papel ---------- */
+.chap{position:absolute;left:0;right:0;top:150px;text-align:center;font-family:Anton;font-size:92px;color:#1f2a25;letter-spacing:1px;text-shadow:0 1px 0 rgba(255,255,255,.25)}
+.chap span{color:#0b6b47}
+.cut{position:absolute;filter:drop-shadow(6px 10px 10px rgba(0,0,0,.35))}
+.tape{position:absolute;width:150px;height:42px;background:rgba(240,235,210,.7);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.phlabel{font-family:PM;color:#2b2b2b;font-size:30px}
+/* ---------- filme ---------- */
+.huge{position:absolute;left:0;right:0;text-align:center;font-family:Anton;color:#f4f7f3;text-shadow:0 0 30px rgba(255,255,255,.25)}
+.vhs{position:absolute;font-family:SG;font-weight:700;font-size:34px;letter-spacing:3px;color:#e8fff2;text-shadow:2px 0 #ff2a5a,-2px 0 #2affb0}
+/* ---------- neon ---------- */
+.neon{filter:drop-shadow(0 0 6px var(--menta)) drop-shadow(0 0 22px rgba(61,255,176,.7))}
+.serif{position:absolute;font-family:Serif;color:#f6fff9;line-height:1.08}
+/* ---------- foto real ---------- */
+.ph{position:absolute;inset:0;background:linear-gradient(115deg,#2c3a33,#5d6b5f 40%,#a9a58a 70%,#3d463f);filter:blur(18px) saturate(.8);transform:scale(1.1)}
+.phnote{position:absolute;left:40px;top:34px;padding:8px 14px;background:rgba(0,0,0,.55);border:1px dashed #fff;font-size:18px;letter-spacing:1px}
+.sticker{position:absolute;font-family:PM;padding:10px 26px;border-radius:10px;transform:rotate(-6deg);box-shadow:4px 6px 0 rgba(0,0,0,.35)}
+.label{position:absolute;left:24px;bottom:18px;font:700 20px SG;letter-spacing:2px;padding:6px 12px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;z-index:50}
+</style></head><body>
+
+<!-- 1. PALCO COM REFLETORES + MASCOTE (formato Nordsee) -->
+<section class="s stage" id="s1">
+  <div class="noise"></div>
+  <div class="cone" style="left:-40px"></div><div class="cone" style="left:1340px"></div>
+  <div class="pool" style="left:-30px;top:900px"></div><div class="pool" style="left:1310px;top:900px"></div>
+  <div class="lamp" style="left:195px"><div class="fx"></div><div class="lip"></div></div>
+  <div class="lamp" style="left:1575px"><div class="fx"></div><div class="lip"></div></div>
+  <div class="title" style="top:96px">A CAIXA ENCOLHEU</div>
+  <div class="kicker" style="top:206px">MESMA MARCA • MESMA CAIXA</div>
+  <div class="card g" style="left:190px;top:290px"><div class="lab" style="color:var(--menta)">ANOS 80 E 90</div><div class="big">500 g</div><div class="sm">CAIXA AMARELA GAROTO</div><div class="pill" style="background:#0c7a52">CAIXA CHEIA</div></div>
+  <div class="card r" style="left:1330px;top:290px"><div class="lab" style="color:#ff8a94">HOJE</div><div class="big" style="opacity:.9">250 g</div><div class="sm">MESMA CAIXA • MESMA CARA</div><div class="pill" style="background:#7a1a24">−50%</div></div>
+  <svg id="m1" style="position:absolute;left:760px;top:370px" width="400" height="560"></svg>
+  <div class="sub">A Garoto tirou <b>metade do peso</b> da caixa… e torceu pra você não perceber.</div>
+  <div class="label">1 · ANIMAÇÃO ESCURA COM REFLETORES (≈ metade do vídeo)</div>
+</section>
+
+<!-- 2. GRÁFICO ISOMÉTRICO SOBRE MAPA GRANULADO -->
+<section class="s map" id="s2">
+  <div class="hud">GAROTO • PESO DA CAIXA AMARELA &nbsp;|&nbsp; 02/07</div>
+  <div class="tag" style="left:50%;transform:translateX(-50%);top:110px">PESO DA CAIXA AMARELA</div>
+  <div class="panel" style="left:240px;top:210px;width:1440px;height:620px">
+    <svg width="880" height="560" style="position:absolute;left:40px;top:30px" id="iso"></svg>
+    <div style="position:absolute;right:40px;top:70px;width:470px;height:470px;border-radius:20px;border:2px solid rgba(61,255,176,.55);background:rgba(4,18,14,.8);text-align:center;padding-top:40px">
+      <div class="tag" style="position:relative;display:inline-block;font-size:17px;padding:8px 18px">O QUE A KANTAR MEDIU</div>
+      <div style="font-family:Anton;font-size:120px;color:var(--coral);margin-top:14px;text-shadow:0 0 24px rgba(255,79,94,.5)">−19%</div>
+      <div style="font-weight:700;font-size:26px;letter-spacing:2px">CHOCOLATE NOS LARES (VOLUME)</div>
+      <div style="margin:22px 30px 0;padding:12px;border-radius:12px;border:2px solid rgba(255,79,94,.6);background:rgba(60,10,18,.6);font-weight:700;font-size:20px;letter-spacing:1px">1º TRIMESTRE 2025 vs 2024 • FONTE: KANTAR</div>
+    </div>
+  </div>
+  <div class="tag" style="left:50%;transform:translateX(-50%);bottom:110px;font-size:26px;border-color:var(--lima);box-shadow:0 0 18px rgba(230,255,60,.4)">MENOS CHOCOLATE NA MESMA CAIXA</div>
+  <div class="label">2 · GRÁFICO / DADO COM FONTE (fundo de mapa-múndi granulado)</div>
+</section>
+
+<!-- 3. PAPEL: CAPÍTULO DE ERRO -->
+<section class="s paper" id="s3">
+  <div class="chap">ERRO NÚMERO UM: <span>A CAIXA QUE ENCOLHEU</span></div>
+  <div class="cut" style="left:250px;top:420px;width:520px;height:300px;background:#fff7e6;border:3px dashed #888;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-3deg)"><div class="phlabel">recorte PNG<br>logo Garoto<br>(kit de imprensa)</div></div>
+  <svg id="box" class="cut" style="left:1080px;top:380px" width="560" height="420"></svg>
+  <svg class="cut" style="left:820px;top:520px" width="220" height="120" viewBox="0 0 220 120"><path d="M10 60 Q110 20 190 60" stroke="#c0392b" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M168 36 L198 62 L162 80" stroke="#c0392b" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="label">3 · CAPÍTULO EM PAPEL REAL (recortes + ilustração plana)</div>
+</section>
+
+<!-- 4. FILME ANTIGO: NÚMERO GIGANTE -->
+<section class="s film" id="s4">
+  <div class="vhs" style="left:150px;top:110px">▶ PLAY &nbsp; 1929</div>
+  <div class="vhs" style="right:150px;top:110px">VILA VELHA • ES</div>
+  <div class="huge" style="top:250px;font-size:400px;line-height:1">97 ANOS</div>
+  <div class="huge" style="top:720px;font-family:SG;font-weight:700;font-size:44px;letter-spacing:10px;color:#cfe9dc">DE CHOCOLATE CAPIXABA</div>
+  <div class="label">4 · FILME ANTIGO / VHS COM NÚMERO GIGANTE</div>
+</section>
+
+<!-- 5. ÍCONE NEON + TEXTO SERIFADO -->
+<section class="s" id="s5" style="background:#020605">
+  <div style="position:absolute;inset:0;background:url(tex/fundo_mapa_granulado.png) center/cover;opacity:.5"></div>
+  <svg class="neon" style="position:absolute;left:250px;top:250px" width="560" height="580" viewBox="0 0 280 290" fill="none" stroke="#3dffb0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M54 20 H190 q8 22 26 18 q14 20 24 26 V256 q0 14 -14 14 H54 q-14 0 -14 -14 V34 q0 -14 14 -14 z"/><path d="M40 70h200M40 120h200M40 170h200M40 220h200M106 20v250M174 20v250"/>
+    
+  </svg>
+  <div class="serif" style="left:960px;top:300px;font-size:110px">O peso<br>mudou.</div>
+  <div class="serif" style="left:960px;top:560px;font-size:96px;color:#3dffb0">A caixa<br>continua amarela.</div>
+  <div class="label">5 · ÍCONE EM NEON + TEXTO SERIFADO (fundo preto granulado)</div>
+</section>
+
+<!-- 6. TOMA REAL COM TEXTO GRANDE + STICKERS -->
+<section class="s" id="s6">
+  <div class="ph"></div>
+  <div class="phnote">AQUI VAI A TOMADA REAL DO EDITOR (ex.: gôndola de supermercado, fundo desfocado)</div>
+  <div class="huge" style="top:330px;font-size:260px;line-height:1;letter-spacing:4px;text-shadow:0 8px 40px rgba(0,0,0,.6)">R$ 22,99</div>
+  <div class="huge" style="top:620px;font-size:70px;letter-spacing:6px;text-shadow:0 4px 20px rgba(0,0,0,.7)">POR 250 g • QUASE R$ 92 O QUILO</div>
+  <div class="sticker" style="left:1390px;top:170px;background:var(--lima);color:#0b1f17;font-size:54px">PREÇO?!</div>
+  <svg style="position:absolute;left:300px;top:150px;filter:drop-shadow(0 0 14px #fff)" width="190" height="190" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-width="7"/><path d="M33 33 L67 67 M67 33 L33 67" stroke="#ff4f5e" stroke-width="9" stroke-linecap="round"/></svg>
+  <svg style="position:absolute;left:1500px;top:760px;filter:drop-shadow(0 0 12px #fff)" width="260" height="120" viewBox="0 0 260 120"><path d="M10 60 H220" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M180 20 L235 60 L180 100" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="label">6 · TOMADA REAL + TEXTO GIGANTE + X / SETA BRILHANTE / STICKER</div>
+</section>
+
+<!-- 7. FOLHA DA MASCOTE -->
+<section class="s stage" id="s7">
+  <div class="noise"></div>
+  <div class="title" style="top:60px;font-size:70px">FEITINHO • MASCOTE DO BEM FEITO</div>
+  <div class="kicker" style="top:160px">MESMO FORMATO 2D DO REFERENTE • PALETA VERDE DO CANAL</div>
+  <svg id="e1" style="position:absolute;left:70px;top:300px" width="400" height="560"></svg>
+  <svg id="e2" style="position:absolute;left:520px;top:300px" width="400" height="560"></svg>
+  <svg id="e3" style="position:absolute;left:970px;top:300px" width="400" height="560"></svg>
+  <svg id="e4" style="position:absolute;left:1420px;top:300px" width="400" height="560"></svg>
+  <div style="position:absolute;top:900px;left:0;right:0;display:flex;justify-content:space-around;padding:0 70px;font-weight:700;font-size:28px;letter-spacing:3px;color:#cfeee0">
+    <span style="width:400px;text-align:center">DEBOCHADO</span><span style="width:400px;text-align:center">SURPRESO</span><span style="width:400px;text-align:center">DESCONFIADO</span><span style="width:400px;text-align:center">"BEM FEITO!"</span></div>
+  <div class="label">7 · MASCOTE: 4 EXPRESSÕES</div>
+</section>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+function mascot(id,face){
+  const s=document.getElementById(id);
+  s.innerHTML=`<defs>
+   <radialGradient id="bd${id}" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#5dffbf"/><stop offset=".6" stop-color="#1fd68a"/><stop offset="1" stop-color="#0b8a57"/></radialGradient>
+   <filter id="gl${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+   <ellipse cx="200" cy="510" rx="185" ry="175" fill="url(#bd${id})"/>
+   <circle cx="200" cy="215" r="172" fill="#3dffb0" opacity=".55" filter="url(#gl${id})"/>
+   <circle cx="200" cy="215" r="160" fill="#050806" stroke="#3dffb0" stroke-width="9"/>
+   <circle cx="200" cy="215" r="150" fill="none" stroke="#b8ffe0" stroke-width="2" opacity=".5"/>
+   <g stroke="#fff" stroke-width="11" stroke-linecap="round" fill="none">${face}</g>`;
+}
+const F={
+ smirk:`<path d="M120 178 h52"/><path d="M128 205 h36"/><path d="M228 198 q24 -34 48 0"/><path d="M160 268 q50 30 90 -14"/>`,
+ surpr:`<circle cx="148" cy="200" r="18" fill="#fff"/><circle cx="252" cy="200" r="18" fill="#fff"/><path d="M122 152 q26 -18 52 0"/><path d="M226 152 q26 -18 52 0"/><ellipse cx="200" cy="280" rx="22" ry="28"/>`,
+ desconf:`<path d="M118 196 h60"/><path d="M222 196 h60"/><path d="M120 160 l58 18"/><path d="M282 160 l-58 18"/><path d="M164 278 h72"/>`,
+ bem:`<path d="M120 205 q28 -32 56 0"/><path d="M224 205 q28 -32 56 0"/><path d="M140 255 q60 70 120 0 z" fill="#fff"/>`
+};
+mascot('m1',F.smirk);mascot('e1',F.smirk);mascot('e2',F.surpr);mascot('e3',F.desconf);mascot('e4',F.bem);
+// gráfico isométrico (4 colunas)
+(function(){const s=document.getElementById('iso');const vals=[500,400,300,250],lab=['ANOS 90','~2000','2010','HOJE'];
+ let g=`<path d="M60 470 L470 300 L840 430 L430 600 Z" fill="rgba(61,255,176,.06)" stroke="rgba(239,255,247,.35)" stroke-width="2"/>`;
+ vals.forEach((v,i)=>{const x=170+i*160,y=470-i*20,h=v*0.75,w=90,d=45;const last=i==3;
+  const c1=last?'#ff4f5e':'#1fd68a',c2=last?'#b8202f':'#0b8a57',c3=last?'#ff8a94':'#6dffc8';
+  g+=`<path d="M${x} ${y} l${w} ${-d/2} v${-h} l${-w} ${d/2} z" fill="${c2}" opacity=".95"/>
+     <path d="M${x} ${y} l${-w*0.6} ${-d*0.35} v${-h} l${w*0.6} ${d*0.35} z" fill="${c1}" opacity=".9"/>
+     <path d="M${x} ${y-h} l${w} ${-d/2} l${-w*0.6} ${-d*0.35} l${-w} ${d/2} z" fill="${c3}"/>
+     <text x="${x+10}" y="${y-h-50}" fill="#fff" font-family="Anton" font-size="38" text-anchor="middle">${v} g</text>
+     <text x="${x}" y="${y+46}" fill="#cfeee0" font-family="SG" font-weight="700" font-size="22" text-anchor="middle">${lab[i]}</text>`;});
+ s.innerHTML=g;})();
+// ilustração plana: caixa de bombons encolhendo
+(function(){const s=document.getElementById('box');
+ const box=(x,y,w,h,o)=>`<g opacity="${o}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#f2c230" stroke="#3a2a10" stroke-width="5"/><rect x="${x+w*.12}" y="${y+h*.28}" width="${w*.76}" height="${h*.44}" rx="8" fill="#6b3a1e" stroke="#3a2a10" stroke-width="4"/><g fill="#a0612f">${[0,1,2].map(i=>`<circle cx="${x+w*(.3+i*.2)}" cy="${y+h*.5}" r="${h*.1}"/>`).join('')}</g></g>`;
+ s.innerHTML=box(10,40,330,260,1)+box(380,150,165,130,1)+`<text x="175" y="380" font-family="PM" font-size="34" text-anchor="middle" fill="#1f2a25">500 g</text><text x="455" y="320" font-family="PM" font-size="34" text-anchor="middle" fill="#c0392b">250 g</text>`;})();
+</script>
+</body></html>
