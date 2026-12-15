@@ -1,7 +1,7 @@
 import numpy as np, wave, json, subprocess
-from shotlist2 import build
+from shotlist_dor import build
 from engine import split_long, Layer, SubShot
-SR = 48000; DUR = 1087.0
+SR = 48000; DUR = 1123.0
 rng = np.random.default_rng(3)
 def env(n, a=.005, r=.2):
     t = np.arange(n) / SR; e = np.minimum(1, t / a) * np.exp(-t / r); return e
@@ -48,7 +48,7 @@ for s in subs:
             elif L.anim == 'pop': add(t, pop(rng.choice([660, 784, 880, 988]), .12, .16))
             elif L.anim == 'wipe': add(t, whoosh(.5, 1500, 6000, .1))
     h = s.hud or {}
-    for k in ('counter', 'counter2'):
+    for k in ('counter', 'counter2', 'counter_sfx'):
         if k in h:
             t = s.t0 + h[k][2]
             for j in range(5): add(t + j * .07, wood(.14))
@@ -56,11 +56,12 @@ for s in subs:
     if 'title' in h: add(s.t0 + .05, boom(.45))
     if 'lower' in h: add(s.t0 + .3, whoosh(.35, 1000, 6000, .08))
 # assinatura final
-add(1083.42, sting(.38))
+from anchors import find
+add(find('Bem feito', 1110)[0] - .05, sting(.38))
 # cama musical suave (pad) — trilha própria sintetizada
-chords = [(110, 164.8, 220, 261.6), (98, 146.8, 196, 246.9), (87.3, 130.8, 174.6, 220), (82.4, 123.5, 164.8, 207.7)]
+chords = [(73.4, 146.8, 174.6, 220.0), (58.3, 116.5, 174.6, 233.1), (87.3, 130.8, 174.6, 261.6), (65.4, 130.8, 196.0, 261.6)]  # Dm-Bb-F-C (Doritos)
 pad = np.zeros(len(trk), np.float32)
-seg = int(8 * SR)
+seg = int(10 * SR)
 for i in range(0, len(trk), seg):
     ch = chords[(i // seg) % 4]; n = min(seg + SR, len(trk) - i); tt = np.arange(n) / SR
     s = sum(np.sin(2 * np.pi * f * tt + k) * (0.5 if k else 1) for k, f in enumerate(ch))
@@ -68,6 +69,9 @@ for i in range(0, len(trk), seg):
     pad[i:i + n] += s * e
 
 pad = pad / np.abs(pad).max() * .06
+# pulso suave (tique abafado a 96 bpm) — diferencia a cama do Doritos
+beat = int(SR * 60 / 96); tk = np.sin(2 * np.pi * 60 * np.arange(int(.12 * SR)) / SR) * env(int(.12 * SR), .003, .05)
+for i in range(0, len(pad) - len(tk), beat): pad[i:i + len(tk)] += tk * .035
 def wr(name, x):
     x = np.clip(x, -1, 1); y = (x * 32767).astype(np.int16); st = np.stack([y, y], 1)
     w = wave.open(name, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(st.tobytes()); w.close()

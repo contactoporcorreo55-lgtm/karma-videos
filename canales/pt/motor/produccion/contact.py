@@ -1,6 +1,6 @@
 import time, sys
 t=time.time()
-from shotlist2 import build
+from shotlist_dor import build
 from engine import split_long, W, H
 import cv2, numpy as np
 shots=build()

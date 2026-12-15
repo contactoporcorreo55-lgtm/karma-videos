@@ -37,3 +37,18 @@ Antes de construir cada video, leer las últimas 5 fichas. Ningún punto se repi
   - tarjetas de dato con fuente;
   - mapas de Brasil y de África occidental;
   - tarjetas en escenario con reflectores.
+
+### 2026-12-18 · Doritos
+- **Título:** lo decide el usuario (propuesta enviada: "O Brasil parcelou Doritos em 2x… e a PepsiCo teve que pedir desculpas").
+- **Gancho del guion:** foto viral de una etiqueta (R$ 21,99, 2x sem juros) → PepsiCo baja precios en EE. UU. (feb 2026).
+- **Frase de cierre:** callback "parcelou a confiança" + firma del canal.
+- **1. Apertura (distinta a Garoto):** fecha gigante sobre fondo de película con chips cayendo → celular con un post ficticio genérico (sin logo de red social) → etiqueta de precio gigante animada. Nada de HUMANO de calle en los primeros 18 s.
+- **2. Proporción (pedido del usuario, 15-dic):** 35 % material real del editor (79 huecos + 11 recortes PNG) / 65 % Claude (HUMANO, fondos del editor, gráficas, mapas, contadores). Diferencia con Garoto: −24 puntos de material real.
+- **3. Bloques:** gancho 0:00–1:32 · origen (Casa de Fritos, Arch West, Elma de Curitiba) 1:32–3:37 · Erro 1 4:13–5:38 · Erro 2 5:38–7:34 · Erro 3 7:34–9:28 · karma 9:30–12:51 · Brasil 12:51–14:58 · el otro lado 14:58–16:02 · pago del bucle (oct 2026) 16:02–17:42 · adelanto 17:43 · cierre circular.
+- **4. Duración de planos:** primeros 8 min con cortes de ~2,5 s (máx. 3,3 s en lo animado); después 3,5–4,6 s.
+- **5. Capítulos:** Erro 1 = película/negro, Erro 2 = cuadrícula verde, Erro 3 = papel crema; "Aqui começa o karma" = título sobre cuadrícula con glitch.
+- **6. Transiciones:** whip (barrido con desenfoque) en ~1 de cada 3 cortes y glitch RGB en los cambios de época; flash blanco solo en capítulos y números sembrados.
+- **7. Interacción:** comentarios en 7:10 (38 %) con duelo "Doritos ou marca própria" y al final (17:27); suscribirse en 3:37, 10:57 y 18:00.
+- **8. Música:** cama propia Dm–Bb–F–C cada 10 s con pulso suave a 96 bpm (Garoto: Am–G–F–E sin pulso).
+- **9. Gráficas nuevas:** mapa de EE. UU., mapa de Europa (Francia, Italia, Bélgica, España), estante que cambia de dueño (Frito-Lay → marca propia → Takis), línea de tiempo, contadores gigantes (−15 %, 53 trimestres, R$ 103/kg, R$ 452), etiqueta de precio, chips tachados (−5), versus de recortes.
+- **Escenas HUMANO nuevas:** pasillo de salgadinhos, restaurante años 60 (genérico, sin imágenes de Disney), cocina de Curitiba, Wall Street con ticker.

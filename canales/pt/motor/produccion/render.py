@@ -1,5 +1,5 @@
 import sys, time
-from shotlist2 import build
+from shotlist_dor import build
 from engine import split_long, encode
 a, b, out = float(sys.argv[1]), float(sys.argv[2]), sys.argv[3]
 shots = split_long(build())

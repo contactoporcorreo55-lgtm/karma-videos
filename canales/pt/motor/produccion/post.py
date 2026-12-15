@@ -1,5 +1,5 @@
 import csv, subprocess, json, os, numpy as np, cv2
-from shotlist2 import build
+from shotlist_dor import build
 from engine import split_long, SubShot, W, H, FPS
 from scenes import KIND_ES
 shots = build()
@@ -15,7 +15,7 @@ for i, s in enumerate(shots):
     texts = []
     h = s.hud or {}
     for k in ('counter', 'counter2'):
-        if k in h and not callable(h[k][0]): texts.append(f'{h[k][0]} / {h[k][1]}')
+        if k in h and h[k][0] and not callable(h[k][0]): texts.append(f'{h[k][0]} / {h[k][1]}')
     if 'lower' in h: texts.append(f'{h["lower"][0]} / {h["lower"][1]}')
     if 'corner' in h: texts.append(h['corner'][0])
     if 'title' in h: texts.append(h['title'][0].replace('\n', ' '))
@@ -34,9 +34,21 @@ for i, s in enumerate(shots):
 hdr = ['Nº', 'Inicio (mm:ss.cc)', 'Fin', 'Duración (s)', 'Qué va', 'Tipo de plano', 'Material del editor (pista V2)', 'Overlay con transparencia (pista V3, encima del material)', 'Recortes PNG (pista V2, sobre el recuadro punteado)', 'Texto en pantalla (HUD)', 'Narración (PT)']
 with open('out/mapa_de_tiempos.csv', 'w', newline='') as fh:
     c = csv.writer(fh)
-    c.writerow(['MAPA DE TIEMPOS v2 — Bem Feito · Garoto · 18:07 · 30 fps · 1920x1080 · ~60% material real'])
-    c.writerow(['CÓMO ARMAR EN FILMORA: V1 = Bem Feito - Garoto - ANIMACION COMPLETA.mp4 en 00:00 (trae narración, efectos y música). En cada fila "MATERIAL DEL EDITOR" pon tu clip en V2 con el inicio y la duración exactos (tapa el marcador verde). Si hay overlay, ponlo en V3 en el mismo inicio. En los fondos crema/cuadrícula, coloca el RECORTE PNG encima del recuadro punteado que dice su nombre.'])
+    c.writerow(['MAPA DE TIEMPOS — Bem Feito · Doritos (18-dic-2026) · 18:43 · 30 fps · 1920x1080 · ~35% material real del editor / ~65% Claude'])
+    c.writerow(['CÓMO ARMAR EN FILMORA: V1 = Bem Feito - Doritos - ANIMACION COMPLETA.mp4 en 00:00 (trae narración, efectos y música). En cada fila "MATERIAL DEL EDITOR" pon tu clip en V2 con el inicio y la duración exactos (tapa el marcador verde). Si hay overlay, ponlo en V3 en el mismo inicio. En los fondos crema/cuadrícula, coloca el RECORTE PNG encima del recuadro punteado que dice su nombre.'])
     c.writerow([])
     c.writerow(hdr); c.writerows(rows)
 print('rows', len(rows), 'overlays', n_ov)
 json.dump([{'t0': s.t0, 't1': s.t1, 'real': getattr(s, 'real', None)} for s in shots], open('out/shots.json', 'w'))
+
+# guía SRT para Filmora (un subtítulo por plano: qué va)
+def st(t): h=int(t//3600); m=int(t%3600//60); s=t%60; return f"{h:02d}:{m:02d}:{int(s):02d},{int(round((s%1)*1000))%1000:03d}"
+with open('out/GUIA_FILMORA_Doritos.srt','w') as f:
+    k=0
+    for s in shots:
+        real=getattr(s,'real',None)
+        if real: txt=f"V2 ▶ {real[1]}" + ("  +  V3 overlay" if s.screen else "")
+        elif getattr(s,'cuts',None): txt="V2 ▶ RECORTE " + " + ".join(c.replace('RECORTE_','') for c in s.cuts)
+        else: continue
+        k+=1; f.write(f"{k}\n{st(s.t0)} --> {st(s.t1-0.02)}\n{txt}\n\n")
+print('srt',k)

@@ -148,12 +148,11 @@ def bg_home():
     o = '<rect width="1920" height="1080" fill="url(#wall)"/><rect x="0" y="720" width="1920" height="360" fill="url(#floor)"/>'
     o += '<rect x="1240" y="160" width="420" height="360" rx="8" fill="#0a1a2a"/><rect x="1260" y="180" width="380" height="320" fill="#0d2530"/><path d="M1450,180 v320 M1260,340 h380" stroke="#0a1a2a" stroke-width="10"/>'
     o += ''.join(f'<circle cx="{1270+R.uniform(0,360):.0f}" cy="{190+R.uniform(0,300):.0f}" r="2" fill="#fff" opacity=".7"/>' for _ in range(40))
-    # árvore de natal
-    o += '<path d="M300,190 L440,700 L160,700Z" fill="#1f5a43"/><path d="M300,190 L400,520 L200,520Z" fill="#26704f"/><rect x="285" y="700" width="30" height="50" fill="#4a2e1e"/>'
-    o += ''.join(f'<circle cx="{300+R.uniform(-120,120)*((y-190)/510):.0f}" cy="{y}" r="7" fill="{R.choice(["#ff4f5e","#e6ff3c","#3dffb0","#ffffff"])}" filter="url(#glow)"/>' for y in range(240, 690, 22))
-    o += '<path d="M300,170 l10,22 l24,2 l-18,16 l6,24 l-22,-12 l-22,12 l6,-24 l-18,-16 l24,-2z" fill="#e6ff3c" filter="url(#glow)"/>'
+    # sofá + TV
+    o += '<rect x="140" y="560" width="520" height="180" rx="40" fill="#1c3a33"/><rect x="110" y="520" width="580" height="90" rx="40" fill="#24483f"/>'
+    o += '<rect x="250" y="250" width="300" height="190" rx="12" fill="#0b1513" stroke="#3DFFB0" stroke-width="5" filter="url(#glow)"/><rect x="390" y="440" width="20" height="60" fill="#0b1513"/>'
     # mesa
-    o += '<rect x="620" y="760" width="700" height="24" rx="8" fill="#5a3a26"/><path d="M660,784 v120 M1280,784 v120" stroke="#3a2418" stroke-width="16"/>' + ybox(900, 694, 1)
+    o += '<rect x="620" y="760" width="700" height="24" rx="8" fill="#5a3a26"/><path d="M660,784 v120 M1280,784 v120" stroke="#3a2418" stroke-width="16"/>' + '<g transform="translate(960,700) scale(.35)"><path d="M-70,-100 L70,-100 Q80,0 70,100 L-70,100 Q-80,0 -70,-100z" fill="#e8452c"/><path d="M0,-30 L34,30 L-34,30z" fill="#f0a23a"/></g>'
     o += lamp(960, 0, 80) + parts(40, .35)
     return o
 

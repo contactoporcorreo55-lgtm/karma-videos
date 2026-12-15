@@ -303,6 +303,23 @@ class Shot:
         draw_hud(fr, self.hud, lt)
         if self.flash and flash and lt < 0.2:
             a = 1 - lt / 0.2; cv2.addWeighted(np.full_like(fr, 255), a * .85, fr, 1 - a * .85, 0, dst=fr)
+        tr = getattr(self, 'trans', None)
+        if tr and flash and lt < 0.24:
+            k = 1 - lt / 0.24
+            if tr == 'glitch':
+                sh = int(28 * k)
+                b, g, r = cv2.split(fr)
+                fr = cv2.merge([np.roll(b, -sh, axis=1), g, np.roll(r, sh, axis=1)])
+                rng_ = np.random.default_rng(int(lt * 1000))
+                for _ in range(int(10 * k)):
+                    y0 = int(rng_.integers(0, H - 40)); hh = int(rng_.integers(8, 40))
+                    fr[y0:y0 + hh] = np.roll(fr[y0:y0 + hh], int(rng_.integers(-90, 90)), axis=1)
+            elif tr == 'whip':
+                n = int(60 * k) | 1
+                if n > 2:
+                    kern = np.zeros((1, n), np.float32); kern[0, :] = 1.0 / n
+                    fr = cv2.filter2D(fr, -1, kern)
+                    M = np.float32([[1, 0, -220 * k * k], [0, 1, 0]]); fr = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
         return post(fr, fi)
 
 class SubShot:
@@ -315,13 +332,15 @@ class SubShot:
 
 PUNCH = [(1.22, 1.28, (.42, .52), (.44, .52)), (1.28, 1.22, (.58, .5), (.56, .5)), (1.15, 1.2, (.5, .42), (.5, .45)),
          (1.3, 1.36, (.5, .55), (.5, .55)), (1.18, 1.12, (.38, .5), (.42, .5)), (1.25, 1.3, (.62, .45), (.6, .47))]
+DENSE_UNTIL = 0.0
 def split_long(shots, maxd=4.6, target=3.5):
     out = []; k = 0
     for s in shots:
         d = s.t1 - s.t0
-        if d <= maxd or getattr(s, 'real', None) or getattr(s, 'nosplit', False):
+        md, tg = (3.3, 2.5) if s.t0 < DENSE_UNTIL else (maxd, target)
+        if d <= md or getattr(s, 'real', None) or getattr(s, 'nosplit', False):
             out.append(s); continue
-        n = int(math.ceil(d / target)); step = d / n
+        n = int(math.ceil(d / tg)); step = d / n
         s.t1_full = s.t1
         for i in range(n):
             a, b = s.t0 + i * step, s.t0 + (i + 1) * step
