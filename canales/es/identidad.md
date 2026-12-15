@@ -1,6 +1,6 @@
 # Identidad visual y sonora — Ya Les Tocó (ES)
 
-Estado: propuesta del 15-dic-2026 (el usuario eligió el rojo como color principal). Hoja completa: `muestras/Ya_Les_Toco_Estilo.jpg`.
+Estado: **aprobada por el usuario el 15-dic-2026** (rojo principal + paleta de apoyo). No cambia sin avisarle. Hoja completa: `muestras/Ya_Les_Toco_Estilo.jpg`.
 
 ## Paleta (rojo principal + apoyo)
 | Uso | Color |
