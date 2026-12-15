@@ -15,7 +15,7 @@ Hoja visual: `muestras/Ils_lont_cherche_Estilo.jpg`. Plantillas de escenas: `mot
 | `#26D07C` | Verde: dato positivo (+) |
 | `#FF3D7F` | Frambuesa: karma, dato negativo (–), precios, directivos |
 | `#7B5CFF` | Violeta: bloques 3D isométricos |
-| `#3DE0FF` | Cian neón: monitos de línea, letreros neón |
+| `#3DE0FF` | Cian neón: letreros y carteles neón |
 | `#FFE14D` | Limón: resaltados, cifras sobre negro, stickers |
 | `#EDE6D6` | Papel crema (capítulos en papel) |
 | `#05082A` + líneas `#4F7DFF` al 28 % | Cuadrícula azul |
@@ -39,7 +39,7 @@ Hoja visual: `muestras/Ils_lont_cherche_Estilo.jpg`. Plantillas de escenas: `mot
   - letrero abajo a la izquierda con barra azul y punto frambuesa;
   - texto pequeño arriba a la derecha en azul hielo;
   - título de capítulo en League Gothic blanco con brillo azul y subtítulo en Playfair frambuesa.
-- Escenas del formato (plantillas en `motor/escenas_fr.html`): escenario con reflectores + mascota, stickman en París de noche, mapa con líneas azules, paneles 3D isométricos violeta, monitos de línea neón (cian/frambuesa), papel crema con tachado y nota a mano, fondo negro con recortes, cuadrícula azul con ventanas, texto gigante sobre toma real.
+- Escenas del formato (plantillas en `motor/escenas_fr.html`): escenario con reflectores + mascota, stickman en París de noche, mapa con líneas azules, paneles 3D isométricos violeta, personajes 2D (motor HUMANO) frente a un letrero neón cian, papel crema con tachado y nota a mano, fondo negro con recortes, cuadrícula azul con ventanas, texto gigante sobre toma real.
 - Mascota: cabeza negra con aro azul eléctrico, cuerpo azul y bufanda frambuesa.
 - Lo que pone el editor (tomas, fotos, recortes) no se recolorea; todo lo que hace Claude usa esta paleta.
 
@@ -61,3 +61,6 @@ S'ABONNER · COMMENTER · ERREUR NUMÉRO UN / DEUX / TROIS · ILS L'ONT CHERCHÉ
 
 ## Variación (obligatoria)
 La identidad no cambia, pero ningún video se arma igual que el anterior: ficha de variación en `historial.md` antes de cada video (apertura, proporción, orden de bloques, capítulos, transiciones, posiciones de comentar/suscribirse, música y tipos de gráfica).
+
+## Personajes: solo 2D con volumen (regla del usuario, 15-dic)
+Nada de monitos de palitos de línea (figuras hechas solo con trazos). Todos los personajes son los del motor HUMANO 2.0 (cabeza negra, torso con ropa de color, piernas, aro de luz) o la mascota del escenario. Obreros, clientes y ejecutivos también.
