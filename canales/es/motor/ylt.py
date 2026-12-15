@@ -142,3 +142,19 @@ def graph_paper(w=1920, h=1080):
     n = cv2.GaussianBlur(np.random.default_rng(3).normal(0, 1, (h // 8, w // 8)).astype(np.float32), (0, 0), 3)
     n = cv2.resize(n, (w, h)); a *= (1 + .05 * n)[..., None]
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert('RGBA')
+
+# ---------- paleta completa (rojo principal + apoyo) ----------
+PALETA = [
+    ('#120709', 'Noche / escenario'), ('#2A0A12', 'Cielo vino'), ('#1C1416', 'Carbón tarjetas'),
+    ('#FF3448', 'Rojo Tocó (principal)'), ('#C4142A', 'Carmesí profundo'), ('#FFF1E0', 'Texto crema'),
+    ('#27D36A', 'Verde subida +'), ('#1CB5A6', 'Turquesa 3D / rivales'), ('#FFCB2E', 'Mostaza neón / letreros'),
+    ('#7A1022', 'Cuadrícula vino'), ('#F6E7CF', 'Papel cuadriculado'), ('#141414', 'Tinta del papel'),
+]
+TURQ = '#1CB5A6'; MOST = '#FFCB2E'
+
+def iso_bar(x, y, w, h, top, left, right):
+    """Bloque 3D isométrico (base en x,y)."""
+    d = w * .5
+    return (f'<polygon points="{x},{y} {x+w},{y} {x+w},{y-h} {x},{y-h}" fill="{left}"/>'
+            f'<polygon points="{x+w},{y} {x+w+d},{y-d*.55} {x+w+d},{y-h-d*.55} {x+w},{y-h}" fill="{right}"/>'
+            f'<polygon points="{x},{y-h} {x+w},{y-h} {x+w+d},{y-h-d*.55} {x+d},{y-h-d*.55}" fill="{top}"/>')
