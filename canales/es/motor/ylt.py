@@ -1,4 +1,4 @@
-# Motor Ya Les Tocó — formato HUMANO 2.0 recolorido "noche roja" (azul marino + rojo de bolsa)
+# Motor Ya Les Tocó — formato HUMANO 2.0 recolorido en rojo ("rojo tocó": negro cálido + carmesí + crema)
 import math, random, io, subprocess, os
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -7,42 +7,46 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FD = os.path.join(HERE, '..', 'fuentes')
 
 # ---------- paleta ----------
-NAVY = "#0a1128"; NAVY2 = "#141f45"; ROJO = "#ff3448"; ROJO2 = "#c4142a"; VERDE = "#27d36a"
+NAVY = "#0e0507"; NAVY2 = "#2a0a12"; ROJO = "#ff3448"; ROJO2 = "#c4142a"; VERDE = "#27d36a"
 HIELO = "#9fd8ff"; CREMA = "#f6e7cf"; TINTA = "#141414"; TXT = "#f6f1ea"
-AZUL = "#3a7bff"      # sudadera del protagonista (el espectador)
-EJEC = "#e3202f"      # ejecutivos / la marca
-GRISES = ['#2a3150', '#323a5c', '#252c49', '#39416a']
+AZUL = "#f1e3c8"      # sudadera crema del protagonista (el espectador)
+EJEC = "#1c1c22"      # ejecutivos: traje negro con borde rojo
+GRISES = ['#3a2328', '#43282e', '#331f24', '#4a2d33']
 
 src = open(os.path.join(HERE, 'rig_base.py')).read()
 recolor = [
-    ('LEG="#16152a"; HEAD="#0b0a14"; RIM="#ffb27a"; GOLD="#ffc36b"', 'LEG="#10142b"; HEAD="#07091a"; RIM="#ff5466"; GOLD="#ffd2d6"'),
+    ('LEG="#16152a"; HEAD="#0b0a14"; RIM="#ffb27a"; GOLD="#ffc36b"', 'LEG="#1a0a0e"; HEAD="#0a0405"; RIM="#ff5466"; GOLD="#ffd2d6"'),
     ('<stop offset="0" stop-color="#241d3a"/><stop offset=".38" stop-color="#5e4473"/><stop offset=".55" stop-color="#b06d82"/><stop offset=".64" stop-color="#eea06a"/>',
-     '<stop offset="0" stop-color="#070c22"/><stop offset=".38" stop-color="#1a2558"/><stop offset=".55" stop-color="#7a2a55"/><stop offset=".64" stop-color="#ff5a4a"/>'),
+     '<stop offset="0" stop-color="#0c0306"/><stop offset=".38" stop-color="#3a0a14"/><stop offset=".55" stop-color="#8e1524"/><stop offset=".64" stop-color="#ff5340"/>'),
     ('<stop offset="0" stop-color="#120f24"/><stop offset=".6" stop-color="#33244a"/><stop offset="1" stop-color="#5a3552"/>',
-     '<stop offset="0" stop-color="#050818"/><stop offset=".6" stop-color="#111a3d"/><stop offset="1" stop-color="#2a1d44"/>'),
+     '<stop offset="0" stop-color="#070204"/><stop offset=".6" stop-color="#1e070d"/><stop offset="1" stop-color="#3a0c16"/>'),
     ('<stop offset="0" stop-color="#6a4a52"/><stop offset=".35" stop-color="#47333f"/><stop offset="1" stop-color="#211a29"/>',
-     '<stop offset="0" stop-color="#3a3556"/><stop offset=".35" stop-color="#22264a"/><stop offset="1" stop-color="#0b0f24"/>'),
+     '<stop offset="0" stop-color="#4a242b"/><stop offset=".35" stop-color="#2a1218"/><stop offset="1" stop-color="#0d0507"/>'),
     ('<stop offset="0" stop-color="#160f1c"/><stop offset=".7" stop-color="#3a2432"/><stop offset="1" stop-color="#4a2e38"/>',
-     '<stop offset="0" stop-color="#070b1c"/><stop offset=".7" stop-color="#16204a"/><stop offset="1" stop-color="#202a5a"/>'),
+     '<stop offset="0" stop-color="#0a0305"/><stop offset=".7" stop-color="#2a0d14"/><stop offset="1" stop-color="#3a121a"/>'),
     ('<stop offset="0" stop-color="#4a2e36"/><stop offset="1" stop-color="#170f18"/>',
-     '<stop offset="0" stop-color="#1e2752"/><stop offset="1" stop-color="#070a1a"/>'),
+     '<stop offset="0" stop-color="#32121a"/><stop offset="1" stop-color="#0b0305"/>'),
     ('<stop offset="0" stop-color="#fff6dc"/><stop offset=".12" stop-color="#ffe2a8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb070" stop-opacity=".45"/><stop offset="1" stop-color="#ff9060" stop-opacity="0"/>',
      '<stop offset="0" stop-color="#fff0ea"/><stop offset=".12" stop-color="#ffb8a8" stop-opacity=".95"/><stop offset=".35" stop-color="#ff6a5a" stop-opacity=".45"/><stop offset="1" stop-color="#ff3448" stop-opacity="0"/>'),
     ('<stop offset="0" stop-color="#ffe0a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/>',
-     '<stop offset="0" stop-color="#e6f0ff" stop-opacity=".5"/><stop offset="1" stop-color="#9fc4ff" stop-opacity="0"/>'),
+     '<stop offset="0" stop-color="#fff0e8" stop-opacity=".5"/><stop offset="1" stop-color="#ffb0a0" stop-opacity="0"/>'),
     ('<stop offset="0" stop-color="#ff6fa3" stop-opacity=".5"/><stop offset="1" stop-color="#ff6fa3" stop-opacity="0"/>',
      '<stop offset="0" stop-color="#ff3448" stop-opacity=".45"/><stop offset="1" stop-color="#ff3448" stop-opacity="0"/>'),
     ('stop-color="#ffc58a" stop-opacity="0"/><stop offset=".5" stop-color="#ffc58a" stop-opacity=".33"/><stop offset="1" stop-color="#ffc58a"',
-     'stop-color="#c9d8ff" stop-opacity="0"/><stop offset=".5" stop-color="#c9d8ff" stop-opacity=".25"/><stop offset="1" stop-color="#c9d8ff"'),
+     'stop-color="#ffd2c8" stop-opacity="0"/><stop offset=".5" stop-color="#ffd2c8" stop-opacity=".22"/><stop offset="1" stop-color="#ffd2c8"'),
     ('<stop offset="0" stop-color="#ffe0a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe0a8" stop-opacity="0"/>',
-     '<stop offset="0" stop-color="#eaf2ff" stop-opacity=".22"/><stop offset="1" stop-color="#eaf2ff" stop-opacity="0"/>'),
+     '<stop offset="0" stop-color="#fff2ea" stop-opacity=".22"/><stop offset="1" stop-color="#fff2ea" stop-opacity="0"/>'),
     ('stroke="#f0a35e" stroke-width="2.2"', 'stroke="#ff5466" stroke-width="2.2"'),
-    ('stroke="#ffe2b0"', 'stroke="#e8f2ff"'), ('fill="#fff1d6"', 'fill="#f2f7ff"'), ('fill="#fff6e6"', 'fill="#ffffff"'),
-    ('fill="#ffe7c4"', 'fill="#dfe9ff"'), ('fill="#2a1e1a"', 'fill="#141a33"'),
+    ('stroke="#ffe2b0"', 'stroke="#fff0ea"'), ('fill="#fff1d6"', 'fill="#fff4ef"'), ('fill="#fff6e6"', 'fill="#ffffff"'),
+    ('fill="#ffe7c4"', 'fill="#ffe2dc"'), ('fill="#2a1e1a"', 'fill="#2a0f14"'),
+    ('fill="#4a3456"', 'fill="#3a141c"'), ('fill="#ffcf8a"', 'fill="#ffd9c0"'),
+    ('fill="#8d6a9c"', 'fill="#7a2a36"'), ('fill="#7e6192"', 'fill="#6a2230"'), ('fill="#a07a9a"', 'fill="#8e3a44"'), ('fill="#5a3f63"', 'fill="#4a1a24"'),
+    ("cols=['#3b3450','#463a52','#34304a','#4a3d55']", "cols=['#3a2328','#43282e','#331f24','#4a2d33']"),
+    ('fill="#2a1f2e"', 'fill="#2a0f14"'), ('stroke="#1d1626"', 'stroke="#1e0a0e"'),
 ]
 for a, b in recolor:
     assert a in src, a[:60]
-    src = src.replace(a, b)
+    src = src.replace(a, b)  # (los colores repetidos se cambian todos)
 exec(src)
 
 # ---------- fuentes ----------
@@ -97,17 +101,17 @@ def finish(im, grain=10, vig=.45, bloom=.28):
 def hud_lower(im, title, sub):
     d = ImageDraw.Draw(im); d.rectangle([70, 905, 76, 985], fill=ROJO)
     text(im, (96, 940), title, F('barlow', 54), fill=TXT, anchor='ls', spacing=3)
-    text(im, (98, 978), sub, F('mono', 22), fill='#b9c3e6', anchor='ls', spacing=2)
+    text(im, (98, 978), sub, F('mono', 22), fill='#e3c6bf', anchor='ls', spacing=2)
 
 def hud_corner(im, t):
-    text(im, (1850, 82), t, F('mono', 24), fill='#c9d3f5', anchor='rs', spacing=4)
+    text(im, (1850, 82), t, F('mono', 24), fill='#f0d6d0', anchor='rs', spacing=4)
 
 def counter(im, x, y, big, cap, col=ROJO, size=150):
     text(im, (x, y), big, F('archivo', size, 900, 70), fill=col, anchor='ms', glow=7, glowcol=col)
-    text(im, (x, y + 46), cap, F('barlow_s', 28), fill='#e7ecff', anchor='ms', spacing=6)
+    text(im, (x, y + 46), cap, F('barlow_s', 28), fill='#f6e6e0', anchor='ms', spacing=6)
 
 def subbar(im, t, hl=None):
-    d = ImageDraw.Draw(im, 'RGBA'); d.rounded_rectangle([170, 960, 1750, 1030], 10, fill=(6, 9, 24, 215))
+    d = ImageDraw.Draw(im, 'RGBA'); d.rounded_rectangle([170, 960, 1750, 1030], 10, fill=(16, 4, 7, 215))
     d.rectangle([170, 960, 176, 1030], fill=ROJO)
     f = F('barlow_s', 40)
     if hl and hl in t:
