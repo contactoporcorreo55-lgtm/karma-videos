@@ -75,6 +75,7 @@ for s in subs:
         if not isinstance(L, Layer) or getattr(L, 'tile', None) is None: continue
         t = s.t0 + L.t_in
         if L.anim == 'stamp': add(t, hit(.26, 60)); add(t, key(.3))
+        elif L.anim == 'slam': add(t, hit(.3, 55)); add(t - .08, whoosh(.12, 1500, 7000, .1, rev=True))
         elif L.anim == 'pop': add(t, tick(.11, rng.choice([1200, 1500, 1800])))
         elif L.anim == 'wipe': add(t, whoosh(.45, 1500, 7000, .08))
         elif L.anim == 'up': add(t, whoosh(.2, 2000, 7000, .05))
@@ -87,7 +88,8 @@ for s in subs:
 
 # acentos puntuales del guion
 for t in (28.6, 594.5, 648.5, 33.5, 636.5):  add(t + 1.2, register(.24))       # multas / dinero
-for t in (52.5, 670.3, 1010.2): add(t - .1, tapestop(.3))                     # momentos de karma
+for t in (52.5, 670.3, 1010.2):                                                 # momentos de karma
+    add(t - .1, tapestop(.3)); g = band(int(.35 * SR), 200, 9000) * (np.sign(np.sin(np.arange(int(.35 * SR)) / SR * 2 * np.pi * 23)) * .5 + .5) * .18; add(t - .15, g)
 add(1145.0, signature(.5))
 
 # ----------------------------------------------------------------- música propia

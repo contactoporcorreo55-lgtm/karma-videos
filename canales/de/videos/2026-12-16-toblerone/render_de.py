@@ -24,7 +24,9 @@ def blocks():
 
 if __name__ == '__main__':
     w, nw, od = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
-    bl = [b for b in blocks() if b['kind'] == 'anim']
+    allb = blocks(); bl = [b for b in allb if b['kind'] == 'anim']
+    import mg, engine
+    engine.FX[0] = mg.make_fx([s for b in allb for s in (b['shots'] if b['kind'] == 'anim' else [b['shot']])], S.KARMA_T)
     load = [0] * nw; mine = []
     for b in sorted(bl, key=lambda b: -(b['f1'] - b['f0'])):
         k = load.index(min(load)); load[k] += b['f1'] - b['f0']

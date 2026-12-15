@@ -45,7 +45,8 @@ Edición de referencia (Nordsee, 20:18): apertura con tomas reales + precio en t
 - 3. Orden y duración de bloques: gancho de 66 s muy denso (17 planos) → contexto 100 s alternando 3 tomas reales y animación → Fehler 1 (2:09) → Fehler 2 (3:19) → suscribirse → Fehler 3 (2:56) → karma largo (6:06) → equilibrio → futuro → comentarios → adelanto → aeropuerto → cierre.
 - 4. Duración de planos: media de 5,2 s por plano en los primeros 8 min, con recortes automáticos cada ~3,5 s (cambio visual cada 2–4 s).
 - 5. Capítulos: Fehler 1 = papel crema, Fehler 2 = cuadrícula azul, Fehler 3 = fondo negro, Karma = título gigante en negro ("HIER BEGINNT DAS KARMA").
-- 6. Transiciones: cortes con whoosh; destellos blancos en cifras y capítulos; acercamientos (punch-ins) en planos largos.
+- 6. Transiciones: motion graphics (`motor/mg.py`) en cada corte, rotando barrido con desenfoque / golpe de zoom / cortinilla dorada / destello; glitch en los 3 momentos de karma; sacudida en impactos; punch-ins en planos largos.
+- Motion graphics (más densos en los primeros 8 min): partículas doradas, rayos girando detrás de la barra/montaña/bolsa, brillo que recorre la barra, subrayados y círculos que se dibujan, tipografía cinética sincronizada con la voz en los primeros planos de la mascota, pines que laten y cometa sobre las rutas del mapa, punta luminosa en las líneas.
 - 7. Comentarios: botón a 10:02 (52 %) con sticker "Was zahlst du für Schokolade?" y a 18:00 · Suscribirse: 8:03 (41 %) y 18:16 (94 %).
 - 8. Música: piano en La menor a 84 BPM, tres colores de progresión (gancho / errores / karma).
 - 9. Tipos de gráfica: mapas (ruta Bern–Bratislava, flechas de comercio UE), bloques 3D (gramos, Marabou, 90/10), barras, líneas (cacao, precios Mondelez), contadores (337,5 Mio. €, 9 Mrd. $, 95 %, 90 %), citas, titulares en papel, cadenas de pasos, cuenta regresiva.

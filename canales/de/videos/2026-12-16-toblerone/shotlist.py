@@ -323,12 +323,16 @@ def _btn(sh, kind, t_in):
 def _sub(sh, t_in):
     return _btn(sh, 'sub', t_in)
 
-def build():
+KARMA_T = (52.5, 670.3, 1010.2)
+def build(mg_on=True):
     SH.sort(key=lambda e: e[0])
     shots = []
     for i, (t0, fn) in enumerate(SH):
         t1 = SH[i + 1][0] if i + 1 < len(SH) else END
         shots.append(fn(t0, t1))
+    if mg_on:
+        import mg, json
+        mg.apply(shots, json.load(open('/home/claude/de/tob/words.json')), hook_end=495.0)
     return shots
 
 if __name__ == '__main__':

@@ -7,7 +7,7 @@ INK = '#1d1712'
 
 # ------------------------------------------------------------------ utilidades
 def L(svg, t_in=0.0, anim='fade', dur=0.35, t_out=None):
-    return Layer(svg_layer(svg), t_in, anim, dur, t_out=t_out)
+    lay = Layer(svg_layer(svg), t_in, anim, dur, t_out=t_out); lay.svg = svg; return lay
 
 def T(txt, fnt, size, col, x, y, t_in=0.0, anim='up', anchor='c', spacing=0, glow=0, glowcol=None, shadow=0, dur=.35, t_out=None):
     """Texto nítido en coordenadas de pantalla (1920x1080)."""
@@ -257,7 +257,12 @@ def mapa(t0, t1, hi=(), route=None, pins=(), title='', sub='', arrows=(), hud=No
     if title: scr.append(T(title, 'iblack', 84, GOLDT, 960, 110, .05, 'pop', glow=16, glowcol='#D9A657'))
     if sub: scr.append(T(sub, 'ib', 32, '#E8DCCD', 960, 180, .3, 'fade', spacing=6))
     cv = zoom or (1.0, 1.12, (.5, .5), (.5, .52))
-    return _sh(t0, t1, plate, lays, camv=cv, hud=hud, flash=flash, name=name, kind='map', screen=scr)
+    sh = _sh(t0, t1, plate, lays, camv=cv, hud=hud, flash=flash, name=name, kind='map', screen=scr)
+    sh.pins = [(C[p][0], C[p][1], .3 + .25 * i) for i, p in enumerate(pins)]
+    sh.routes = []
+    for j, (a, b, col) in enumerate(allr):
+        (x0, y0), (x1, y1) = C[a], C[b]; sh.routes.append((x0, y0, (x0 + x1) / 2, min(y0, y1) - 140, x1, y1, col, .7 + .4 * j + .9))
+    return sh
 
 def iso(t0, t1, title, bars, card=None, pill='', name='', flash=False, unit=''):
     """Panel 3D isométrico morado: bars=[(label, valor, color)], card=(kicker, big, label)."""
@@ -302,11 +307,12 @@ def black(t0, t1, big, sub='', items=(), col='#FFFFFF', size=330, count=None, fl
     scr = []
     hud = None
     if count:
-        hud = {'counter': (count, '', .1, bigy)}
+        hud = {'counter': (count, '', .1, bigy)}; _iscount = True
     else:
         scr.append(T(big, 'bebas', size, col, 960, bigy, .1, 'stamp', glow=10, glowcol='#E0622A', shadow=12))
     if sub: scr.append(T(sub, 'ib', 44, '#E8DCCD', 960, bigy + size * .55, .5, 'up', spacing=5))
-    return _sh(t0, t1, TEXP('negro'), lays, camv=(1.0, 1.07, (.5, .5), (.5, .5)), hud=hud, flash=flash, name=name, kind='black', screen=scr)
+    sh = _sh(t0, t1, TEXP('negro'), lays, camv=(1.0, 1.07, (.5, .5), (.5, .5)), hud=hud, flash=flash, name=name, kind='black', screen=scr)
+    sh.big = (big, size, bigy, bool(sub)); return sh
 
 def grid(t0, t1, items=(), title='', sticker=None, flash=False, name=''):
     lays = [L(s, ti, an) for s, ti, an in items]
@@ -341,8 +347,9 @@ def line(t0, t1, title, pts, labels, source='', col='#CE3859', marks=(), flash=F
         lays.append(L(f'<circle cx="{x}" cy="{y}" r="16" fill="#FFF4E6"/><text x="{x}" y="{y-36}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="48" fill="#FFF4E6" stroke="#0E0B09" stroke-width="8" paint-order="stroke">{txt}</text>', ti, 'pop'))
     scr = [T(title, 'iblack', 72, GOLDT, 960, 140, .05, 'pop', glow=14, glowcol='#D9A657')]
     if source: scr.append(T('Quelle: ' + source, 'ib', 26, '#9e8c7a', 1860, 1040, .5, 'fade', anchor='r'))
-    return _sh(t0, t1, PL(('dark2',), lambda: '<rect width="1920" height="1080" fill="#0c0a10"/>' + lamp(960, 0, 40) + parts(50, .3)), lays,
+    sh = _sh(t0, t1, PL(('dark2',), lambda: '<rect width="1920" height="1080" fill="#0c0a10"/>' + lamp(960, 0, 40) + parts(50, .3)), lays,
                camv=(1.0, 1.04, (.5, .5), (.5, .5)), flash=flash, name=name, kind='line', screen=scr)
+    sh.linepts = P_; sh.linecol = col; return sh
 
 def quote(t0, t1, text, who, source='', flash=False, name='', col='#D9A657'):
     """Cita en pantalla con fuente (sustituye clips de TV/entrevistas)."""

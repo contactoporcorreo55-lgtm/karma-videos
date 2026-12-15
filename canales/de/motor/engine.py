@@ -253,6 +253,10 @@ class Layer:
             if abs(s - 1) > .005:
                 h, w = im.shape[:2]; im2 = cv2.resize(im, (max(1, int(w * s)), max(1, int(h * s))), interpolation=cv2.INTER_LINEAR)
                 blend(img, im2, x + w / 2 - im2.shape[1] / 2, y + h / 2 - im2.shape[0] / 2, a); return
+        elif self.anim == 'slam':
+            s = 1 + 1.1 * (1 - ease(p)); a = min(1.0, (lt - self.t_in) / 0.06)
+            h, w = im.shape[:2]; im2 = cv2.resize(im, (max(1, int(w * s)), max(1, int(h * s))), interpolation=cv2.INTER_LINEAR)
+            blend(img, im2, x + w / 2 - im2.shape[1] / 2, y + h / 2 - im2.shape[0] / 2, a); return
         elif self.anim == 'up':
             y += (1 - ease(p)) * 50
         elif self.anim == 'left':
@@ -333,6 +337,7 @@ def split_long(shots, maxd=4.6, target=3.5):
                 out.append(SubShot(s, a, b, PUNCH[k % len(PUNCH)] if i % 2 == 1 else s.cam)); k += 1
     return out
 
+FX = [None]
 def encode(shots, out, fps=FPS, t_start=None, t_end=None, crf=21):
     t_start = shots[0].t0 if t_start is None else t_start
     t_end = shots[-1].t1 if t_end is None else t_end
@@ -345,6 +350,7 @@ def encode(shots, out, fps=FPS, t_start=None, t_end=None, crf=21):
         while si < len(shots) - 1 and t >= shots[si].t1: si += 1
         s = shots[si]
         fr = s.frame(t - s.t0, i)
+        if FX[0] is not None: fr = FX[0](fr, t)
         p.stdin.write(fr.tobytes())
     p.stdin.close(); p.wait()
     return n
