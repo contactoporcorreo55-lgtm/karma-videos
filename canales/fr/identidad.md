@@ -16,7 +16,7 @@ Aprobada por el usuario el 15 de diciembre de 2026, en el primer video (McDonald
 - **Bebas Neue**: títulos de capítulo, números gigantes, texto grande sobre tomas.
 - **Sora** (SemiBold/Bold/ExtraBold): letreros, tarjetas, HUD, botones.
 - **Playfair Display** (Black/Bold Italic): subtítulo del capítulo y citas.
-- **Caveat Brush**: notas y anotaciones a mano.
+- **Rock Salt**: notas y anotaciones a mano (Caveat Brush es de Ya Les Tocó).
 
 ## Formato 2D = motor HUMANO 2.0 recoloreado (`motor/ilc.py`, rig en `motor/rig_base.py`)
 - Stickman de perfil, cabeza negra, ojos de punto blanco.

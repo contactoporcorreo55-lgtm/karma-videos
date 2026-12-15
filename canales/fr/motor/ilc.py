@@ -35,7 +35,7 @@ for a,b in recolor:
 exec(src)
 BLEU="#3f6fff"; FRAMB="#ff3d7f"; ICE="#8fb0ff"; TXT="#f4f1ff"
 F={'bebas':'/root/.fonts/BebasNeue.ttf','sorab':'/root/.fonts/Sora-Bold.ttf','sorax':'/root/.fonts/Sora-ExtraBold.ttf','sora':'/root/.fonts/Sora-SemiBold.ttf',
-   'play':'/root/.fonts/PlayfairDisplay-Black.ttf','brush':'/root/.fonts/CaveatBrush.ttf'}
+   'play':'/root/.fonts/PlayfairDisplay-Black.ttf','hand':'/root/.fonts/RockSalt.ttf'}
 def fnt(n,s): return ImageFont.truetype(F[n],s)
 F_BIG=fnt('bebas',150); F_CAP=fnt('sorab',22); F_LT=fnt('sorax',40); F_TITLE=fnt('bebas',140)
 _c={}
