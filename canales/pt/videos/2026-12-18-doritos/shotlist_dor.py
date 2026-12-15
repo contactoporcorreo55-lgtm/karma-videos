@@ -54,13 +54,30 @@ def pct(v, d=0, pre='', suf='%'):
     s = f'{v:.{d}f}'.replace('.', ','); return f'{pre}{s}{suf}'
 
 # ---------- fábricas próprias do Doritos ----------
+_CHIP = {}
+def with_rain(sh, n=12, seed=1):
+    sh.layers.insert(0, chip_rain(n, seed)); return sh
+def chip_rain(n=14, seed=3, speed=1.0):
+    if 'img' not in _CHIP: _CHIP['img'] = svg_layer(chip(960, 540, 1.0))['img']
+    rg = np.random.default_rng(seed)
+    X = rg.uniform(80, 2030, n); Y0 = rg.uniform(-200, 1200, n); V = rg.uniform(90, 260, n) * speed; S = rg.uniform(.45, 1.1, n); W0 = rg.uniform(-90, 90, n); A0 = rg.uniform(0, 360, n)
+    def f(img, lt, dur):
+        base = _CHIP['img']
+        for i in range(n):
+            s = S[i]; h, w = base.shape[:2]; big = int(max(w, h) * s * 1.5) + 4
+            M = cv2.getRotationMatrix2D((w / 2, h / 2), A0[i] + W0[i] * lt, s); M[0, 2] += big / 2 - w / 2; M[1, 2] += big / 2 - h / 2
+            t = cv2.warpAffine(base, M, (big, big), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+            y = (Y0[i] + V[i] * lt) % 1400 - 150
+            blend(img, t, X[i] - big / 2, y - big / 2, min(1, lt / .3))
+    return Fn(f)
+
 def chapter(t0, t1, num, title, bg='filme'):
     plate = plate_tex(bg, dark=.6 if bg == 'mapa' else 1.0) if bg in ('filme', 'papel', 'mapa') else bgplate(bg)
     ink = '#1f2a25' if bg == 'papel' else '#f3fff9'; acc = '#c0392b' if bg == 'papel' else '#FFD23F'
     lays = [L(f'<text x="960" y="330" text-anchor="middle" font-family="Space Grotesk Light" font-weight="700" font-size="40" letter-spacing="14" fill="{acc}">ERRO NÚMERO</text>', .05, 'fade'),
             L(f'<text x="960" y="640" text-anchor="middle" font-family="Anton" font-size="330" fill="{ink}">{num}</text>', .15, 'stamp'),
             L(f'<text x="960" y="820" text-anchor="middle" font-family="Anton" font-size="84" fill="{acc}">{title}</text>', .7, 'up')]
-    sh = Shot(t0, t1, plate, lays, cam=(1.06, 1.0, (.5, .5), (.5, .5)), flash=True); sh.kind = 'paper'; sh.nosplit = True; return sh
+    sh = Shot(t0, t1, plate, lays, cam=(1.06, 1.0, (.5, .5), (.5, .5)), flash=True); sh.kind = 'paper'; sh.nosplit = True; sh.bgname = bg; return sh
 
 def quote(t0, t1, lines, source, bg='papel', col=None):
     plate = plate_tex(bg, dark=.6 if bg == 'mapa' else 1.0)
@@ -75,8 +92,7 @@ def quote(t0, t1, lines, source, bg='papel', col=None):
 def tagshot(t0, t1, price, sub, bg='filme', kicker='', chips=True, flash=False):
     plate = plate_tex(bg, dark=.6 if bg == 'mapa' else 1.0)
     lays = []
-    if chips:
-        lays.append(L(''.join(chip(R.uniform(80, 1840), R.uniform(80, 1000), R.uniform(.5, 1.1), R.uniform(0, 360)) for _ in range(14)), 0, 'fade', .4))
+    if chips: lays.append(chip_rain(14, int(t0)))
     lays.append(L(pricetag(960, 560, 1.7, price, sub), .1, 'stamp'))
     if kicker: lays.append(L(f'<text x="960" y="150" text-anchor="middle" font-family="Space Grotesk Light" font-weight="700" font-size="34" letter-spacing="10" fill="#FFD23F">{kicker}</text>', .4, 'fade'))
     sh = Shot(t0, t1, plate, lays, cam=(1.0, 1.12, (.5, .5), (.5, .54)), flash=flash); sh.kind = 'datacard'; return sh
@@ -136,7 +152,7 @@ BAG_DOR_OLD = CUT('doritos_antigo', 'Bolsa antigua de Doritos (años 70/80), fot
 
 S = [
 # ================= GANCHO 0:00–1:32 (máxima densidad) =================
-("Sábado, 11 de junho", lambda a, b: board(a, b, 'filme', '', '', [], [(bigtxt(960, 470, 'SÁBADO', 120, '#FFD23F'), .05, 'stamp'), (bigtxt(960, 700, '11 · 06 · 2022', 210, '#f3fff9'), .35, 'stamp')] + [(chip(R.uniform(100, 1820), R.uniform(80, 1000), R.uniform(.5, 1), R.uniform(0, 360)), .6 + i * .05, 'pop') for i in range(10)], flash=True)),
+("Sábado, 11 de junho", lambda a, b: with_rain(board(a, b, 'filme', '', '', [], [(bigtxt(960, 470, 'SÁBADO', 120, '#FFD23F'), .05, 'stamp'), (bigtxt(960, 700, '11 · 06 · 2022', 210, '#f3fff9'), .35, 'stamp')], flash=True), 12, 5)),
 ("Uma foto começa a rodar", lambda a, b: phone_post(a, b, ['olha o que eu achei', 'no mercado hoje kkkk'])),
 ("É a etiqueta de um supermercado", RM('etiqueta_doritos_prateleira', 'mp4', 'Close de una bolsa de Doritos en el estante con su etiqueta de precio debajo (grabación propia en un súper brasileño). Enfoque que entra a la etiqueta.', 'Doritos prateleira supermercado etiqueta preço', PROP, IMP, CO('NO SUPERMERCADO'), IC('circle', 960, 760, t_in=1.0, size=260))),
 ("Um pacote de Doritos por", lambda a, b: tagshot(a, b, 'R$ 21,99', 'DORITOS', kicker='UM PACOTE DE SALGADINHO')),
@@ -411,5 +427,12 @@ def build():
             sh = fn(t0, t1)
             if not getattr(sh, 'trans', None) and not sh.flash and i % 3 == 1: sh.trans = 'whip'
         sh.name = sh.name or ph; sh.anchor = ph
+        if not getattr(sh, 'real', None):
+            bright = float(sh.plate.mean()) > 110
+            k = getattr(sh, 'kind', '')
+            if k in ('datacard', 'paper', 'film', 'neon', 'title_card') and not bright: sh.rays = True
+            if bright: sh.raycol = (40, 90, 160)
+            if k in ('datacard', 'film', 'linechart', 'bars', 'brmap', 'stage_cards') or (t0 < 480 and k in ('board', 'neon')): sh.brackets = True
+            if getattr(sh, 'bgname', '') == 'grid': sh.gridbg = True
         shots.append(sh)
     return shots

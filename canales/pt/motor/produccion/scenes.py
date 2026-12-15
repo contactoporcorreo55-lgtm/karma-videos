@@ -534,7 +534,7 @@ def board(t0, t1, bg='papel', title='', kicker='', slots=(), texts=(), stickers=
     for s, ti, an in texts: lays.append(L(s, ti, an))
     sh = Shot(t0, t1, plate, lays, cam=(1.0, 1.05, (.5, .5), (.5, .5)), flash=flash, name=name)
     for (txt, x, y, ti) in stickers: sh.screen.append(ov_sticker(txt, x, y, t_in=ti))
-    sh.kind = 'board'; sh.cuts = [sl[4] for sl in slots]
+    sh.kind = 'board'; sh.cuts = [sl[4] for sl in slots]; sh.bgname = bg
     return sh
 KIND_ES['board'] = 'Fondo del editor con recortes (crema/negro/cuadrícula)'
 

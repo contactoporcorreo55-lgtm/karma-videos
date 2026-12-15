@@ -236,28 +236,49 @@ class Stander:
         blend(img, sp['img'], self.x * 1.1 + sp['ox'], self.y * 1.1 + sp['oy'] + bob, a)
 
 # ---------- camada estática animada (pop/fade/up/wipe) ----------
+MG = {'cur': 0.8}
 class Layer:
     def __init__(self, tile, t_in=0.0, anim='fade', dur=0.35, world=True, t_out=None, drift=(0, 0)):
         self.tile = tile; self.t_in = t_in; self.anim = anim; self.dur = dur; self.world = world; self.t_out = t_out; self.drift = drift
+        self.ph = (hash((t_in, anim, id(tile))) % 628) / 100.0
     def draw(self, img, lt, dur_shot):
         if self.tile is None or lt < self.t_in: return
         if self.t_out is not None and lt > self.t_out + .25: return
         im, x, y = self.tile['img'], self.tile['x'], self.tile['y']
+        h, w = im.shape[:2]
         p = (lt - self.t_in) / self.dur
         a = ease(p)
         if self.t_out is not None and lt > self.t_out: a *= 1 - ease((lt - self.t_out) / .25)
         x += self.drift[0] * lt; y += self.drift[1] * lt
-        if self.anim == 'pop' or self.anim == 'stamp':
-            s = (0.6 + 0.4 * eob(p)) if self.anim == 'pop' else (1.35 - 0.35 * ease(p * 1.4))
-            if abs(s - 1) > .005:
-                h, w = im.shape[:2]; im2 = cv2.resize(im, (max(1, int(w * s)), max(1, int(h * s))), interpolation=cv2.INTER_LINEAR)
+        mg = MG['cur']
+        # movimento contínuo depois da entrada (flutuação) — só em elementos que não ocupam a tela inteira
+        if w < 1500 and h < 900:
+            k = min(1.0, max(0.0, p - 1) * 2) * mg
+            x += k * 4.0 * math.cos(1.3 * lt + self.ph); y += k * 6.0 * math.sin(1.7 * lt + self.ph)
+        if self.anim in ('pop', 'stamp'):
+            s = (0.55 + 0.45 * eob(p)) if self.anim == 'pop' else (1.45 - 0.45 * ease(p * 1.4))
+            ang = 0.0
+            if self.anim == 'pop' and w < 1000: ang = (1 - ease(min(1, p))) * -16 * mg + (1.2 * mg * math.sin(1.1 * lt + self.ph) if p > 1 and w < 700 else 0)
+            if abs(s - 1) > .005 or abs(ang) > .05:
+                if abs(ang) > .05:
+                    big = int(max(w, h) * max(s, 1) * 1.25) + 4
+                    M = cv2.getRotationMatrix2D((w / 2, h / 2), ang, s); M[0, 2] += big / 2 - w / 2; M[1, 2] += big / 2 - h / 2
+                    ch = im.shape[2]
+                    im2 = cv2.warpAffine(im, M, (big, big), flags=cv2.INTER_LINEAR, borderValue=(0,) * ch)
+                else:
+                    im2 = cv2.resize(im, (max(1, int(w * s)), max(1, int(h * s))), interpolation=cv2.INTER_LINEAR)
                 blend(img, im2, x + w / 2 - im2.shape[1] / 2, y + h / 2 - im2.shape[0] / 2, a); return
         elif self.anim == 'up':
-            y += (1 - ease(p)) * 50
+            # tipografia cinética: o texto sobe de trás de uma linha de base (máscara)
+            q = min(1.0, max(0.0, p * 0.85))
+            off = int((1 - eob(q)) * h * 1.05) if q < 1 else 0
+            off = max(0, min(h, off))
+            if off >= h: return
+            blend(img, im[:h - off], x, y + off, min(1.0, p * 4)); return
         elif self.anim == 'left':
-            x -= (1 - ease(p)) * 80
+            x -= (1 - eob(min(1, p))) * 160
         elif self.anim == 'wipe':
-            w = im.shape[1]; cw = max(1, int(w * ease(p)))
+            cw = max(1, int(w * ease(p)))
             blend(img, im[:, :cw], x, y, 1.0 if p > 0 else 0); return
         blend(img, im, x, y, a)
 
@@ -283,13 +304,50 @@ def post(fr, i):
     fr = cv2.add(fr, gp); fr = cv2.subtract(fr, gn)
     return fr
 
+# ---------- motion graphics globais ----------
+MG_STRONG_UNTIL = 480.0
+def MG_AT(T): return 1.0 if T < MG_STRONG_UNTIL else 0.6
+_PR = np.random.default_rng(7)
+_PX = _PR.uniform(0, W, 70); _PY = _PR.uniform(0, H, 70); _PV = _PR.uniform(14, 60, 70); _PS = _PR.uniform(1.5, 4.2, 70); _PC = _PR.integers(0, 3, 70)
+_PCOL = [(176, 255, 61), (60, 255, 230), (63, 210, 255)]
+def mg_particles(fr, T, mg):
+    n = int(70 * mg)
+    ys = (_PY[:n] - _PV[:n] * T) % H; xs = (_PX[:n] + 18 * np.sin(T * .5 + _PY[:n])) % W
+    for i in range(n):
+        cv2.circle(fr, (int(xs[i]), int(ys[i])), int(_PS[i]), _PCOL[_PC[i]], -1, cv2.LINE_AA)
+def mg_rays(world, T, mg, col):
+    h, w = world.shape[:2]; cx, cy = w / 2, h / 2; R_ = 1600
+    ov = world.copy(); n = 16; a0 = T * 0.35
+    for k in range(n):
+        a = a0 + k * 2 * math.pi / n
+        pts = np.int32([[cx, cy], [cx + R_ * math.cos(a), cy + R_ * math.sin(a)], [cx + R_ * math.cos(a + .11), cy + R_ * math.sin(a + .11)]])
+        cv2.fillPoly(ov, [pts], col)
+    cv2.addWeighted(ov, .07 * mg, world, 1 - .07 * mg, 0, dst=world)
+def mg_grid(world, T, mg):
+    h, w = world.shape[:2]; hz = int(560 * 1.1)
+    for k in range(9):
+        f = ((k + (T * 0.9) % 1.0) / 9.0)
+        y = int(hz + (h - hz) * f ** 2.2)
+        cv2.line(world, (0, y), (w, y), (130, 255, 170), 2, cv2.LINE_AA)
+def mg_brackets(fr, lt, T, mg):
+    a = ease(min(1, lt / .4)); L_ = int(70 * a); c = (60, 255, 160); m = 56
+    for (x, y, sx, sy) in ((m, m, 1, 1), (W - m, m, -1, 1), (m, H - m, 1, -1), (W - m, H - m, -1, -1)):
+        cv2.line(fr, (x, y), (x + sx * L_, y), c, 3, cv2.LINE_AA); cv2.line(fr, (x, y), (x, y + sy * L_), c, 3, cv2.LINE_AA)
+    yy = int((T * 260) % H); ov = fr[max(0, yy - 2):yy + 2]
+    if ov.size: cv2.add(ov, np.full_like(ov, 40), dst=ov)
+
 # ---------- plano ----------
 class Shot:
     def __init__(self, t0, t1, plate, layers=(), screen=(), cam=(1.0, 1.06, (.5, .5), (.5, .5)), hud=None, flash=False, name='', sfx=()):
         self.t0, self.t1, self.plate, self.layers, self.screen, self.cam, self.hud, self.flash, self.name, self.sfx = t0, t1, plate, list(layers), list(screen), cam, hud, flash, name, list(sfx)
     def frame(self, lt, fi, cam=None, camp=None, flash=True):
         dur = self.t1 - self.t0
+        T = self.t0 + lt
+        mg = MG_AT(T) if not getattr(self, 'real', None) else 0.0
+        MG['cur'] = max(mg, 0.6)
         world = self.plate.copy()
+        if mg and getattr(self, 'rays', False): mg_rays(world, T, mg, getattr(self, 'raycol', (60, 255, 160)))
+        if mg and getattr(self, 'gridbg', False): mg_grid(world, T, mg)
         for L in self.layers: L.draw(world, lt, dur)
         z0, z1, c0, c1 = cam or self.cam; p = ease(lt / max(dur, .01)) if camp is None else ease(camp)
         z = lerp(z0, z1, p); cx = lerp(c0[0], c1[0], p) * world.shape[1]; cy = lerp(c0[1], c1[1], p) * world.shape[0]
@@ -298,9 +356,23 @@ class Shot:
         x0 = min(max(cx - sw / 2, 0), world.shape[1] - sw); y0 = min(max(cy - sh / 2, 0), world.shape[0] - sh)
         sx = W / sw
         M = np.float32([[sx, 0, -x0 * sx], [0, sx, -y0 * sx]])
+        if mg:
+            kick = 0.0
+            for L in list(self.layers) + list(self.screen):
+                if getattr(L, 'anim', '') == 'stamp':
+                    d = lt - L.t_in
+                    if 0 <= d < .32: kick = max(kick, 1 - d / .32)
+            sh_x = (10 * math.sin(.63 * T) + 4 * math.sin(1.7 * T + 1)) * mg + kick * 18 * math.sin(lt * 95)
+            sh_y = (7 * math.sin(.81 * T + 2) + 3 * math.sin(2.1 * T)) * mg + kick * 14 * math.cos(lt * 83)
+            rot = (0.55 * math.sin(.45 * T) + .25 * math.sin(1.3 * T)) * mg
+            zp = 1 + 0.045 * kick * mg
+            R = cv2.getRotationMatrix2D((W / 2, H / 2), rot, zp); R[0, 2] += sh_x; R[1, 2] += sh_y
+            M = (np.vstack([R, [0, 0, 1]]) @ np.vstack([M, [0, 0, 1]]))[:2].astype(np.float32)
         fr = cv2.warpAffine(world, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        if mg: mg_particles(fr, T, mg)
         for L in self.screen: L.draw(fr, lt, dur)
         draw_hud(fr, self.hud, lt)
+        if mg and getattr(self, 'brackets', False): mg_brackets(fr, lt, T, mg)
         if self.flash and flash and lt < 0.2:
             a = 1 - lt / 0.2; cv2.addWeighted(np.full_like(fr, 255), a * .85, fr, 1 - a * .85, 0, dst=fr)
         tr = getattr(self, 'trans', None)
