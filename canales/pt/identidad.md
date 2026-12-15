@@ -74,3 +74,28 @@ Todo sintetizado; no se usan bancos ajenos.
 Selbst Schuld (DE) usa fondo oscuro, reflectores dorados y una mascota negra con borde naranja. Bem Feito es verde de punta a punta: atardeceres, aros y HUD, más el personaje de perfil del motor HUMANO 2.0.
 
 Todos los textos en pantalla, botones incluidos, van en portugués de Brasil.
+
+## Paleta ampliada (15-dic-2026, a pedido del usuario)
+Cada canal tiene un color principal (DE naranja, PT verde, FR azul, ES rojo) y combina varios acentos, como el canal alemán. Hoja de referencia: `muestras/Bem_Feito_Estilo.jpg`.
+
+| Uso | Color |
+|---|---|
+| Noche verde / escenario | `#04201B` |
+| Cielo noche turquesa | `#0B2A2E` |
+| Escenario carbón | `#121A18` |
+| **Menta, color PRINCIPAL** (aros, HUD, bordes) | `#3DFFB0` |
+| Verde dato positivo / protagonista | `#2FD690` |
+| Lima (contadores, stickers) | `#E6FF3C` |
+| Amarillo Brasil (cifras clave) | `#FFD23F` |
+| Coral (karma / negativo) | `#FF4F5E` |
+| Turquesa (bloques 3D) | `#14B8A6` |
+| Violeta (letreros neón) | `#8B5CF6` |
+| Verde cuadrícula | `#0E7C66` |
+| Papel crema | `#EFE4C9` |
+
+**Reglas de uso:**
+- El verde manda en todo lo que hago yo (~60 % de mis gráficos).
+- Lima y amarillo Brasil van en cifras y stickers.
+- Coral, solo para lo negativo o el karma.
+- Turquesa y violeta, como acentos de bloques 3D y letreros.
+- El material real del editor no lleva colores del canal; solo los textos que van encima.
