@@ -1,5 +1,6 @@
 # Biblioteca de escenas Ils l'ont cherché (FR). Fábricas genéricas tomadas del motor de Bem Feito y recoloreadas.
 from bgs_fr import *
+import mg
 import json as _json
 MAPS = _json.load(open(os.path.join(HERE, 'maps.json')))
 R = random.Random(21)
@@ -69,7 +70,9 @@ def paper(t0, t1, kicker, title, items=(), flash=True, name=''):
     lays = [L(body, 0.1, 'stamp', .3),
             L(f'<text x="960" y="370" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="84" fill="#ff3d7f">{title}</text>', .55, 'up', .4)]
     for s, ti in items: lays.append(L(s, ti, 'pop'))
-    return Shot(t0, t1, plate, lays, cam=(1.0, 1.07, (.5, .48), (.5, .5)), flash=flash, name=name)
+    sh = Shot(t0, t1, plate, lays, cam=(1.0, 1.07, (.5, .48), (.5, .5)), flash=flash, name=name)
+    sh.screen.append(mg.Wipe((FRAMB, AZUL))); sh.screen.append(mg.DrawLine([(560, 400), (1360, 400)], FRAMB, .9, .4, 8))
+    return sh
 
 def film(t0, t1, big, sub='', tl='', tr='', flash=True, name=''):
     plate = plate_tex('filme')
@@ -114,7 +117,8 @@ def datacard(t0, t1, kicker, big, label, source, bigcol=CORAL, flash=False, name
     panel = (f'<rect x="560" y="210" width="800" height="640" rx="26" fill="#060a20cc" stroke="#4f7dff" stroke-width="3" filter="url(#glow)"/>')
     lays = [L(panel, 0, 'fade', .3),
             L(f'<g><rect x="{960-len(kicker)*11-30}" y="250" width="{len(kicker)*22+60}" height="56" rx="14" fill="#0a0f33" stroke="#4f7dff" stroke-width="3"/><text x="960" y="289" text-anchor="middle" font-family="Sora" font-weight="700" font-size="26" letter-spacing="3" fill="#f4f1ff">{kicker}</text></g>', .1, 'pop'),
-            L(f'<text x="960" y="560" text-anchor="middle" font-family="League Gothic" font-size="{220 if len(big)<=6 else 160}" fill="{bigcol}" filter="url(#glow)">{big}</text>', .35, 'stamp'),
+            mg.Counter(big, 960, 478, 220 if len(big) <= 6 else 160, bigcol, .35, .9, world=True),
+            mg.Burst(960, 478, bigcol, 1.2, 260, world=True),
             L(f'<text x="960" y="650" text-anchor="middle" font-family="Sora" font-weight="700" font-size="38" letter-spacing="2" fill="#f4f1ff">{label}</text>', .7, 'up'),
             L(f'<g><rect x="660" y="700" width="600" height="80" rx="14" fill="#3a0a1caa" stroke="#ff3d7f" stroke-width="3"/><text x="960" y="752" text-anchor="middle" font-family="Sora" font-weight="700" font-size="26" letter-spacing="1" fill="#ffd9dc">{source}</text></g>', 1.0, 'up')]
     return Shot(t0, t1, plate, lays, cam=(1.0, 1.05, (.5, .5), (.5, .5)), flash=flash, name=name)
@@ -192,14 +196,23 @@ def stage_cards(t0, t1, left, right, title='', kicker='', flash=False, name='', 
     if title: lays.append(L(f'<text x="960" y="170" text-anchor="middle" font-family="League Gothic" font-size="92" fill="#ffffff" filter="url(#glow2)">{title}</text>', 0, 'stamp'))
     if kicker: lays.append(L(f'<text x="960" y="240" text-anchor="middle" font-family="Sora" font-weight="700" font-size="26" letter-spacing="6" fill="#aabeff">{kicker}</text>', .3, 'fade'))
     lays += [card(150, left, .4), card(1310, right, 1.0)]
+    lays += [mg.Burst(380, 465, {'g': VERDE, 'b': AZUL, 'v': VIOLETA, 'y': LIMON}.get(left[3], FRAMB), .5, 280, world=True),
+             mg.Burst(1540, 465, {'g': VERDE, 'b': AZUL, 'v': VIOLETA, 'y': LIMON}.get(right[3], FRAMB), 1.1, 280, world=True)]
     if mascot is not False:
         lays.append(Fn(mascot_fn(mascot or 'smug')))
     sh = Shot(t0, t1, plate, lays, cam=(1.0, 1.04, (.5, .5), (.5, .5)), flash=flash, name=name)
     if sub: sh.screen.append(Layer({'img': text_tile(sub, 'sgb', 34, '#f4f1ff'), 'x': 0, 'y': 0}, 0, 'fade', world=False))
     return sh
 
+class _Dark:
+    def __init__(self, a=.72): self.a = a
+    def draw(self, img, lt, d):
+        a = ease(lt / .35) * self.a; cv2.addWeighted(np.zeros_like(img), a, img, 1 - a, 0, dst=img)
 def title_card(t0, t1, text, bg='street', flash=False, name=''):
-    return Shot(t0, t1, bgplate(bg, blur=20), [], cam=(1.04, 1.0, (.5, .5), (.5, .5)), hud={'title': (text, 0.05)}, flash=flash, name=name)
+    words = text.replace('\n', ' ').split(' ')
+    sh = Shot(t0, t1, bgplate(bg, blur=20), [], cam=(1.06, 1.0, (.5, .5), (.5, .5)), flash=flash, name=name)
+    sh.screen += [_Dark(), mg.Wipe(), mg.KText(' '.join(words), 540, 170, '#ffffff', .25, .11, hl=(len(words) - 1,), maxw=1500, glow=6, underline=True), mg.Sweep(.9, .8)]
+    return sh
 
 def real_slot(t0, t1, num, fname, desc, overlay=None, name=''):
     """Marcador do material do editor + overlay de texto (que também sai como MOV com alfa)."""

@@ -109,6 +109,15 @@ def eob(a):  # ease out back
 def lerp(a, b, t): return a + (b - a) * t
 
 # ---------- texto (PIL -> BGRA) ----------
+import re as _re
+_NUMR = _re.compile(r'(\d[\d ]*(?:,\d+)?)')
+def _roll(txt, p):
+    m = _NUMR.search(txt)
+    if not m or p >= 1: return txt
+    num = m.group(1).replace(' ', ''); dec = len(num.split(',')[1]) if ',' in num else 0
+    v = float(num.replace(',', '.')) * (1 - (1 - max(0, min(1, p))) ** 3)
+    s = f'{v:,.{dec}f}'.replace(',', ' ').replace('.', ',')
+    return txt[:m.start()] + s + txt[m.end():]
 _tc = {}
 _nd = {}
 def _missing(f, ch):
@@ -174,6 +183,7 @@ def draw_hud(fr, hud, lt):
         if key in hud:
             c = hud[key]; big = c[0]
             if callable(big): big = big(lt)
+            else: big = _roll(big, (lt - c[2]) / .8)
             bt, ct = hud_counter_tiles(big, c[1]); a = ease((lt - c[2]) / 0.3); cy = c[3] if len(c) > 3 and c[3] else 150
             pop = eob((lt - c[2]) / 0.35)
             if a > 0:

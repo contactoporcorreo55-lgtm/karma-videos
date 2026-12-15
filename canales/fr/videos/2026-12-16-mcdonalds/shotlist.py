@@ -9,6 +9,8 @@ import anchors
 from anchors import find, END
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'motor', 'produccion'))
 from scenes import *
+import mg
+from mg import KText, Counter, Burst, Wipe, Sweep, DrawLine, Arc, Particles, Strike, TagIn
 
 REAL = {}   # num -> dict para la lista de material
 def RM(num, fname, desc, buscar, ref, prio='imprescindible', ov=lambda: []):
@@ -18,7 +20,17 @@ def RM(num, fname, desc, buscar, ref, prio='imprescindible', ov=lambda: []):
     return f
 
 # ---------- piezas reutilizables
-def T(txt, y=540, size=200, col='#ffffff', t_in=.1, anim='stamp', glow=0): return ov_text(txt, y=y, size=size, col=col, t_in=t_in, anim=anim, glow=glow)
+def T(txt, y=540, size=200, col='#ffffff', t_in=.1, anim='stamp', glow=0):
+    # texto cinético palabra por palabra (motion graphics) sobre las tomas del editor
+    n = len(txt.split(' '))
+    return KText(txt, y, size, col, t_in, .08, glow=glow, shadow=14, hl=((n - 1,) if (n > 1 and col == '#ffffff') else ()), style='pop' if n == 1 else 'up')
+def add(f, *layers):
+    # agrega capas de motion graphics (en pantalla) a una fábrica de plano
+    def g(t0, t1):
+        sh = f(t0, t1)
+        for l in layers: sh.screen.append(l() if callable(l) and not hasattr(l, 'draw') else l)
+        return sh
+    return g
 def ST(txt, x, y, bg=LIMON, col='#04050d', t_in=.5, rot=-6, size=54): return ov_sticker(txt, x, y, bg=bg, col=col, t_in=t_in, rot=rot, size=size)
 def IC(kind, x, y, t_in=.4, size=190): return ov_icon(kind, x, y, t_in, size)
 def LW(t, s): return ov_lower(t, s)
@@ -44,10 +56,12 @@ def cards(l, r, title='', kicker='', mascot=None, flash=False, extra=()):
 def mascot_stage(title='', kicker='', expr='smug', svg=(), screen=(), flash=False):
     def f(t0, t1):
         lays = [Fn(mascot_fn(expr))]
-        if title: lays.append(L(f'<text x="960" y="210" text-anchor="middle" font-family="League Gothic" font-size="170" fill="#ffffff" filter="url(#glow2)">{title}</text>', .05, 'stamp'))
-        if kicker: lays.append(L(svgtxt(960, 285, kicker, 30, '#8fb0ff', ls=8), .3, 'fade'))
+        mgl = []
+        if title: mgl.append(KText(title, 205, 170, '#ffffff', .05, .1, glow=6, style='pop', hl=((len(title.split(' ')) - 1,) if len(title.split(' ')) > 1 else ())))
+        if kicker: lays.append(L(svgtxt(960, 330, kicker, 30, '#8fb0ff', ls=8), .5, 'fade'))
         for s, ti, an in svg: lays.append(L(s, ti, an))
         sh = Shot(t0, t1, bgplate('stage'), lays, cam=(1.0, 1.07, (.5, .5), (.5, .47)), flash=flash, name='stage'); sh.kind = 'stage_cards'; sh.nosplit = True
+        sh.screen += mgl + [Sweep(.25, .8)]
         for e in screen: sh.screen.append(e() if callable(e) else e)
         return sh
     return f
@@ -75,37 +89,37 @@ US14 = ['Colorado', 'Montana', 'Nebraska', 'Utah', 'Wyoming', 'Idaho', 'Iowa', '
 
 SHOTS = [
 # ================= GANCHO (0:00–~1:30) — apertura: mapa del mundo que se enciende
-("Quatre novembre deux mille vingt-six", lambda a, b: worldmap(a, b, hl=[('840', '#4f7dff', .4, 'ÉTATS-UNIS · Nº 1', 'usa', (-160, -170)), ('250', '#ff3d7f', 1.2, 'FRANCE · Nº 2', 'france', (40, -170))], label='4 NOVEMBRE 2026 · RÉSULTATS', flash=True)),
+("Quatre novembre deux mille vingt-six", add(lambda a, b: worldmap(a, b, hl=[('840', '#4f7dff', .4, 'ÉTATS-UNIS · Nº 1', 'usa', (-160, -170)), ('250', '#ff3d7f', 1.2, 'FRANCE · Nº 2', 'france', (40, -170))], label='', flash=True), lambda: KText('4 NOVEMBRE 2026', 150, 150, '#ffffff', .1, .12, hl=(2,), underline=True, glow=4), lambda: TagIn('RÉSULTATS McDONALD\'S'), lambda: Burst(*MAPS['world_pts']['france'], FRAMB, 1.2, 140), lambda: Burst(*MAPS['world_pts']['usa'], AZUL, .4, 140), lambda: Particles(30, 'dot', HIELO))),
 ("Dans la liste des pays qui reculent", RM('01', '01_mcdo_facade_nuit.mp4', 'Fachada de un McDonald\'s en Francia de noche, letrero encendido, gente pasando. Toma lenta o paneo.', 'McDonald\'s façade nuit France, restaurant McDo enseigne lumineuse', 'Grabar uno mismo / Pexels-Pixabay (licencia libre) / kit de prensa McDonald\'s France', ov=lambda: [T('▼ RECUL', 520, 230, FRAMB, glow=8), ST('2ᵉ FOIS D\'AFFILÉE', 1480, 260, bg=FRAMB, col='#ffffff')])),
-("La France. Son deuxième marché", lambda a, b: frmap(a, b, pins=[('paris', 'PARIS', '#ff3d7f', .3)], label='2ᵉ MARCHÉ', zoom=(1.0, 1.15))),
-("Le pire, c'est que six mois plus tôt", walk('street_price', 260, 760, hud={'corner': ('MAI 2026', 0)})),
-("Un menu à cinq euros", RM('02', '02_affiche_menu_5euros.mp4', 'Afiche o pantalla del menú a 5 € en un McDo francés (promoción de mayo 2026). Plano cerrado del precio.', 'McDo menu 5 euros affiche, McDonald\'s France petit prix 2026', 'Grabar en restaurante / fotos del kit de prensa McDonald\'s France (mayo 2026)', ov=lambda: [T('5 €', 540, 380, LIMON, glow=10), ST('MAI 2026', 1500, 230)])),
-("Des Best Of à sept euros cinquante", cards(('AVANT', '9 €', 'BEST OF', 'r'), ('5 MAI 2026', '7,50 €', 'BEST OF', 'g'), title='LA BAISSE', kicker='McDONALD\'S FRANCE')),
-("Moins cher. Et pourtant", ttl('MOINS CHER…\nET POURTANT', 'resto_empty')),
+("La France. Son deuxième marché", add(lambda a, b: frmap(a, b, pins=[('paris', 'PARIS', '#ff3d7f', .3)], zoom=(1.0, 1.15)), lambda: KText('SON 2ᵉ MARCHÉ AU MONDE', 170, 120, '#ffffff', .15, .1, hl=(1,), box=True), lambda: Burst(*MAPS['fr_cities']['paris'], FRAMB, .4, 120))),
+("Le pire, c'est que six mois plus tôt", add(walk('street_price', 260, 760), lambda: TagIn('SIX MOIS PLUS TÔT · MAI 2026', .1, FRAMB), lambda: Particles(16, '€', LIMON, .3, speed=90, size=44), lambda: KText('IL BAISSE SES PRIX', 230, 110, '#ffffff', .6, .1, hl=(3,), box=True))),
+("Un menu à cinq euros", RM('02', '02_affiche_menu_5euros.mp4', 'Afiche o pantalla del menú a 5 € en un McDo francés (promoción de mayo 2026). Plano cerrado del precio.', 'McDo menu 5 euros affiche, McDonald\'s France petit prix 2026', 'Grabar en restaurante / fotos del kit de prensa McDonald\'s France (mayo 2026)', ov=lambda: [Counter('5 €', 960, 540, 380, LIMON, .1, .8, frm=9, glow=10), Burst(960, 540, LIMON, .9, 300), ST('MAI 2026', 1500, 230)])),
+("Des Best Of à sept euros cinquante", add(cards(('AVANT', '9 €', 'BEST OF', 'r'), ('5 MAI 2026', '7,50 €', 'BEST OF', 'g'), title='LA BAISSE', kicker='McDONALD\'S FRANCE'), lambda: Strike(250, 500, 530, 440, .9), lambda: DrawLine([(640, 470), (1260, 470)], VERDE, 1.3, .4, 8, arrow=True))),
+("Moins cher. Et pourtant", add(lambda a, b: Shot(a, b, plate_tex('grille'), [], cam=(1.0, 1.08, (.5, .5), (.5, .5)), name='mg'), lambda: Wipe(), lambda: KText('MOINS CHER.', 400, 210, '#ffffff', .15, .12, style='pop'), lambda: KText('ET POURTANT…', 660, 210, '#ffffff', .8, .14, hl=(1,), box=True, style='up'), lambda: Burst(960, 400, AZUL, .4, 420), lambda: Particles(26, 'dot', FRAMB, .5, speed=-80))),
 ("plus personne ne revient", RM('03', '03_salle_vide.mp4', 'Sala de un McDo casi vacía: mesas libres, pocas personas. Toma fija o travelling lento.', 'restaurant fast-food vide, salle McDonald\'s déserte', 'Grabar uno mismo (sin rostros reconocibles) / Pexels-Pixabay', ov=lambda: [T('PERSONNE NE REVIENT', 540, 150)])),
-("Aujourd'hui, on vous raconte comment", mascot_stage('LE ROI DU BURGER', 'PAS CHER… JUSQU\'ICI', 'smug')),
-("a fait payer ses clients jusqu'à les perdre", sc('resto', actors=[Walker(900, 1900, 920, 1.25, GREYS[0], face='neutral'), Walker(700, 1950, 940, 1.3, GREYS[1], face='neutral')], svg=[(chip(960, 300, 'CLIENTS PERDUS', FRAMB, 46), .3, 'pop')])),
+("Aujourd'hui, on vous raconte comment", mascot_stage('LE ROI DU BURGER', 'PAS CHER… JUSQU\'ICI', 'smug', svg=[(crown().replace('<path', '<path transform="translate(960,1440) scale(4.2)"'), .6, 'pop')], screen=[lambda: Burst(960, 330, LIMON, .7, 200)])),
+("a fait payer ses clients jusqu'à les perdre", add(sc('resto', actors=[Walker(900, 1900, 920, 1.25, GREYS[0], face='neutral'), Walker(700, 1950, 940, 1.3, GREYS[1], face='neutral')], svg=[(chip(960, 300, 'CLIENTS PERDUS', FRAMB, 46), .3, 'pop')]), lambda: Counter('−1 −2 −3', 960, 450, 1, FRAMB) if False else Sweep(.2, .7), lambda: DrawLine([(700, 640), (1750, 640)], FRAMB, .2, 1.2, 8, arrow=True))),
 ("Et pourquoi le karma le rattrape enfin", nn('down', 'Le karma', 'le rattrape enfin')),
-("Restez jusqu'à la fin", sc('server', svg=[(screen_box(660, 260, 600, 340, CIAN), 0, 'fade'), (LG(960, 470, 'PRIX = ?', 160, '#7defff'), .3, 'stamp')], hud={'corner': ('À LA FIN DE LA VIDÉO', 0)})),
+("Restez jusqu'à la fin", add(sc('server', svg=[(screen_box(660, 260, 600, 340, CIAN), 0, 'fade'), (LG(960, 470, 'PRIX = ?', 160, '#7defff'), .3, 'stamp')]), lambda: TagIn('RESTEZ JUSQU\'À LA FIN', .1, CIAN), lambda: Arc(960, 430, 300, CIAN, .2, 1.2), lambda: DrawLine([(200, 900), (500, 900), (560, 760), (660, 760)], CIAN, .3, .6, 5), lambda: DrawLine([(1720, 900), (1420, 900), (1360, 760), (1260, 760)], CIAN, .5, .6, 5))),
 ("le prix de votre Big Mac n'est peut-être même plus décidé par un humain", RM('04', '04_borne_commande_ecran.mp4', 'Primer plano de una borne/pantalla táctil de pedido en un McDo, dedo navegando el menú y precios.', 'borne de commande McDonald\'s, écran tactile commande fast-food', 'Grabar uno mismo en restaurante', ov=lambda: [T('DÉCIDÉ PAR UN ORDINATEUR ?', 540, 130, '#ffffff'), IC('q', 1700, 250, .6)])),
-("Mais d'abord, une question simple", cu('focus', neural=True, svg=[(qmark(1350, 360, 1.2), .5, 'pop')])),
+("Mais d'abord, une question simple", add(cu('focus', neural=True, svg=[(qmark(1350, 360, 1.2), .5, 'pop')]), lambda: Arc(960, 600, 360, AZUL, .2, 1.0), lambda: TagIn('UNE QUESTION SIMPLE', .1))),
 ("Comment une marque qui a vu grandir toute la France", RM('05', '05_famille_mcdo_souvenir.mp4', 'Familia o niños comiendo en un fast-food, ambiente cálido (sin logos de otras marcas). Puede ser foto antigua con movimiento.', 'famille fast-food enfants repas, anniversaire restaurant enfants', 'Pexels-Pixabay (licencia libre) / archivo familiar propio', 'deseable', ov=lambda: [LW('TOUTE UNE GÉNÉRATION', 'DEPUIS 1972')])),
 ("devenir celle où l'on réfléchit à deux fois avant d'entrer", stand('street', 760, 1.35, face='neutral', svg=[(thought(820, 420, 'J\'ENTRE ?'), .4, 'pop')])),
-("Commençons par ce qu'elle vous avait promis", ttl('LA PROMESSE', 'stand')),
+("Commençons par ce qu'elle vous avait promis", ttl('CE QU\'ELLE VOUS AVAIT PROMIS', 'stand')),
 # ================= HISTORIA (1948 → hoy)
 ("Mille neuf cent quarante-huit, en Californie", lambda a, b: film(a, b, '1948', sub='SAN BERNARDINO · CALIFORNIE', tl='ARCHIVES', flash=True)),
 ("Deux frères, Richard et Maurice McDonald", RM('06', '06_freres_mcdonald_archive.jpg', 'Foto de archivo de Richard y Maurice McDonald o del primer restaurante de San Bernardino (1948). Con zoom lento.', 'Richard Maurice McDonald frères photo archive, premier McDonald\'s San Bernardino 1948', 'Wikimedia Commons (dominio público) / sección historia de corporate.mcdonalds.com', ov=lambda: [LW('RICHARD & MAURICE McDONALD', 'SAN BERNARDINO · 1948')])),
 ("Plus de serveurs. Plus d'assiettes", wb('noir', title='LA RECETTE', texts=[(chip(560, 520, 'SERVEURS ✕', FRAMB), .2, 'pop'), (chip(1360, 520, 'ASSIETTES ✕', FRAMB), .7, 'pop'), (chip(960, 720, 'CARTE MINUSCULE', AZUL), 1.3, 'pop')])),
 ('Une carte minuscule', RM('60', '60_menu_1948_archive.jpg', "Foto de archivo del menú o del mostrador del primer McDonald's (años 40-50).", "premier menu McDonald's 1948 archive, McDonald's speedee service 1950s", 'Wikimedia Commons (dominio público / CC)', 'deseable', ov=lambda: [T('UNE CARTE MINUSCULE', 540, 150, '#ffffff')])),
 ("Et une cuisine organisée comme une chaîne d'usine", sc('kitchen', actors=[Stander(x, 930, 1.15, '#dce6ff', face='neutral', arm=('hold' if i % 2 else 'down'), flip=False) for i, x in enumerate((420, 720, 1020, 1320, 1620))])),
-("Le résultat, c'est un hamburger à quinze cents", wb('noir', texts=[(burger(700, 620, 2.2), .1, 'pop'), (LG(1300, 680, '15 ¢', 380, LIMON), .4, 'stamp')])),
+("Le résultat, c'est un hamburger à quinze cents", add(wb('noir', texts=[(burger(700, 620, 2.2), .1, 'pop')]), lambda: Counter('15 ¢', 1300, 560, 380, LIMON, .3, .9, glow=10), lambda: Arc(1300, 560, 250, LIMON, .3, 1.0), lambda: Burst(700, 580, LIMON, 1.2, 240))),
 ('Servi en quelques secondes', RM('79', '79_plateau_servi_comptoir.mp4', 'Bandeja servida y empujada sobre el mostrador hacia el cliente (manos), rápido.', 'plateau servi comptoir fast-food rapide', 'Grabar uno mismo', 'imprescindible', ov=lambda: [T('EN QUELQUES SECONDES', 540, 140, LIMON, glow=6)])),
 ("Retenez bien cette promesse", mascot_stage('LA PROMESSE', '', 'neutral', svg=[(chip(420, 520, 'ON SAIT CE QU\'ON MANGE', AZUL, 34), .8, 'pop')])),
 ("On est servi tout de suite", mascot_stage('LA PROMESSE', '', 'smug', svg=[(chip(420, 520, 'ON SAIT CE QU\'ON MANGE', AZUL, 34), 0, 'fade'), (chip(1500, 520, 'SERVI TOUT DE SUITE', AZUL, 34), .1, 'pop')])),
 ("Et on peut se le payer sans compter", mascot_stage('LA PROMESSE', '', 'smug', svg=[(chip(420, 520, 'ON SAIT CE QU\'ON MANGE', AZUL, 34), 0, 'fade'), (chip(1500, 520, 'SERVI TOUT DE SUITE', AZUL, 34), 0, 'fade'), (chip(960, 880, 'SANS COMPTER', LIMON, 46), .1, 'pop')])),
 ("En mille neuf cent soixante et un", RM('07', '07_ray_kroc_archive.jpg', 'Foto de archivo de Ray Kroc (años 50-60) o de una máquina de milk-shakes Multimixer.', 'Ray Kroc photo archive 1961, Multimixer milkshake machine', 'Wikimedia Commons / Library of Congress / sección historia de corporate.mcdonalds.com', ov=lambda: [LW('RAY KROC', 'VENDEUR DE MACHINES À MILK-SHAKES')])),
-("rachète l'affaire pour deux millions sept cent mille dollars", dc('1961 · LE RACHAT', '2,7 M$', 'POUR RACHETER L\'AFFAIRE', 'Les frères McDonald vendent à Ray Kroc', LIMON)),
-("Il ne voit pas des burgers", lambda a, b: worldmap(a, b, hl=[(k, '#4f7dff', .2 + i * .12, '', '') for i, k in enumerate(['840', '124', '250', '276', '826', '392', '036', '076', '484', '724', '380', '156', '643', '710', '356'])], label='UN SYSTÈME À COPIER')),
+("rachète l'affaire pour deux millions sept cent mille dollars", add(dc('1961 · LE RACHAT', '2,7 M$', 'POUR RACHETER L\'AFFAIRE', 'Les frères McDonald vendent à Ray Kroc', LIMON), lambda: TagIn('1961', .1, LIMON))),
+("Il ne voit pas des burgers", add(lambda a, b: worldmap(a, b, hl=[(k, '#4f7dff', .2 + i * .12, '', '') for i, k in enumerate(['840', '124', '250', '276', '826', '392', '036', '076', '484', '724', '380', '156', '643', '710', '356'])], label=''), lambda: KText('UN SYSTÈME À COPIER', 980, 110, '#ffffff', .3, .1, hl=(3,), box=True))),
 ("En mille neuf cent soixante-douze, ce système arrive en France", lambda a, b: frmap(a, b, pins=[('creteil', 'CRÉTEIL · 1972', '#ffe14d', .4)], zoom=(1.0, 1.2), focus=(.5, .3))),
 ('Et vous connaissez la suite', RM('61', '61_creteil_ville.mp4', "Vista de Créteil (lago, edificios 'choux' o calle), de stock o grabada.", 'Créteil ville vue, Créteil lac', 'Pexels / Pixabay (licencia libre, sin logos de TV) / Grabar uno mismo', 'deseable', ov=lambda: [LW('CRÉTEIL', 'LE PREMIER McDO DE FRANCE · 1972')])),
 ("Le premier anniversaire avec la couronne en carton", sc('table', actors=[Stander(760, 900, 1.0, BLEU, face='smile', extra=crown()), Stander(1160, 900, 1.25, GREYS[2], face='smile', flip=True)], hud={'corner': ('LES ANNÉES McDO', 0)})),
@@ -114,11 +128,11 @@ SHOTS = [
 ('celui de la sortie du lycée', RM('62', '62_lyceens_sortie.mp4', 'Adolescentes saliendo de un liceo o caminando en grupo (de espaldas, stock).', 'lycéens sortie lycée groupe de dos', 'Pexels / Pixabay (licencia libre, sin logos de TV)', 'deseable', ov=lambda: [ST('LA SORTIE DU LYCÉE', 1440, 260, bg=AZUL, col='#ffffff')])),
 ('celui de la route des vacances', RM('80', '80_route_vacances_voiture.mp4', 'Auto en autopista francesa en verano (stock o grabado como pasajero).', 'route des vacances autoroute été voiture', 'Pexels / Pixabay (licencia libre, sin logos de TV) / Grabar uno mismo', 'deseable', ov=lambda: [ST('LA ROUTE DES VACANCES', 1440, 260, bg=LIMON)])),
 ("Pendant des décennies, c'était l'endroit", RM('09', '09_famille_repas_fastfood.mp4', 'Familia comiendo en bandejas en un fast-food, risas, manos tomando papas. Sin rostros en primer plano si es grabado propio.', 'famille repas fast-food plateau, famille McDo', 'Pexels-Pixabay / grabar uno mismo con permiso', ov=lambda: [T('SANS REGARDER LE TICKET', 540, 140)])),
-("Aujourd'hui, McDonald's France, c'est mille six cent vingt-neuf restaurants", lambda a, b: frmap(a, b, pins=[(k, '', '#ffe14d', .2 + i * .1) for i, k in enumerate(['paris', 'lille', 'strasbourg', 'lyon', 'marseille', 'toulouse', 'bordeaux', 'nantes', 'dijon'])], label='1 629 RESTOS', hud={'corner': ('SOURCE : FRANCE SNACKING', 0)})),
+("Aujourd'hui, McDonald's France, c'est mille six cent vingt-neuf restaurants", add(lambda a, b: frmap(a, b, pins=[(k, '', '#ffe14d', .2 + i * .1) for i, k in enumerate(['paris', 'lille', 'strasbourg', 'lyon', 'marseille', 'toulouse', 'bordeaux', 'nantes', 'dijon'])], label='', hud={'corner': ('SOURCE : FRANCE SNACKING', 0)}), lambda: Counter('1 629', 420, 400, 230, LIMON, .2, 1.4, glow=8), lambda: KText('RESTAURANTS', 560, 70, '#ffffff', .6, .1, x=420))),
 ("et six milliards cent cinquante millions d'euros", dc('McDONALD\'S FRANCE · 2025', '6,15 Md€', 'CHIFFRE D\'AFFAIRES', 'Source : classement France Snacking', LIMON)),
 ("Personne ne vend plus de burgers que lui", RM('10', '10_mcdo_drive_jour.mp4', 'Drive de un McDo en Francia con fila de autos, de día.', 'McDonald\'s drive France voitures file, McDo drive', 'Grabar uno mismo / Pexels-Pixabay', ov=lambda: [ST('Nº 1 EN FRANCE', 1450, 260, bg=LIMON)])),
-("Et c'est justement au sommet que McDo va commettre trois erreurs", mascot_stage('3 ERREURS', 'AU SOMMET', 'shock', flash=True)),
-("Trois décisions qui", sc('resto_empty', svg=[(LG(960, 420, '1 · 2 · 3', 220, '#ffffff'), .2, 'stamp'), (chip(960, 620, 'LES SALLES SE VIDENT', FRAMB, 44), .8, 'pop')])),
+("Et c'est justement au sommet que McDo va commettre trois erreurs", mascot_stage('3 ERREURS', 'AU SOMMET', 'shock', flash=True, screen=[lambda: Wipe(), lambda: Burst(960, 205, FRAMB, .3, 300)])),
+("Trois décisions qui", add(sc('resto_empty', svg=[(chip(960, 620, 'LES SALLES SE VIDENT', FRAMB, 44), .9, 'pop')]), lambda: KText('1 2 3', 400, 230, '#ffffff', .1, .25, style='pop', hl=(2,)), lambda: Burst(1180, 400, FRAMB, .7, 200))),
 # ================= ERREUR 1 — papel crema
 ("Erreur numéro un : faire grimper le ticket", lambda a, b: paper(a, b, 'ERREUR NUMÉRO UN', 'faire grimper le ticket', items=[(ticket(960, 500, [('BIG MAC', '↑'), ('FRITES', '↑'), ('BOISSON', '↑')], '???', 1.0), .9)])),
 ("Après la pandémie, tout augmente", wb('grille', title='TOUT AUGMENTE', stickers=[('VIANDE ↑', 480, 480, .3), ('HUILE ↑', 1400, 470, .7), ('ÉNERGIE ↑', 560, 780, 1.1), ('SALAIRES ↑', 1360, 780, 1.5)])),
@@ -337,7 +351,13 @@ def build():
     for i, (a, f) in enumerate(SHOTS):
         t0 = 0.0 if i == 0 else max(0.0, starts[i] - 0.08)
         t1 = (starts[i + 1] - 0.08) if i + 1 < len(SHOTS) else END + 3.5
-        sh = f(t0, t1); sh.anchor = a; out.append(sh)
+        sh = f(t0, t1); sh.anchor = a
+        if not getattr(sh, 'real', None):
+            if t0 < 480:
+                if i % 2 == 0: sh.screen.append(Particles(18, 'dot', HIELO if i % 4 else LIMON, .0, seed=i, speed=40))
+                if i % 3 == 0: sh.screen.append(Sweep(.15, .8, strength=.22))
+            elif getattr(sh, 'flash', False): sh.screen.append(Wipe())
+        out.append(sh)
     return out
 
 if __name__ == '__main__':
