@@ -1,0 +1,37 @@
+# Render de bloques de animación (entre huecos de material real). Uso: python3 render_de.py <worker> <nworkers> <outdir>
+import sys, os, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shotlist as S
+from engine import split_long, encode, FPS
+
+def blocks():
+    shots = S.build(); out = []; cur = []
+    for s in shots:
+        if getattr(s, 'real', None):
+            if cur: out.append(cur); cur = []
+            out.append([s])
+        else: cur.append(s)
+    if cur: out.append(cur)
+    res = []; na = 0; nr = 0
+    for b in out:
+        f0, f1 = round(b[0].t0 * FPS), round(b[-1].t1 * FPS)
+        if getattr(b[0], 'real', None):
+            nr += 1; r = b[0].real; r['num'] = nr; r['fname'] = f'{nr:02d}_' + r['fname'].split('_', 1)[1]
+            res.append(dict(kind='real', f0=f0, f1=f1, num=nr, fname=r['fname'], shot=b[0]))
+        else:
+            na += 1; res.append(dict(kind='anim', f0=f0, f1=f1, num=na, fname=f'A{na:02d}_{f0/FPS:07.2f}.mp4', shots=b))
+    return res
+
+if __name__ == '__main__':
+    w, nw, od = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
+    bl = [b for b in blocks() if b['kind'] == 'anim']
+    load = [0] * nw; mine = []
+    for b in sorted(bl, key=lambda b: -(b['f1'] - b['f0'])):
+        k = load.index(min(load)); load[k] += b['f1'] - b['f0']
+        if k == w: mine.append(b)
+    for b in sorted(mine, key=lambda b: b['f0']):
+        out = os.path.join(od, b['fname'])
+        if os.path.exists(out + '.done'): continue
+        sh = split_long(b['shots'])
+        encode(sh, out, t_start=b['f0'] / FPS, t_end=b['f1'] / FPS, crf=20)
+        open(out + '.done', 'w').write('ok'); print('done', b['fname'], flush=True)

@@ -54,7 +54,17 @@ Hoja de estilo: `muestras/Selbst_Schuld_Estilo.jpg`.
 - Todos los textos y botones en alemán ("ABONNIEREN", "KOMMENTIEREN"); nada en otro idioma.
 
 ## Sonidos
-PENDIENTE: se definen en el primer video producido, siguiendo los del video de referencia, y se anotan aquí.
+Definidos en Toblerone (2026-12-16), todos sintetizados por Claude (sin licencias de terceros); el código está en `videos/2026-12-16-toblerone/audio_de.py`.
+- Cambio de plano: whoosh suave (360–4200 Hz); antes de una toma real, whoosh más grave.
+- Golpe de impacto (plano con destello, cifras): golpe grave con cuerpo (48 Hz que cae) + whoosh invertido antes.
+- Títulos de capítulo: metal grave (stab de 55 Hz saturado) + máquina de escribir.
+- Escenas de papel y contadores: teclas de máquina de escribir.
+- Sellos ("VERBOTEN", "BLOCKIERT"): golpe grave corto + tecla.
+- Dinero, multas, recompras: caja registradora (clic + campana).
+- Elementos que aparecen: tic agudo (1,2–1,8 kHz), nunca el mismo tono seguido.
+- Momentos de karma: "tape-stop" (tono que se frena).
+- Firma del canal en la frase final: dos notas graves de piano (La → Sol#) con golpe.
+- Música: cama propia de documental oscuro (piano en menor en corcheas + drone grave + pulso suave), distinta en cada video (tonalidad, tempo y progresión por sección). Mezcla: narración al frente, música unos 18 dB debajo con compresión por la voz, efectos discretos; final a −14 LUFS.
 
 ## Diferencias con los otros canales
 Bem Feito (PT) es verde de punta a punta (menta y lima, atardecer verde, Anton y Space Grotesk). Selbst Schuld es noche dorada y naranja con morado, Bebas Neue e Inter.

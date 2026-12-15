@@ -35,4 +35,17 @@ Todos con la misma fórmula de título y el mismo esqueleto de guion. Sirven com
 Edición de referencia (Nordsee, 20:18): apertura con tomas reales + precio en texto grande, capítulos en papel crema, botón de comentar a mitad, suscribirse cerca del final.
 
 ## Fichas (desde el primer video producido con el sistema)
-(vacío)
+
+### 2026-12-16 · Toblerone
+- Título (estructura): lo decide el dueño (en Trello: frase de karma). Sugerencia pendiente: error concreto.
+- Gancho del guion: objeto (la caja en la mano, "Etwas fehlt").
+- Frase de cierre: versión A.
+- 1. Apertura: toma real de la mano con la caja (3,7 s) → cuadrícula azul con la barra y "ETWAS FEHLT" con destello → cifra "50 JAHRE" en negro.
+- 2. Proporción: ~66 % animación / ~34 % tomas reales (60 huecos, 393 s).
+- 3. Orden y duración de bloques: gancho de 66 s muy denso (17 planos) → contexto 100 s alternando 3 tomas reales y animación → Fehler 1 (2:09) → Fehler 2 (3:19) → suscribirse → Fehler 3 (2:56) → karma largo (6:06) → equilibrio → futuro → comentarios → adelanto → aeropuerto → cierre.
+- 4. Duración de planos: media de 5,2 s por plano en los primeros 8 min, con recortes automáticos cada ~3,5 s (cambio visual cada 2–4 s).
+- 5. Capítulos: Fehler 1 = papel crema, Fehler 2 = cuadrícula azul, Fehler 3 = fondo negro, Karma = título gigante en negro ("HIER BEGINNT DAS KARMA").
+- 6. Transiciones: cortes con whoosh; destellos blancos en cifras y capítulos; acercamientos (punch-ins) en planos largos.
+- 7. Comentarios: botón a 10:02 (52 %) con sticker "Was zahlst du für Schokolade?" y a 18:00 · Suscribirse: 8:03 (41 %) y 18:16 (94 %).
+- 8. Música: piano en La menor a 84 BPM, tres colores de progresión (gancho / errores / karma).
+- 9. Tipos de gráfica: mapas (ruta Bern–Bratislava, flechas de comercio UE), bloques 3D (gramos, Marabou, 90/10), barras, líneas (cacao, precios Mondelez), contadores (337,5 Mio. €, 9 Mrd. $, 95 %, 90 %), citas, titulares en papel, cadenas de pasos, cuenta regresiva.
