@@ -384,4 +384,29 @@ def build():
             sh = fn(t0, t1)
         sh.name = sh.name or str(ph); sh.anchor = ph
         shots.append(sh)
+    apply_mg(shots)
     return shots
+
+def apply_mg(shots):
+    """Motion graphics: subtítulos cinéticos, transiciones animadas, números que cuentan y pulsos."""
+    import json as _j, mg
+    W_ = [(a, b, w) for sg in _j.load(open('words.json')) for a, b, w in sg['w']]
+    CH = mg.chunks([list(x) for x in mg.words_fixed(W_)])
+    k = 0
+    for sh in shots:
+        real = getattr(sh, 'real', None); kind = getattr(sh, 'kind', '')
+        if not real and kind != 'title_card' and not (sh.hud or {}).get('title'):
+            sh.screen.append(mg.Subs(sh.t0, CH))
+        # transiciones: todas las del inicio (8 min) y una de cada tres después
+        if not real and (sh.t0 < 480 or k % 3 == 0):
+            fn = mg.TRANS[k % len(mg.TRANS)]
+            sh.screen.append(Fn(lambda fr, lt, d, fn=fn: fn(fr, lt), world=False))
+        k += 1
+        # contadores del HUD que cuentan desde 0
+        h = sh.hud or {}
+        for key in ('counter', 'counter2'):
+            if key in h and isinstance(h[key][0], str) and mg.NUM_RE.match(h[key][0]):
+                big, cap, t_, *rest = h[key]
+                h[key] = (lambda lt, big=big, t_=t_: mg.roll_text(big, min(1, max(0, (lt - t_) / .9))), cap, t_, *rest)
+        if kind == 'datacard':
+            sh.screen.insert(0, mg.Pulse(960, 470, r0=230, t_in=.4))

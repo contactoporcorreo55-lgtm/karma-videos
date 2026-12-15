@@ -137,7 +137,7 @@ def text_tile(txt, fname, size, color=TXT, spacing=0, glow=0, glowcol=None, var=
 
 # ---------- HUD (estilo HUMANO 2.0, verde) ----------
 def hud_counter_tiles(big, cap):
-    return (text_tile(big, 'anton', 120, '#ff3448', 2, glow=10, glowcol='#ff3448'),
+    return (text_tile(big, 'anton', 120, '#ff3448', 2, glow=4, glowcol='#8a0c1c'),
             text_tile(cap, 'sgb', 28, '#f6e6e0', 7))
 def hud_lower_tiles(title, sub):
     return (text_tile(title, 'sgb', 50, '#fff1e0', 4), text_tile(sub, 'mono', 20, '#e3c6bf', 4))

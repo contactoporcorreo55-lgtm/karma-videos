@@ -1,6 +1,6 @@
 # Biblioteca de cenas Bem Feito (fundos, objetos e fábricas de planos)
 from engine import *
-import json as _json
+import json as _json, re
 MAPS = _json.load(open(os.path.join(HERE, 'maps_es.json')))
 R = random.Random(21)
 
@@ -112,7 +112,7 @@ def paper(t0, t1, kicker, title, items=(), flash=True, name=''):
 
 def film(t0, t1, big, sub='', tl='', tr='', flash=True, name=''):
     plate = plate_tex('filme')
-    lays = [L(f'<text x="960" y="650" text-anchor="middle" font-family="YLT Display" font-size="{400 if len(big)<=8 else 300}" fill="#fff1e0" filter="url(#glow)">{big}</text>', .15, 'stamp', .35)]
+    lays = [_rollnum(big, 960, 650, 400 if len(big) <= 8 else 300, '#fff1e0', .15)]
     if sub: lays.append(L(f'<text x="960" y="800" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="44" letter-spacing="10" fill="#e3c6bf">{sub}</text>', .6, 'up'))
     if tl: lays.append(L(f'<text x="150" y="140" font-family="Barlow Condensed" font-weight="700" font-size="34" letter-spacing="3" fill="#fff1e0">▶ {tl}</text>', 0, 'fade'))
     if tr: lays.append(L(f'<text x="1770" y="140" text-anchor="end" font-family="Barlow Condensed" font-weight="700" font-size="34" letter-spacing="3" fill="#fff1e0">{tr}</text>', 0, 'fade'))
@@ -142,12 +142,27 @@ def neon(t0, t1, icon, l1, l2, col2=MENTA, flash=False, name=''):
             L(f'<text x="900" y="580" font-family="YLT Display" font-size="{min(104, int(960/(max(1,len(l2))*0.47)))}" fill="{col2}">{l2}</text>', .9, 'up', .4)]
     return Shot(t0, t1, plate, lays, cam=(1.0, 1.06, (.5, .5), (.52, .5)), flash=flash, name=name)
 
+def _rollnum(big, x, ybase, size, col, t_in, dur=.9):
+    """Número grande que cuenta desde 0 (motion graphics) y luego queda fijo; texto sin cifra entra con golpe."""
+    import mg as _mg
+    has = bool(_mg.NUM_RE.match(big)) and not re.search(r'\d{2}/\d{2}', big) and not big.startswith('AÑOS')
+    def f(img, lt, d):
+        if lt < t_in: return
+        p = min(1.0, (lt - t_in) / dur)
+        txt = _mg.roll_text(big, p) if has else big
+        t = text_tile(txt, 'anton', int(size * 1.1), col, 2, glow=4, glowcol='#6a0a16' if col != '#fff1e0' else '#ff3448')
+        s = 1.0 if has else (1.35 - .35 * ease(min(1, (lt - t_in) / .3)))
+        if abs(s - 1) > .01: t = cv2.resize(t, None, fx=s, fy=s)
+        a = ease(min(1, (lt - t_in) / .15))
+        blend(img, t, x * 1.1 - t.shape[1] / 2, ybase * 1.1 - t.shape[0] * .82, a)
+    return Fn(f)
+
 def datacard(t0, t1, kicker, big, label, source, bigcol=CORAL, flash=False, name=''):
     plate = plate_tex('mapa')
     panel = (f'<rect x="560" y="210" width="800" height="640" rx="26" fill="#14070acc" stroke="#ff3448" stroke-width="3" filter="url(#glow)"/>')
     lays = [L(panel, 0, 'fade', .3),
             L(f'<g><rect x="{960-len(kicker)*11-30}" y="250" width="{len(kicker)*22+60}" height="56" rx="14" fill="#1c080c" stroke="#ff3448" stroke-width="3"/><text x="960" y="289" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="26" letter-spacing="3" fill="#fff1e0">{kicker}</text></g>', .1, 'pop'),
-            L(f'<text x="960" y="560" text-anchor="middle" font-family="YLT Display" font-size="{220 if len(big)<=6 else 160}" fill="{bigcol}" filter="url(#glow)">{big}</text>', .35, 'stamp'),
+            _rollnum(big, 960, 560, 220 if len(big) <= 6 else 160, bigcol, .35),
             L(f'<text x="960" y="650" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="38" letter-spacing="2" fill="#fff1e0">{label}</text>', .7, 'up'),
             L(f'<g><rect x="660" y="700" width="600" height="80" rx="14" fill="#3c0a12aa" stroke="#ff3448" stroke-width="3"/><text x="960" y="752" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="26" letter-spacing="1" fill="#ffd9dc">{source}</text></g>', 1.0, 'up')]
     return Shot(t0, t1, plate, lays, cam=(1.0, 1.05, (.5, .5), (.5, .5)), flash=flash, name=name)
