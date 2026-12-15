@@ -150,10 +150,10 @@ def shelfshare(t0, t1, flash=False):
                 else: c = (60, 40, 200)                            # Takis (roxo/vermelho)
                 x = int((50 + i * 118) * 1.1); yy = int((y - 60) * 1.1)
                 cv2.rectangle(img, (x, yy), (x + 100, yy + 120), c, -1)
-        blend(img, tl['FRITO-LAY'], 200, 900)
+        blend(img, tl['FRITO-LAY'], 330, 900)
         if p > .3: blend(img, tl['MARCA PRÓPRIA'], 1150, 900, ease((p - .3) * 3))
         if p > .6: blend(img, tl['TAKIS'], 1800, 900, ease((p - .6) * 3))
-    sh = Shot(t0, t1, plate, [Fn(f)], cam=(1.0, 1.05, (.5, .5), (.5, .5)), flash=flash, hud={'corner': ('UÓLMART · MAIS DE 1 ANO AVISANDO', .2)})
+    sh = Shot(t0, t1, plate, [Fn(f)], cam=(1.0, 1.05, (.5, .5), (.5, .5)), flash=flash, hud={'corner': ('WALMART · MAIS DE 1 ANO AVISANDO', .2)})
     sh.kind = 'bars'; return sh
 
 def ov_tag(price, sub, x=1450, y=330, t_in=.4):
