@@ -34,10 +34,10 @@ for a,b in recolor:
     assert a in src, a[:60]; src=src.replace(a,b)
 exec(src)
 BLEU="#3f6fff"; FRAMB="#ff3d7f"; ICE="#8fb0ff"; TXT="#f4f1ff"
-F={'bebas':'/root/.fonts/BebasNeue.ttf','sorab':'/root/.fonts/Sora-Bold.ttf','sorax':'/root/.fonts/Sora-ExtraBold.ttf','sora':'/root/.fonts/Sora-SemiBold.ttf',
+F={'bebas':'/root/.fonts/LeagueGothic.ttf','sorab':'/root/.fonts/Sora-Bold.ttf','sorax':'/root/.fonts/Sora-ExtraBold.ttf','sora':'/root/.fonts/Sora-SemiBold.ttf',
    'play':'/root/.fonts/PlayfairDisplay-Black.ttf','hand':'/root/.fonts/RockSalt.ttf'}
 def fnt(n,s): return ImageFont.truetype(F[n],s)
-F_BIG=fnt('bebas',150); F_CAP=fnt('sorab',22); F_LT=fnt('sorax',40); F_TITLE=fnt('bebas',140)
+F_BIG=fnt('bebas',170); F_CAP=fnt('sorab',22); F_LT=fnt('sorax',40); F_TITLE=fnt('bebas',160)
 _c={}
 def spaced(txt,font,fill,spacing=0,glow=0,glowcol=None):
     d=ImageDraw.Draw(Image.new("RGBA",(4,4)))

@@ -2,21 +2,31 @@
 
 Aprobada por el usuario el 15 de diciembre de 2026, en el primer video (McDonald's). No cambia en los siguientes videos.
 
-## Paleta "nuit parisienne": azul eléctrico + frambuesa sobre casi negro
-| Uso | Color |
+## Paleta (principal azul eléctrico, combinado con varios colores como en Selbst Schuld)
+Hoja visual: `muestras/Ils_lont_cherche_Estilo.jpg`. Plantillas de escenas: `motor/escenas_fr.html`.
+| Color | Uso |
 |---|---|
-| Fondo (casi negro azulado) | `#020309` / `#05060f` / `#090c22` |
-| Azul eléctrico (acento principal: aros de luz, marcos, barras, protagonista) | `#4f7dff` / `#3f6fff` |
-| Azul hielo (bordes de luz, letreros pequeños) | `#8fb0ff` |
-| Frambuesa (contadores, precios, lo negativo, el karma, directivos) | `#ff3d7f` / `#ff5c96` |
-| Texto | `#f4f1ff` |
-| Cielo | negro → azul noche → violeta → rosa en el horizonte |
+| `#04050D` | Noche / escenario (fondo principal, casi negro) |
+| `#0C1440` | Cielo azul noche |
+| `#10121C` | Escenario carbón |
+| `#4F7DFF` | **Azul eléctrico, color principal**: reflectores, aros, marcos, barras, protagonista |
+| `#8FB0FF` | Azul hielo: letreros pequeños, líneas de apoyo |
+| `#DCE6FF` | Brillo de reflectores y lámparas |
+| `#26D07C` | Verde: dato positivo (+) |
+| `#FF3D7F` | Frambuesa: karma, dato negativo (–), precios, directivos |
+| `#7B5CFF` | Violeta: bloques 3D isométricos |
+| `#3DE0FF` | Cian neón: monitos de línea, letreros neón |
+| `#FFE14D` | Limón: resaltados, cifras sobre negro, stickers |
+| `#EDE6D6` | Papel crema (capítulos en papel) |
+| `#05082A` + líneas `#4F7DFF` al 28 % | Cuadrícula azul |
+| `#F4F1FF` | Texto |
 
-## Tipografías (todas de Google Fonts / @fontsource, convertidas a TTF en `/root/.fonts/`)
-- **Bebas Neue**: títulos de capítulo, números gigantes, texto grande sobre tomas.
-- **Sora** (SemiBold/Bold/ExtraBold): letreros, tarjetas, HUD, botones.
-- **Playfair Display** (Black/Bold Italic): subtítulo del capítulo y citas.
-- **Rock Salt**: notas y anotaciones a mano (Caveat Brush es de Ya Les Tocó).
+## Tipografías (fontsource, convertidas a TTF en `/root/.fonts/`)
+- **League Gothic**: texto gigante sobre tomas, cifras, capítulos.
+- **Sora** ExtraBold con brillo azul: títulos de escena; Sora Bold espaciado: línea de apoyo; Sora SemiBold: barra de subtítulo y HUD.
+- **Playfair Display Italic**: subtítulo de capítulo y citas.
+- **Rock Salt**: notas a mano sobre papel y recortes.
+(Bebas Neue es de Selbst Schuld, Anton de Bem Feito, Barlow/Caveat Brush de Ya Les Tocó.)
 
 ## Formato 2D = motor HUMANO 2.0 recoloreado (`motor/ilc.py`, rig en `motor/rig_base.py`)
 - Stickman de perfil, cabeza negra, ojos de punto blanco.
@@ -25,11 +35,13 @@ Aprobada por el usuario el 15 de diciembre de 2026, en el primer video (McDonald
 - Ambiente: calle parisina de noche (edificios haussmannianos, Torre Eiffel en silueta), faroles fríos, bruma, partículas, bloom, grano y viñeta fuerte.
 - Primer plano (`bust`) con aro azul y líneas neuronales blancas.
 - HUD:
-  - contador en Bebas frambuesa con brillo y leyenda espaciada en Sora;
+  - contador en League Gothic frambuesa con brillo y leyenda espaciada en Sora;
   - letrero abajo a la izquierda con barra azul y punto frambuesa;
   - texto pequeño arriba a la derecha en azul hielo;
-  - título de capítulo en Bebas blanco con brillo azul y subtítulo en Playfair frambuesa.
-- Escenas de apoyo del formato (mismas piezas que los otros canales, en esta paleta): escenario con reflectores, gráfica/dato con fuente, papel crema con recortes, película vieja, negro granulado, cuadrícula, tomas reales con texto encima.
+  - título de capítulo en League Gothic blanco con brillo azul y subtítulo en Playfair frambuesa.
+- Escenas del formato (plantillas en `motor/escenas_fr.html`): escenario con reflectores + mascota, stickman en París de noche, mapa con líneas azules, paneles 3D isométricos violeta, monitos de línea neón (cian/frambuesa), papel crema con tachado y nota a mano, fondo negro con recortes, cuadrícula azul con ventanas, texto gigante sobre toma real.
+- Mascota: cabeza negra con aro azul eléctrico, cuerpo azul y bufanda frambuesa.
+- Lo que pone el editor (tomas, fotos, recortes) no se recolorea; todo lo que hace Claude usa esta paleta.
 
 ## Sonidos (sintetizados, sin bancos ajenos)
 - Clic de máquina de escribir en los textos.
@@ -45,7 +57,7 @@ S'ABONNER · COMMENTER · ERREUR NUMÉRO UN / DEUX / TROIS · ILS L'ONT CHERCHÉ
 ## Diferencias con los otros canales
 - Selbst Schuld (DE): reflectores dorados, mascota con borde naranja.
 - Bem Feito (PT): verde menta/lima, Anton + Space Grotesk.
-- Ils l'ont cherché: azul eléctrico + frambuesa sobre casi negro, Bebas + Sora + Playfair, bufanda frambuesa y París de noche.
+- Ils l'ont cherché: azul eléctrico como principal (con frambuesa, verde, violeta, cian y limón) sobre casi negro, League Gothic + Sora + Playfair, bufanda frambuesa y París de noche.
 
 ## Variación (obligatoria)
 La identidad no cambia, pero ningún video se arma igual que el anterior: ficha de variación en `historial.md` antes de cada video (apertura, proporción, orden de bloques, capítulos, transiciones, posiciones de comentar/suscribirse, música y tipos de gráfica).
