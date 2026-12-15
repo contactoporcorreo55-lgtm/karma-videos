@@ -1,0 +1,234 @@
+MAPA DE TIEMPOS — Ya Les Tocó · KFC · 18:36 · 30 fps · 1920x1080 · ~35 % material real / ~65 % animación
+"CÓMO ARMAR EN FILMORA: V1 = Ya Les Toco - KFC - ANIMACION COMPLETA.mp4 en 00:00 (trae narración, efectos y música). En cada fila ""MATERIAL DEL EDITOR"" pon tu clip en V2 con el inicio y la duración exactos (tapa el marcador con borde amarillo). Si hay overlay, ponlo en V3 en el mismo inicio. En los fondos crema/cuadrícula, coloca el RECORTE PNG encima del recuadro punteado que dice su nombre."
+
+Nº,Inicio (mm:ss.cc),Fin,Duración (s),Qué va,Tipo de plano,Material del editor (pista V2),"Overlay con transparencia (pista V3, encima del material)","Recortes PNG (pista V2, sobre el recuadro punteado)",Texto en pantalla (HUD),Narración
+001,00:00.00,00:03.42,3.42,Animación de Claude (ya está en el video),Mapa de EE. UU.,,,,"TEXAS, EE. UU. / 16 DE NOVIEMBRE DE 2026 · LA BANCARROTA","Texas, 16 de noviembre de 2026."
+002,00:03.42,00:06.46,3.04,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,01_kfc_exterior_eeuu_noche.mp4,OV_01_01_kfc_exterior_eeuu_noche.mov,,,Una empresa que opera 84 restaurantes KFC
+003,00:06.46,00:08.74,2.28,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,NOVIEMBRE 2026,se declara en bancarrota.
+004,00:08.74,00:11.40,2.66,Animación de Claude (ya está en el video),Dato con fuente,,,,,Debe casi 73 millones de dólares.
+005,00:11.40,00:15.24,3.84,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,02_kfc_cerrado_letrero.mp4,OV_02_02_kfc_cerrado_letrero.mov,,,Dejó de pagarle a la marca y ya está cerrando restaurantes.
+006,00:15.24,00:20.18,4.94,Animación de Claude (ya está en el video),Mapa de China,,,,+5 / KFC NUEVOS POR DÍA · ESA MISMA SEMANA,"Esa misma semana, en China, KFC abre más de 5 restaurantes por día."
+007,00:20.18,00:23.26,3.08,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,03_pollo_frito_cubeta_close.mp4,OV_03_03_pollo_frito_cubeta_close.mov,,,Es la marca de pollo frito más famosa del planeta.
+008,00:23.26,00:26.30,3.04,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_cubeta_kfc.png,,La cubeta roja y blanca que todos reconocemos. Y
+009,00:26.30,00:30.44,4.14,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,ESTADOS UNIDOS / DONDE NACIÓ · YA NO LO QUIEREN,en el KFC
+010,00:30.44,00:33.36,2.92,Animación de Claude (ya está en el video),Mapamundi,,,,,"conquistó el mundo entero y al mismo tiempo,"
+011,00:33.36,00:35.92,2.56,Animación de Claude (ya está en el video),Primer plano del personaje,,,,PERDIÓ SU CASA,perdió el lugar más importante de todos.
+012,00:35.92,00:40.54,4.62,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_logo_chickfila.png + RECORTE_logo_popeyes.png + RECORTE_logo_raising_canes.png + RECORTE_logo_wingstop.png,,"Te voy a mostrar a los cuatro rivales que le quitaron el pollo, pieza por pieza."
+013,00:40.54,00:44.42,3.88,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,EL CORONEL / EL PRIMERO EN ADVERTIR,Y por qué el primero en advertir todo esto fue el propio Coronel Sánders.
+014,00:44.42,00:49.08,4.66,Animación de Claude (ya está en el video),Mapa de México,,,,QUÉDATE HASTA EL FINAL,"Y quédate hasta el final, porque te voy a contar qué está a punto de llegar a México."
+015,00:49.08,00:54.86,5.78,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,04_kfc_mexico_sucursal.mp4,OV_04_04_kfc_mexico_sucursal.mov,,,"Algo que, según la prensa de negocios, ya tiene preocupados a KFC y a Pópais aquí mismo."
+016,00:54.86,00:56.80,1.94,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,"Pero primero, una pregunta."
+017,00:56.80,01:04.80,8.00,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,¿Cómo una cadena con más de 3 .500 restaurantes en Estados Unidos termina vendiendo menos que una que tiene menos de mil?
+018,01:04.80,01:07.04,2.24,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,05_fila_restaurante_pollo.mp4,OV_05_05_fila_restaurante_pollo.mov,,,Porque eso fue exactamente lo que pasó.
+019,01:07.04,01:16.98,9.94,Animación de Claude (ya está en el video),Gráfica de barras,,,,,"En 2025, cuatro cadenas de pollo le vendieron más a los estadounidenses que KFC. Chick -fil -A, Pópais, Racing Canes y Wingstop."
+020,01:16.98,01:22.18,5.20,Animación de Claude (ya está en el video),Película/VHS con número,,,,,La marca que convirtió el pollo frito en un negocio mundial quedó en quinto lugar en su propio país.
+021,01:22.18,01:25.54,3.36,Animación de Claude (ya está en el video),Primer plano del personaje,,,,LO MÁS EXTRAÑO,Y lo más extraño es que no fue por falta de clientes.
+022,01:25.54,01:34.02,8.48,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,06_gente_comiendo_pollo_restaurante.mp4,OV_06_06_gente_comiendo_pollo_restaurante.mov,,,"Según la firma de investigación Tecnomic, ese año las ventas de las grandes cadenas de pollo en Estados Unidos crecieron 5 .3%."
+023,01:34.02,01:36.92,2.90,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,07_freidora_pollo.mp4,OV_07_07_freidora_pollo.mov,,,El pollo estaba más de moda que nunca.
+024,01:36.92,01:41.26,4.34,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,Pero las ventas de KFC en ese mismo país cayeron 4 .6 %
+025,01:41.26,01:46.70,5.44,Animación de Claude (ya está en el video),Dato con fuente,,,,,y no era la primera vez. Un año antes ya habían bajado más de 5%.
+026,01:46.70,01:54.62,7.92,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,"Es decir, KFC no perdió porque cuando más pollo frito se estaba vendiendo."
+027,01:54.62,01:57.38,2.76,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,08_cubeta_mesa_familiar.mp4,OV_08_08_cubeta_mesa_familiar.mov,,,Y cómo llegó una marca tan grande a ese punto.
+028,01:57.38,01:59.80,2.42,Animación de Claude (ya está en el video),Título en pantalla,,,,EL HOMBRE DE TRAJE BLANCO,"Todo empieza con un hombre de traje blanco que,"
+029,01:59.80,02:03.20,3.40,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_coronel_sanders_foto.png,,"irónicamente, terminaría odiando lo que su empresa se volvió."
+030,02:03.20,02:08.52,5.32,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,"CORBIN, KENTUCKY / LA GRAN DEPRESIÓN · AÑOS 30","George Sending Nigg, Bihander, vendía pollo frito. En una Perala Sanders vendía pollo frito"
+031,02:08.52,02:14.50,5.98,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,09_sanders_cafe_foto.jpg,OV_09_09_sanders_cafe_foto.mov,,,"en una gasolinera junto a una carretera, en un pueblo de Kentucky llamado Corbin, en plena gran depresión."
+032,02:14.50,02:17.58,3.08,Animación de Claude (ya está en el video),Ícono neón + frase,,,,,"George, Tecnis, no inventó el pollo frito."
+033,02:17.58,02:21.38,3.80,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,10_pollo_casero_sartén.mp4,OV_10_10_pollo_casero_sartén.mov,,,En el sur de Estados Unidos se cocinaba en casa desde mucho antes.
+034,02:21.38,02:26.24,4.86,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,,"Lo que él hizo fue encontrar la forma de servirlo rápido, siempre igual y para mucha gente."
+035,02:26.24,02:27.78,1.54,Animación de Claude (ya está en el video),Capítulo en papel,,,,,Tenía dos armas.
+036,02:27.78,02:32.26,4.48,Animación de Claude (ya está en el video),Película/VHS con número,,,,,"La primera, su receta de once hierbas y especias, que se convertiría en uno de los"
+037,02:32.26,02:34.98,2.72,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,11_especias_receta.mp4,OV_11_11_especias_receta.mov,,,secretos comerciales más famosos del mundo.
+038,02:34.98,02:37.98,3.00,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,,,"La segunda, una olla de presión adaptada para freír"
+039,02:37.98,02:42.32,4.34,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,12_olla_presion_vapor.mp4,OV_12_12_olla_presion_vapor.mov,,,que cocinaba el pollo mucho más rápido que una sartén sin perder el sabor.
+040,02:42.32,02:44.56,2.24,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,Pero su verdadera genialidad fue otra.
+041,02:44.56,02:47.82,3.26,Animación de Claude (ya está en el video),Mapa de EE. UU.,,,,60+ / AÑOS DE EDAD · AÑOS 50,"En los años 50, ya con más de 60 años de edad,"
+042,02:47.82,02:52.78,4.96,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,13_carretera_auto_antiguo.mp4,OV_13_13_carretera_auto_antiguo.mov,,,"empezó a recorrer el país en su auto, ofreciéndole su receta a dueños de restaurantes."
+043,02:52.78,02:58.24,5.46,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,$ / POR CADA PIEZA · SU NOMBRE + SU RECETA,"Ellos vendían su pollo, usaban su nombre y le pagaban una pequeña cantidad por cada pieza."
+044,02:58.24,03:02.38,4.14,Animación de Claude (ya está en el video),Mapa de EE. UU.,,,,FRANQUICIAS,Así nació una de las primeras grandes redes de franquicias de comida rápida.
+045,03:02.38,03:09.68,7.30,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,14_cubeta_carton_vintage.jpg,OV_14_14_cubeta_carton_vintage.mov,,,"Y con ese crecimiento llegó el objeto que definiría a la marca, la cubeta de cartón, pollo para llevar a casa y compartir."
+046,03:09.68,03:16.18,6.50,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,15_familia_cubeta_vintage.jpg,OV_15_15_familia_cubeta_vintage.mov,,,"Durante décadas, esa cubeta fue la respuesta a la pregunta más repetida en cualquier hogar. ¿Qué vamos a cenar hoy?"
+047,03:16.18,03:19.58,3.40,Animación de Claude (ya está en el video),Película/VHS con número,,,,,"A mediados de los años 60, Sanders vendió la empresa."
+048,03:19.58,03:21.82,2.24,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_logo_kfc.png,,Su cara se quedó en el logo para siempre.
+049,03:21.82,03:23.58,1.76,Animación de Claude (ya está en el video),Primer plano del personaje,,,,NO SE QUEDÓ CALLADO,Pero él no se quedó callado.
+050,03:23.58,03:29.56,5.98,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,EL CRÍTICO MÁS DURO / DE SU PROPIA MARCA,"Según entrevistas de aquella época, el coronel se volvió uno de los críticos más duros de su propia marca."
+051,03:29.56,03:34.02,4.46,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,Se quejaba de que los nuevos dueños habían cambiado su receta para ahorrar dinero.
+052,03:34.02,03:40.98,6.96,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_coronel_sanders_foto.png,,"Y en una frase que se volvió famosa, llegó a decir que la salsa grave que servían sabía en grudo de pegar papel tapiz."
+053,03:40.98,03:42.08,1.10,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,Piénsalo.
+054,03:42.08,03:48.58,6.50,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,El hombre cuya cara está en cada cubeta fue el primero en avisar que la empresa estaba cuidando más el costo que el sabor.
+055,03:48.58,03:50.30,1.72,Animación de Claude (ya está en el video),Primer plano del personaje,,,,NADIE LO ESCUCHÓ.,Nadie lo escuchó.
+056,03:50.30,03:53.62,3.32,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,16_kfc_letrero_coronel.mp4,OV_16_16_kfc_letrero_coronel.mov,,,Y esa advertencia es la que hoy le está cobrando la cuenta.
+057,03:53.62,04:03.08,9.46,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,17_cubeta_kfc_mesa_close.mp4,OV_17_17_cubeta_kfc_mesa_close.mov,,,"Si alguna vez sentiste que una marca que querías ya no es lo que era, este canal es para ti. Suscríbete, porque aquí cada semana una marca gigante paga la cuenta."
+058,04:03.08,04:05.88,2.80,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_cubeta_kfc.png,,Y ahora vamos a ver quién le quitó a KFC su pollo.
+059,04:05.88,04:07.60,1.72,Animación de Claude (ya está en el video),Título en pantalla,,,,QUÉ CAMBIÓ,Primero entiende qué cambió.
+060,04:07.60,04:13.46,5.86,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,18_familia_cena_mesa.mp4,OV_18_18_familia_cena_mesa.mov,,,"La cena familiar alrededor de la mesa no desapareció, pero dejó de ser la única forma de comer pollo."
+061,04:13.46,04:17.60,4.14,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,SOLOS · EN EL AUTO,Cada vez más gente comía sola en el auto o frente a la computadora.
+062,04:17.60,04:19.58,1.98,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,19_autoservicio_ventanilla.mp4,OV_19_19_autoservicio_ventanilla.mov,,,Pedía por la ventanilla del autoservicio
+063,04:19.58,04:21.48,1.90,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,20_app_pedido_celular.mp4,OV_20_20_app_pedido_celular.mov,,,o desde una aplicación.
+064,04:21.48,04:25.04,3.56,Animación de Claude (ya está en el video),Ícono neón + frase,,,,,Quería algo que se pudiera comer con una mano y que llegara rápido.
+065,04:25.04,04:29.34,4.30,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_cubeta_kfc.png,,"Y en ese mundo, la cubeta para toda la familia empezó a quedarse grande."
+066,04:29.34,04:31.76,2.42,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,UN PROBLEMA DE COCINA,"Además, hay un problema de cocina."
+067,04:31.76,04:36.06,4.30,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,Freír piezas con hueso toma mucho más tiempo que freír una tira de pechuga.
+068,04:36.06,04:40.92,4.86,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,21_fila_autos_autoservicio.mp4,OV_21_21_fila_autos_autoservicio.mov,,,"Y en un negocio donde los carros se forman en el autoservicio, cada minuto cuenta."
+069,04:40.92,04:44.88,3.96,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,,,Porque el mercado del pollo frito no desapareció. Se partió en pedazos.
+070,04:44.88,04:47.18,2.30,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,Y cada pedazo tuvo un nuevo dueño.
+071,04:47.18,04:49.44,2.26,Animación de Claude (ya está en el video),Capítulo en papel,,,,,El primer pedazo se lo llevó Chick -fil -A.
+072,04:49.44,04:52.98,3.54,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,22_chickfila_exterior.mp4,OV_22_22_chickfila_exterior.mov,,,Nació en el sur de Estados Unidos con una idea muy concreta.
+073,04:52.98,04:57.14,4.16,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_sandwich_pollo.png,,"Un sandwich de pechuga frita, con dos pepinillos, en un pan suave."
+074,04:57.14,05:03.06,5.92,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_cubeta_kfc.png,,"Sin cubetas, sin decenas de piezas distintas. Un producto principal hecho siempre igual."
+075,05:03.06,05:12.50,9.44,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,23_chickfila_autoservicio_fila.mp4,OV_23_23_chickfila_autoservicio_fila.mov,,,"Alrededor de ese sandwich construyó una forma de servir muy reconocible. Empleados que saludan, carriles de autoservicio que avanzan rápido aunque la fila sea enorme"
+076,05:12.50,05:16.28,3.78,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,y una regla que parece ir contra toda lógica de negocio.
+077,05:16.28,05:18.88,2.60,Animación de Claude (ya está en el video),Película/VHS con número,,,,,Todos sus restaurantes cierran los domingos.
+078,05:18.88,05:21.68,2.80,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,24_restaurante_cerrado_domingo.mp4,OV_24_24_restaurante_cerrado_domingo.mov,,,Un día entero sin vender cada semana.
+079,05:21.68,05:32.88,11.20,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,25_chickfila_restaurante_interior.mp4,OV_25_25_chickfila_restaurante_interior.mov,,,"Y aún así, según el ranking anual de la revista especializada QSR, Chick -fil -A vendió en Estados Unidos alrededor de 23 .900 millones de dólares en 2025."
+080,05:32.88,05:35.50,2.62,Animación de Claude (ya está en el video),Gráfica de barras,,,,,Más de cinco veces lo que vendió QFC.
+081,05:35.50,05:37.84,2.34,Animación de Claude (ya está en el video),Primer plano del personaje,,,,EL DATO QUE MÁS DUELE,Pero el dato que más duele es otro.
+082,05:37.84,05:50.34,12.50,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,"Según esa misma publicación, un restaurante promedio de Chick -fil -A vendió alrededor de 7 .700 mil dólares en el año. Un QFC promedio en Estados Unidos alrededor de 1 .300 .000."
+083,05:50.34,05:56.56,6.22,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,Cada Chick -fil -A vende casi seis veces lo que vende un QFC. Abriendo solo seis días a la semana.
+084,05:56.56,05:59.38,2.82,Animación de Claude (ya está en el video),Ícono neón + frase,,,,,"Ojo, hablamos de ventas, no de ganancias."
+085,05:59.38,06:05.60,6.22,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,26_mostrador_fila_gente.mp4,OV_26_26_mostrador_fila_gente.mov,,,Pero esa diferencia muestra algo que ninguna campaña puede esconder. ¿Cuántas personas eligen ese mostrador?
+086,06:05.60,06:07.26,1.66,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,¿Y CUÁNTAS VECES REGRESAN?,Y cuántas veces regresan.
+087,06:07.26,06:11.12,3.86,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_logo_popeyes.png,,El segundo pedazo se lo llevó Popeyes y lo hizo con puro ruido.
+088,06:11.12,06:17.00,5.88,Animación de Claude (ya está en el video),Película/VHS con número,,,,,"El 12 de agosto de 2019, Popeyes lanzó en Estados Unidos su primer sandwich de pollo."
+089,06:17.00,06:19.26,2.26,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,LA GUERRA DEL SÁNDWICH,En redes sociales estalló una guerra.
+090,06:19.26,06:23.30,4.04,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,27_sandwich_pollo_comparacion.mp4,OV_27_27_sandwich_pollo_comparacion.mov,,,Millones de personas comparaban el sandwich de Popeyes con el de Chick -fil -A.
+091,06:23.30,06:26.00,2.70,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,EN PÚBLICO,Las propias marcas se respondían en público.
+092,06:26.00,06:30.82,4.82,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,28_fila_larga_gente_calle.mp4,OV_28_28_fila_larga_gente_calle.mov,,,Las filas crecieron tanto que en solo dos semanas el sandwich se agotó.
+093,06:30.82,06:35.24,4.42,Animación de Claude (ya está en el video),Dato con fuente,,,,,La empresa vendió en 14 días lo que esperaba vender hasta finales de septiembre.
+094,06:35.24,06:42.56,7.32,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,29_redes_sociales_celular.mp4,OV_29_29_redes_sociales_celular.mov,,,Una firma de mercadotecnia calculó que toda esa tensión equivalía a unos 65 millones de dólares en publicidad gratis.
+095,06:42.56,06:49.62,7.06,Animación de Claude (ya está en el video),Dato con fuente,,,,,"Y en los últimos tres meses de ese año, las ventas comparables de Popeyes en Estados Unidos crecieron más de 34%."
+096,06:49.62,06:55.56,5.94,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,30_popeyes_exterior.mp4,OV_30_30_popeyes_exterior.mov,,,"Hoy, Popeyes es la segunda cadena de pollo del país por ventas, por delante de KFC."
+097,06:55.56,06:58.58,3.02,Animación de Claude (ya está en el video),Primer plano del personaje,,,,EL DETALLE QUE MÁS DICE,Y aquí está el detalle que más dice de esta historia.
+098,06:58.58,07:05.82,7.24,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,NI SIQUIERA FUE INVITADA,"En la conversación más grande sobre pollo frito en décadas, la marca que inventó el pollo frito como negocio ni siquiera fue invitada."
+099,07:05.82,07:07.44,1.62,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,La pelea fue entre otros dos.
+100,07:07.44,07:14.24,6.80,Animación de Claude (ya está en el video),Capítulo en papel,,,,,"El tercer y el cuarto pedazo se los llevaron dos cadenas que parecen iguales, pero funcionan al revés. Racing Canes"
+101,07:14.24,07:16.40,2.16,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,31_raising_canes_exterior.mp4,OV_31_31_raising_canes_exterior.mov,,,vende prácticamente una sola cosa.
+102,07:16.40,07:23.76,7.36,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_tiras_pollo.png + RECORTE_salsa_canes.png,,"Tiras de pechuga empanizadas con papas, pan tostado, ensalada de col y una salsa propia que se volvió su sello."
+103,07:23.76,07:27.18,3.42,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,32_tiras_pollo_close.mp4,OV_32_32_tiras_pollo_close.mov,,,"Si entras a un Racing Canes, ya sabes lo que vas a pedir."
+104,07:27.18,07:30.32,3.14,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,RAISING CANE'S / LA EMPRESA OPERA SUS RESTAURANTES,Y casi todos sus restaurantes los opera la propia empresa.
+105,07:30.32,07:36.80,6.48,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,"Según QSR, de 913 restaurantes en Estados Unidos, solo 22 eran franquicias."
+106,07:36.80,07:44.06,7.26,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,33_raising_canes_fila_autos.mp4,OV_33_33_raising_canes_fila_autos.mov,,,Con esa red vendió unos 5 .400 millones de dólares en 2025 y siguió creciendo más de 10%.
+107,07:44.06,07:46.38,2.32,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_logo_wingstop.png,,Wings Top hizo lo contrario.
+108,07:46.38,07:52.34,5.96,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,34_alitas_salsa_close.mp4,OV_34_34_alitas_salsa_close.mov,,,"Se especializó en alitas con una larga lista de salsas, pensadas para llevar o pedir a domicilio."
+109,07:52.34,07:56.56,4.22,Animación de Claude (ya está en el video),Película/VHS con número,,,,,Y casi el 98 % de sus restaurantes son franquicias.
+110,07:56.56,08:04.70,8.14,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,35_wingstop_exterior.mp4,OV_35_35_wingstop_exterior.mov,,,"Aun así, vendió más de 5 .300 millones de dólares y abrió 382 restaurantes netos en un solo año."
+111,08:04.70,08:07.56,2.86,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,¿Ves lo que tienen en común? No es su estructura.
+112,08:07.56,08:17.54,9.98,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_sandwich_pollo.png + RECORTE_logo_popeyes.png + RECORTE_tiras_pollo.png + RECORTE_alitas.png,,"Es que cada una se adueñó de un tipo de pollo, el sandwich, la conversación, las tiras, las alitas y el cliente sabe exactamente qué va a encontrar."
+113,08:17.54,08:25.58,8.04,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,36_avenida_comida_rapida.mp4,OV_36_36_avenida_comida_rapida.mov,,,"Imagina las dos en la misma avenida. De un lado, un Racing Canes con una fila de autos, donde la empresa controla cada detalle."
+114,08:25.58,08:31.46,5.88,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,37_repartidor_moto_pedido.mp4,OV_37_37_repartidor_moto_pedido.mov,,,"Del otro, un Wings Top de un empresario local con pedidos saliendo hacia las aplicaciones de entrega."
+115,08:31.46,08:34.12,2.66,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,Dos negocios completamente distintos.
+116,08:34.12,08:37.26,3.14,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,MÁS QUE EL KFC DE LA ESQUINA,Y los dos venden más que el KFC de la esquina.
+117,08:37.26,08:38.44,1.18,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_logo_kfc.png,,¿Y KFC?
+118,08:38.44,08:43.52,5.08,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,"KFC se quedó en medio, intentando vender un poco de todo, sin ser el mejor en nada."
+119,08:43.52,08:45.20,1.68,Animación de Claude (ya está en el video),Primer plano del personaje,,,,,Y ahora quiero saber de ti.
+120,08:45.20,08:51.76,6.56,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_logo_kfc.png + RECORTE_logo_popeyes.png,,"Cuando se te antoja pollo frito, ¿qué eliges? ¿KFC? ¿Poppies? ¿O el pollo de la esquina de tu colonia?"
+121,08:51.76,08:57.18,5.42,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,38_pollo_asado_esquina.mp4,OV_38_38_pollo_asado_esquina.mov,,,"Escríbelo en los comentarios, porque lo que viene ahora explica por qué tantos ya no eligen a KFC."
+122,08:57.18,08:59.14,1.96,Animación de Claude (ya está en el video),Título en pantalla,,,,LA PREGUNTA INCÓMODA,La pregunta incómoda es esta.
+123,08:59.14,09:03.34,4.20,Animación de Claude (ya está en el video),Primer plano del personaje,,,,¿POR QUÉ NO PUDO RESPONDER?,¿Si KFC conocía a todos sus rivales? ¿Por qué no pudo responder?
+124,09:03.34,09:06.22,2.88,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,La respuesta está en cómo está construida.
+125,09:06.22,09:12.90,6.68,Animación de Claude (ya está en el video),Mapa de EE. UU.,,,,"3,523 / RESTAURANTES KFC EN EE. UU. · CIERRE DE 2025","Al cierre de 2025, KFC tenía 3 .523 restaurantes en Estados Unidos."
+126,09:12.90,09:22.56,9.66,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,"Solo 90 eran de la empresa. Todos los demás, alrededor del 97%, pertenecían a dueños independientes que pagan regalías por usar la marca."
+127,09:22.56,09:30.24,7.68,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,RAISING CANE'S / UNA ORDEN · TODA LA RED,"Recuerda a Racing Canes. Si su empresa decide cambiar una freidora o rediseñar una cocina, lo hacen casi toda su red."
+128,09:30.24,09:36.24,6.00,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,MILES DE DUEÑOS DISTINTOS,"KFC, en cambio, necesita convencer a miles de dueños distintos de invertir su propio dinero."
+129,09:36.24,09:41.76,5.52,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,39_caja_registradora_vacia.mp4,OV_39_39_caja_registradora_vacia.mov,,,"Y cuando las ventas bajan, ese dinero es justo el que no hay, y la red se empezó a encoger."
+130,09:41.76,09:52.42,10.66,Animación de Claude (ya está en el video),Gráfica de línea,,,,,"A principios de 2019, KFC tenía 4 .074 restaurantes en Estados Unidos. Para finales de 2025 tenía 3 .523,"
+131,09:52.42,09:54.82,2.40,Animación de Claude (ya está en el video),Película/VHS con número,,,,,más de 500 restaurantes menos.
+132,09:54.82,10:03.28,8.46,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,40_kfc_cerrado_2.mp4,OV_40_40_kfc_cerrado_2.mov,,,"Y según la prensa especializada, entre enero de 2025 y marzo de 2026 cerró 207 restaurantes más."
+133,10:03.28,10:16.60,13.32,Animación de Claude (ya está en el video),Gráfica de barras,,,,,"Para que veas el contraste, según QSR, solo en 2025 Wingshot sumó 382 restaurantes en Estados Unidos. Chick -fil -A sumó 178. Racing Canes, 92."
+134,10:16.60,10:22.52,5.92,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,KFC fue la única de las 5 grandes que terminó el año con menos restaurantes que al principio.
+135,10:22.52,10:23.92,1.40,Animación de Claude (ya está en el video),Película/VHS con número,,,,,146 menos.
+136,10:23.92,10:29.88,5.96,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,UNA ESQUINA,Cada uno de esos cierres es una esquina que antes tenía una cubeta roja y que hoy tiene un letrero de serrenta.
+137,10:29.88,10:32.74,2.86,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,41_local_se_renta.mp4,OV_41_41_local_se_renta.mov,,,"O peor, un restaurante de la competencia."
+138,10:32.74,10:34.72,1.98,Animación de Claude (ya está en el video),Título en pantalla,,,,AQUÍ EMPIEZA EL KARMA,Y aquí es donde empieza el karma.
+139,10:34.72,10:38.64,3.92,Animación de Claude (ya está en el video),Mapa de EE. UU.,,,,¿TE ACUERDAS?,¿Te acuerdas de la empresa que se declaró en bancarrota al principio de este vídeo?
+140,10:38.64,10:46.98,8.34,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,"Se llama Tasty Chicken, ópera 75 KFC y otros 9 que combinan KFC y Taco Bell en 10 estados."
+141,10:46.98,10:53.60,6.62,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,42_documentos_tribunal.mp4,OV_42_42_documentos_tribunal.mov,,,"Y sus documentos ante el tribunal cuentan con números, lo que significa hoy tener un KFC en Estados Unidos."
+142,10:53.60,11:02.80,9.20,Animación de Claude (ya está en el video),Gráfica de línea,,,,,"Sus ventas cayeron 11 .4 % en 2024, otra vez en 2025 y otra vez en 2026."
+143,11:02.80,11:09.68,6.88,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,"Su margen, lo que le queda de ganancia a cada restaurante, pasó de casi 12 % a apenas 4%."
+144,11:09.68,11:14.64,4.96,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,43_facturas_impagas.mp4,OV_43_43_facturas_impagas.mov,,,Y hacia finales de 2025 dejó de pagarle las regalías a KFC.
+145,11:14.64,11:22.48,7.84,Animación de Claude (ya está en el video),Dato con fuente,,,,,"Y según la marca, le debe unos 15 .700 .000 dólares en regalías, publicidad y otras cuotas. 1 .646"
+146,11:22.48,11:27.80,5.32,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,44_restaurante_vacio_sillas.mp4,OV_44_44_restaurante_vacio_sillas.mov,,,empleados quedaron en el aire mientras un juez decide a quién se venden sus restaurantes.
+147,11:27.80,11:29.48,1.68,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,Y fíjate en la ironía.
+148,11:29.48,11:38.26,8.78,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_coronel_sanders_foto.png,,"La empresa que nació porque Sanders convenció a miles de restauranteros de vender su pollo, hoy ve cómo esos mismos restauranteros ya no pueden pagarle."
+149,11:38.26,11:40.10,1.84,Animación de Claude (ya está en el video),Primer plano del personaje,,,,NO ES UN CASO AISLADO,Y no es un caso aislado.
+150,11:40.10,11:49.08,8.98,Animación de Claude (ya está en el video),Mapa de Puerto Rico,,,,NOVIEMBRE 2026,"A principios de noviembre de 2026, KFC cerró todos sus restaurantes en Puerto Rico, después de terminar su relación con la empresa que los operaba."
+151,11:49.08,11:52.76,3.68,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,45_puerto_rico_calle.mp4,OV_45_45_puerto_rico_calle.mov,,,Una isla entera de un día para otro sin cubeta roja.
+152,11:52.76,11:59.88,7.12,Animación de Claude (ya está en el video),Primer plano del personaje,,,,,"Si te está gustando esta historia, suscríbete. Es gratis. Y la siguiente marca que va a pagar la cuenta ya viene en camino."
+153,11:59.88,12:05.42,5.54,Animación de Claude (ya está en el video),Título en pantalla,,,,CÓMO INTENTÓ DEFENDERSE,Porque ahora vamos a ver cómo intentó defenderse KFC y por qué hasta ahora no le ha funcionado.
+154,12:05.42,12:13.82,8.40,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,46_retrato_mezvinsky.jpg,OV_46_46_retrato_mezvinsky.mov,,,"En 2025 nombró un nuevo director general, Scott Mesvinsky, un ejecutivo que venía de dirigir Taco Bell en Norteamérica."
+155,12:13.82,12:21.52,7.70,Animación de Claude (ya está en el video),Mapa de EE. UU.,,,,LA MUDANZA,"Ese mismo año tomó una decisión muy simbólica. Mudó su operación estadounidense de Lubil, Kentucky, a Plano, Texas."
+156,12:21.52,12:25.60,4.08,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_logo_kfc.png,,La empresa que lleva Kentucky en el nombre ya no se dirige desde Kentucky.
+157,12:25.60,12:30.86,5.26,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,47_saucy_restaurante.jpg,OV_47_47_saucy_restaurante.mov,,,"Probó un restaurante aparte llamado Sosy, enfocado en tiras de pollo con muchas salsas."
+158,12:30.86,12:33.80,2.94,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,"Es decir, una copia de lo que hacen sus rivales."
+159,12:33.80,12:38.02,4.22,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,48_jovenes_comiendo.mp4,OV_48_48_jovenes_comiendo.mov,,,Lo presentó como su gran apuesta para conquistar a los clientes más jóvenes.
+160,12:38.02,12:42.06,4.04,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,"Pero, por ahora, son apenas unos cuantos restaurantes de prueba."
+161,12:42.06,12:48.24,6.18,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,49_menu_kfc_combos.mp4,OV_49_49_menu_kfc_combos.mov,,,"Lanzó combos baratos, anunció una renovación mundial de su marca, su menú y sus restaurantes."
+162,12:48.24,12:55.44,7.20,Animación de Claude (ya está en el video),Película/VHS con número,,,,,"Y en octubre de 2026, el anuncio más llamativo Después de casi 40 años con Pepsi,"
+163,12:55.44,13:01.58,6.14,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_vaso_pepsi.png + RECORTE_vaso_coca.png,,KFC va a cambiar a Coca -Cola en sus restaurantes de Estados Unidos a partir de enero de 2027.
+164,13:01.58,13:03.10,1.52,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,50_refresco_servido_vaso.mp4,OV_50_50_refresco_servido_vaso.mov,,,Ese cambio no es menor.
+165,13:03.10,13:07.90,4.80,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,LA MISMA FAMILIA / KFC Y PEPSI · DURANTE DÉCADAS,"Durante décadas, KFC fue parte de la misma familia de empresas que Pepsi."
+166,13:07.90,13:12.36,4.46,Animación de Claude (ya está en el video),Ícono neón + frase,,,,,Cambiar de refresco es como decirle a sus clientes. Ya no somos los de antes.
+167,13:12.36,13:16.64,4.28,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,,,"Nuevo jefe, nueva sede, nuevo restaurante, nuevo refresco."
+168,13:16.64,13:17.86,1.22,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,¿Y los resultados?
+169,13:17.86,13:24.46,6.60,Animación de Claude (ya está en el video),Dato con fuente,,,,,"Entre julio y septiembre de 2026, las ventas totales de KFC en Estados Unidos cayeron 6%."
+170,13:24.46,13:33.16,8.70,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,51_yum_brands_oficinas.jpg,OV_51_51_yum_brands_oficinas.mov,,,"Y desde hace un tiempo, su empresa dueña, Jam Brands, ya ni siquiera publica por separado las ventas comparables de KFC en ese país."
+171,13:33.16,13:35.62,2.46,Animación de Claude (ya está en el video),Primer plano del personaje,,,,UN DATO QUE COMPLICA,Pero hay un dato que complica la historia.
+172,13:35.62,13:43.86,8.24,Animación de Claude (ya está en el video),Dato con fuente,,,,,"En 2026, el índice de satisfacción del consumidor estadounidense le dio a KFC 80 puntos, tres más que el año anterior."
+173,13:43.86,13:47.32,3.46,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,"En la categoría de pollo, solo Chick -fil -A quedó por encima."
+174,13:47.32,13:50.54,3.22,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,¿Cómo puede una marca mejorar y seguir perdiendo ventas?
+175,13:50.54,13:54.48,3.94,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,MIDE A LOS QUE ENTRAN,Porque esa encuesta mide qué tan contento salen quienes ya entran.
+176,13:54.48,13:56.38,1.90,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,52_gente_pasa_de_largo.mp4,OV_52_52_gente_pasa_de_largo.mov,,,No mide cuántos pasan de largo.
+177,13:56.38,14:01.74,5.36,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,53_kfc_comedor_vacio.mp4,OV_53_53_kfc_comedor_vacio.mov,,,"Y el problema de KFC ya no es la gente que entra, es toda la gente que dejó de entrar."
+178,14:01.74,14:06.90,5.16,Animación de Claude (ya está en el video),Mapamundi,,,,,"Mientras tanto, del otro lado del planeta, la historia es completamente distinta."
+179,14:06.90,14:12.98,6.08,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,54_kfc_china_calle.mp4,OV_54_54_kfc_china_calle.mov,,,"En China, KFC no está tratando de recuperar nada. Es una de las cadenas de comida más grandes del país."
+180,14:12.98,14:20.06,7.08,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,55_kfc_china_interior.mp4,OV_55_55_kfc_china_interior.mov,,,"Ojo, ahí no la ópera Jam Brands, sino Jam Chana, una empresa independiente que cotiza por separado."
+181,14:20.06,14:26.72,6.66,Animación de Claude (ya está en el video),Mapa de China,,,,"14,307 / RESTAURANTES KFC EN CHINA · SEPTIEMBRE 2026","Al 30 de septiembre de 2026, tenía 14 .307 restaurantes KFC en China."
+182,14:26.72,14:29.68,2.96,Animación de Claude (ya está en el video),Gráfica de barras,,,,,Un año antes eran 12 .640.
+183,14:29.68,14:35.60,5.92,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,56_china_ciudad_noche.mp4,OV_56_56_china_ciudad_noche.mov,,,"Solo en esos tres meses abrió 518 restaurantes netos, más de 5 por día."
+184,14:35.60,14:39.12,3.52,Animación de Claude (ya está en el video),Título en pantalla,,,,EL CONTRASTE,Y aquí viene el contraste más revelador de toda esta historia.
+185,14:39.12,14:50.50,11.38,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,"En Estados Unidos, el 97 % de KFC son franquicias. En China es casi al revés. La mayoría de los restaurantes los opera la propia empresa, justo como Racing Canes."
+186,14:50.50,14:53.98,3.48,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,57_comida_rapida_china_menu.mp4,OV_57_57_comida_rapida_china_menu.mov,,,"Además, KFC en China se adaptó al gusto local."
+187,14:53.98,14:59.68,5.70,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_k_coffee.png,,"Vende productos pensados para los chinos y hasta tiene su propia línea de café, llamada K -Coffee."
+188,14:59.68,15:04.90,5.22,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,58_repartidor_china.mp4,OV_58_58_repartidor_china.mov,,,Las entregas a domicilio ya son más de la mitad de sus ventas en los restaurantes que opera directamente.
+189,15:04.90,15:06.68,1.78,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,Pero tampoco es perfecto.
+190,15:06.68,15:13.64,6.96,Animación de Claude (ya está en el video),Dato con fuente,,,,,"En ese mismo trimestre, cada restaurante en China vendió un poco menos que el año anterior, y el ticket promedio bajó 5%."
+191,15:13.64,15:17.50,3.86,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,CRECE ABRIENDO TIENDAS,KFC crece en China sobre todo abriendo tiendas nuevas.
+192,15:17.50,15:26.26,8.76,Animación de Claude (ya está en el video),Mapamundi,,,,9 DE 10 / KFC ESTÁN FUERA DE EE. UU. · EL IMPERIO,"Y el peso de Estados Unidos en el imperio ya es pequeño. Hoy, alrededor de 9 de cada 10 KFC del mundo, están fuera de Estados Unidos."
+193,15:26.26,15:32.78,6.52,Animación de Claude (ya está en el video),Gráfica de barras,,,,,"Su país de origen representa apenas el 12 % de sus ventas mundiales, menos que China, menos que Europa."
+194,15:32.78,15:36.74,3.96,Animación de Claude (ya está en el video),Título en pantalla,,,,LO QUE VIENE A MÉXICO,"Y ahora, lo que te prometí al principio, lo que está a punto de llegar a México."
+195,15:36.74,15:40.38,3.64,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,59_kfc_mexico_familia.mp4,OV_59_59_kfc_mexico_familia.mov,,,"En México, KFC es parte de la vida diaria."
+196,15:40.38,15:44.24,3.86,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,EL PARTIDO,"Las cubetas para la reunión familiar, los paquetes para el partido."
+197,15:44.24,15:53.22,8.98,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,60_cubeta_12_piezas.mp4,OV_60_60_cubeta_12_piezas.mov,,,"En sus promociones de este año, por ejemplo, un paquete de 12 piezas con puré, ensalada y biscuits llegó a costar $399 pesos."
+198,15:53.22,15:55.98,2.76,Animación de Claude (ya está en el video),Ícono neón + frase,,,,,Aquí la cubeta todavía significa celebración.
+199,15:55.98,16:05.28,9.30,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_logo_alsea.png + RECORTE_logo_raising_canes.png,,"Pero en diciembre de 2025, al sea, la empresa mexicana que opera Starbucks y Domino en el país, firmó un acuerdo para traer a México a Racing Canes."
+200,16:05.28,16:10.86,5.58,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,61_caja_tiras_pollo.mp4,OV_61_61_caja_tiras_pollo.mov,,,"Sí, la misma cadena de tiras de pollo que le está ganando a KFC en Estados Unidos."
+201,16:10.86,16:17.44,6.58,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,62_monterrey_ciudad.mp4,OV_62_62_monterrey_ciudad.mov,,,"Según Alze, su primer restaurante en el país está previsto para el primer trimestre de 2027 en Nuevo León."
+202,16:17.44,16:23.78,6.34,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,63_lectura_noticias_celular.mp4,OV_63_63_lectura_noticias_celular.mov,,,La prensa de negocios lo resumió con una pregunta. ¿Tiemblan KFC y Popeyes? Y no es para menos.
+203,16:23.78,16:31.80,8.02,Animación de Claude (ya está en el video),Dato con fuente,,,,,"Según Alze, el pollo es el segmento más grande de la comida rápida en México, con un valor de alrededor de $3 .500 millones."
+204,16:31.80,16:37.60,5.80,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,64_calle_mexico_comida_rapida.mp4,OV_64_64_calle_mexico_comida_rapida.mov,,,"Es decir, la misma historia que le pasó a KFC en Estados Unidos está a punto de empezar aquí."
+205,16:37.60,16:44.88,7.28,Animación de Claude (ya está en el video),Escenario con tarjetas,,,,,"Un rival especializado, una sola cosa bien hecha y una marca histórica que tiene que demostrar que todavía es la mejor opción."
+206,16:44.88,16:52.06,7.18,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,65_puerto_rico_bandera.mp4,OV_65_65_puerto_rico_bandera.mov,,,"Y si nos ves desde Puerto Rico, ya viviste el final de esa historia. Desde noviembre, la cubeta roja ya no está en tu isla."
+207,16:52.06,16:54.96,2.90,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,"Entonces, ¿qué le pasó realmente a KFC?"
+208,16:54.96,17:00.66,5.70,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,66_pollo_frito_plato_cinematico.mp4,OV_66_66_pollo_frito_plato_cinematico.mov,,,Fue grande gracias a una fórmula perfecta para su época. Y esa fórmula la llevó al mundo entero.
+209,17:00.66,17:04.82,4.16,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,LO QUE EL CORONEL DEFENDÍA,"Pero mientras crecía, dejó de cuidar lo que el propio coronel defendía."
+210,17:04.82,17:09.10,4.28,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_coronel_sanders_foto.png,,Su fundador se quejó de que estaban ahorrando en el sabor. Nadie lo escuchó.
+211,17:09.10,17:14.04,4.94,Animación de Claude (ya está en el video),Ícono neón + frase,,,,,"Y mientras tanto, otros se dedicaron a hacer una sola cosa, pero a hacerla muy bien."
+212,17:14.04,17:21.52,7.48,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_logo_chickfila.png + RECORTE_logo_popeyes.png + RECORTE_logo_raising_canes.png + RECORTE_logo_wingstop.png,,Chick -fil -A se quedó con el sandwich. Popeyes con la conversación. Raising Canes con las tiras. Wingstop con las alitas.
+213,17:21.52,17:25.60,4.08,Animación de Claude (ya está en el video),Animación HUMANO (personajes),,,,EN MEDIO,Y KFC quedó en medio con una red enorme que ya no puede cambiar rápido.
+214,17:25.60,17:33.76,8.16,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,,,"Con dueños que ya no pueden pagar. Y con un nuevo jefe, una nueva sede y hasta un nuevo refresco que todavía no devuelven a los clientes."
+215,17:33.76,17:43.62,9.86,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,67_kfc_internacional_calle.mp4,OV_67_67_kfc_internacional_calle.mov,,,"Para ser justos, KFC no está desapareciendo. Sigue siendo una de las marcas de comida más reconocidas del planeta, con más de 30 .000 restaurantes en el mundo."
+216,17:43.62,17:46.22,2.60,Animación de Claude (ya está en el video),Dato con fuente,,,,,Y sus clientes la califican mejor que antes.
+217,17:46.22,17:49.18,2.96,Animación de Claude (ya está en el video),Primer plano del personaje,,,,LO MÁS DOLOROSO,Pero eso es justo lo que hace tan doloroso este karma.
+218,17:49.18,17:50.62,1.44,Animación de Claude (ya está en el video),Título en pantalla,,,,NO PERDIÓ EL MUNDO.,No perdió el mundo.
+219,17:50.62,17:51.96,1.34,Animación de Claude (ya está en el video),Título en pantalla,,,,PERDIÓ SU CASA.,Perdió su casa.
+220,17:51.96,17:58.96,7.00,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,68_cubeta_mesa_final.mp4,OV_68_68_cubeta_mesa_final.mov,,,"Durante décadas, una cubeta roja y blanca fue la respuesta a una pregunta muy sencilla. ¿Qué vamos a cenar hoy?"
+221,17:58.96,18:04.02,5.06,Animación de Claude (ya está en el video),Mapamundi,,,,,"Esa cubeta sigue existiendo. En Shanghai, en Londres, en Ciudad de México."
+222,18:04.02,18:08.62,4.60,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,69_calle_eeuu_restaurantes.mp4,OV_69_69_calle_eeuu_restaurantes.mov,,,"Pero en el país donde nació, el cliente ahora tiene muchas otras respuestas."
+223,18:08.62,18:12.04,3.42,Animación de Claude (ya está en el video),Fondo del editor con recortes (crema/negro/cuadrícula),,,RECORTE_sandwich_pollo.png + RECORTE_logo_popeyes.png + RECORTE_tiras_pollo.png + RECORTE_alitas.png,,"Y para cada una de ellas, hay alguien que la hace mejor."
+224,18:12.04,18:16.66,4.62,Animación de Claude (ya está en el video),Escenario con la mascota Tocó,,,,,Y en el próximo video vamos a hablar de la cadena de hamburguesas más famosa del mundo.
+225,18:16.66,18:20.74,4.08,Animación de Claude (ya está en el video),Película/VHS con número,,,,,La que te cobró 18 dólares por un combo. Y que hoy está pagando por ello.
+226,18:20.74,18:23.02,2.28,Animación de Claude (ya está en el video),Primer plano del personaje,,,,,Suscríbete para no perdértelo.
+227,18:23.02,18:28.62,5.60,MATERIAL DEL EDITOR,MATERIAL DEL EDITOR,70_estatua_coronel.jpg,OV_70_70_estatua_coronel.mov,,,Yarlan Sanders conquistó el mundo con 11 hierbas y especias. Pero hasta él lo sabía.
+228,18:28.62,18:32.66,4.04,Animación de Claude (ya está en el video),Ícono neón + frase,,,,,"La receta secreta nunca fue el pollo. Era no dejar de cuidarlo,"
+229,18:32.66,18:34.64,1.98,Animación de Claude (ya está en el video),Título en pantalla,,,,NINGUNA MARCA ES DEMASIADO GRANDE…,porque ninguna marca es demasiado grande
+230,18:34.64,18:36.30,1.66,Animación de Claude (ya está en el video),Título en pantalla,,,,YA LES TOCÓ.,para que algún día le toque.

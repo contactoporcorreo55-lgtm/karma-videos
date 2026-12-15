@@ -1,0 +1,5 @@
+motor/produccion/cache/
+motor/produccion/out/
+motor/produccion/contact_*.jpg
+motor/produccion/__pycache__/
+*.pyc
