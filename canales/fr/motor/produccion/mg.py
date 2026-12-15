@@ -20,12 +20,12 @@ class KText:
         for i, w in enumerate(words):
             c = self.col
             if i in self.hl and not self.box: c = self.hlcol
-            tiles.append(text_tile(w, self.font, self.size, c, 2, glow=self.glow, glowcol=self.hlcol if i in self.hl else None, shadow=self.shadow))
-        sp = self.size * .1; lines = [[]]; wcur = 0
+            tiles.append(text_tile(w, self.font, self.size, c, 2, glow=self.glow, glowcol=self.hlcol if i in self.hl else None, shadow=self.shadow, crop='x'))
+        f_ = font(self.font, self.size); sp = ImageDraw.Draw(Image.new('L', (4, 4))).textlength(' ', font=f_) * .9 - 2 * (self.glow * 3 + 20 + self.shadow) * 0; lines = [[]]; wcur = 0
         for i, t in enumerate(tiles):
             if lines[-1] and wcur + t.shape[1] > self.maxw: lines.append([]); wcur = 0
             lines[-1].append(i); wcur += t.shape[1] + sp
-        lh = max(t.shape[0] for t in tiles) * .92
+        lh = max(t.shape[0] for t in tiles) * (.62 if self.shadow or self.glow else .8)
         pos = []
         y0 = self.y - lh * len(lines) / 2
         for li, ln in enumerate(lines):
@@ -88,7 +88,7 @@ class Counter:
     def draw(self, img, lt, dur):
         if lt < self.t_in: return
         k = 1.1 if self.world else 1.0
-        t = text_tile(self.text(lt), self.font, int(self.size * k), self.col, 2, glow=self.glow, glowcol=self.col, shadow=self.shadow)
+        t = text_tile(self.text(lt), self.font, int(self.size * k), self.col, 2, glow=min(self.glow, 6), glowcol=self.col, shadow=self.shadow)
         a = ease((lt - self.t_in) / .2); pop = 1 + .12 * max(0, 1 - abs((lt - self.t_in - self.dur) / .12)) if lt - self.t_in < self.dur + .15 else 1
         if pop != 1: t = cv2.resize(t, None, fx=pop, fy=pop)
         blend(img, t, self.x * k - t.shape[1] / 2, self.y * k - t.shape[0] / 2, a)
@@ -210,3 +210,118 @@ class TagIn:
         c = _bgr(self.col)[:3] + ((255,) if img.shape[2] == 4 else ())
         cv2.rectangle(img, (x, 60), (x + w, 60 + self.t.shape[0] + 24), c, -1)
         blend(img, self.t, x + 25, 72)
+
+# ======================= estilo "gancho" (referencia del editor): rayos, sellos, círculo a mano, cuenta atrás, light leak, sacudida
+class Rays:
+    """Rayos de luz que giran detrás de un objeto o cifra."""
+    def __init__(self, x, y, col=LIMON, t_in=0, n=18, r0=60, r1=520, alpha=.28, speed=8, world=False):
+        self.__dict__.update(locals())
+    def draw(self, img, lt, d):
+        if lt < self.t_in: return
+        k = 1.1 if self.world else 1.0; a = ease((lt - self.t_in) / .4) * self.alpha
+        ov = np.zeros_like(img[..., :3]); c = _bgr(self.col)[:3]; rot = math.radians(lt * self.speed)
+        cx, cy = self.x * k, self.y * k
+        for i in range(self.n):
+            a0 = rot + 2 * math.pi * i / self.n; w = math.pi / self.n * .45
+            pts = np.int32([[cx + self.r0 * k * math.cos(a0), cy + self.r0 * k * math.sin(a0)],
+                            [cx + self.r1 * k * math.cos(a0 - w), cy + self.r1 * k * math.sin(a0 - w)],
+                            [cx + self.r1 * k * math.cos(a0 + w), cy + self.r1 * k * math.sin(a0 + w)]])
+            cv2.fillPoly(ov, [pts], c, cv2.LINE_AA)
+        small = cv2.resize(ov, (ov.shape[1] // 4, ov.shape[0] // 4)); small = cv2.GaussianBlur(small, (0, 0), 6)
+        ov = cv2.resize(small, (ov.shape[1], ov.shape[0]))
+        img[..., :3] = cv2.add(img[..., :3], (ov.astype(np.float32) * a).astype(np.uint8))
+
+class Stamp:
+    """Sello de goma que cae girado sobre el papel (con sacudida)."""
+    def __init__(self, txt, x=1300, y=720, col=FRAMB, t_in=.8, rot=-8, size=110, world=False):
+        self.__dict__.update(locals()); self._t = None
+    def _tile(self):
+        t = text_tile(self.txt, 'anton', self.size, self.col, 3)
+        h, w = t.shape[:2]; pad = 26
+        c = np.zeros((h + 2 * pad, w + 2 * pad, 4), np.uint8)
+        cv2.rectangle(c, (6, 6), (c.shape[1] - 7, c.shape[0] - 7), _bgr(self.col)[:3] + (255,), 10, cv2.LINE_AA)
+        blend(c, t, pad, pad)
+        rg = np.random.default_rng(5); mask = (rg.random(c.shape[:2]) > .12).astype(np.uint8)  # textura de tinta
+        c[..., 3] = c[..., 3] * mask
+        big = int(max(c.shape[:2]) * 1.25); M = cv2.getRotationMatrix2D((c.shape[1] / 2, c.shape[0] / 2), -self.rot, 1.0)
+        M[0, 2] += (big - c.shape[1]) / 2; M[1, 2] += (big - c.shape[0]) / 2
+        self._t = cv2.warpAffine(c, M, (big, big), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    def draw(self, img, lt, d):
+        if lt < self.t_in: return
+        if self._t is None: self._tile()
+        p = (lt - self.t_in) / .22; s = 1.0 + 1.1 * (1 - eout(p)) if p < 1 else 1.0
+        a = min(1, p * 2) * .92; k = 1.1 if self.world else 1.0
+        t = cv2.resize(self._t, None, fx=s * k, fy=s * k, interpolation=cv2.INTER_LINEAR)
+        blend(img, t, self.x * k - t.shape[1] / 2, self.y * k - t.shape[0] / 2, a)
+
+class Shake:
+    """Sacudida breve de toda la imagen (impactos). Debe ir al final de la lista de pantalla."""
+    def __init__(self, t_in=.8, dur=.25, amp=14): self.t_in, self.dur, self.amp = t_in, dur, amp
+    def draw(self, img, lt, d):
+        p = (lt - self.t_in) / self.dur
+        if p <= 0 or p >= 1: return
+        a = self.amp * (1 - p); dx = a * math.sin(lt * 90); dy = a * math.cos(lt * 70)
+        M = np.float32([[1, 0, dx], [0, 1, dy]])
+        img[:] = cv2.warpAffine(img, M, (img.shape[1], img.shape[0]), borderMode=cv2.BORDER_REFLECT)
+
+class Scribble:
+    """Círculo dibujado a mano alrededor de una cifra (como marcador)."""
+    def __init__(self, x, y, rx=230, ry=120, col=FRAMB, t_in=1.2, dur=.5, width=7, world=False):
+        self.__dict__.update(locals())
+        rg = random.Random(int(x + y)); self.P = []
+        for i in range(70):
+            a = -2.2 + 2 * math.pi * 1.12 * i / 69; j = 1 + rg.uniform(-.04, .04)
+            self.P.append((x + rx * j * math.cos(a), y + ry * j * math.sin(a)))
+    def draw(self, img, lt, d):
+        p = eout((lt - self.t_in) / self.dur)
+        if p <= 0: return
+        k = 1.1 if self.world else 1.0; n = max(2, int(len(self.P) * p))
+        c = _bgr(self.col)[:3] + ((255,) if img.shape[2] == 4 else ())
+        cv2.polylines(img, [np.int32([(x * k, y * k) for x, y in self.P[:n]])], False, c, int(self.width * k), cv2.LINE_AA)
+
+class Countdown:
+    """Cuenta atrás de película (3-2-1) en los primeros segundos del plano."""
+    def __init__(self, n=3, step=.45, t_in=0): self.n, self.step, self.t_in = n, step, t_in
+    def draw(self, img, lt, d):
+        p = (lt - self.t_in) / self.step
+        if p < 0 or p >= self.n: return
+        num = self.n - int(p); f = p - int(p)
+        img[..., :3] = (img[..., :3] * .15).astype(np.uint8)
+        c = (230, 220, 210); cx, cy = W // 2, H // 2
+        cv2.line(img, (0, cy), (W, cy), c, 2, cv2.LINE_AA); cv2.line(img, (cx, 0), (cx, H), c, 2, cv2.LINE_AA)
+        ov = img.copy(); cv2.ellipse(ov, (cx, cy), (900, 900), -90, 0, 360 * f, (90, 80, 75), -1)
+        cv2.addWeighted(ov, .5, img, .5, 0, dst=img)
+        for r in (210, 240): cv2.circle(img, (cx, cy), r, c, 4, cv2.LINE_AA)
+        t = text_tile(str(num), 'anton', 330, '#f4f1ff', 0); blend(img, t, cx - t.shape[1] / 2, cy - t.shape[0] / 2)
+
+class LightLeak:
+    """Mancha de luz cálida/fría que cruza la imagen (transición tipo película)."""
+    def __init__(self, t_in=0, dur=.9, col=FRAMB, strength=.55):
+        self.t_in, self.dur, self.col, self.strength = t_in, dur, col, strength
+    def draw(self, img, lt, d):
+        p = (lt - self.t_in) / self.dur
+        if p <= 0 or p >= 1: return
+        sw, sh = W // 8, H // 8; yy, xx = np.mgrid[0:sh, 0:sw]
+        cx = -0.3 * sw + 1.6 * sw * eout(p); g = np.exp(-(((xx - cx) / (sw * .22)) ** 2 + ((yy - sh * .3) / (sh * .9)) ** 2))
+        g = cv2.resize(g.astype(np.float32), (W, H))[..., None] * self.strength * math.sin(math.pi * p)
+        col = np.array(_bgr(self.col)[:3], np.float32)
+        reg = img[..., :3].astype(np.float32); img[..., :3] = np.clip(reg + (255 - reg) * g * (col / 255), 0, 255).astype(np.uint8)
+
+class Hero:
+    """Objeto ilustrado (SVG) que entra con rebote, con brillo que lo recorre."""
+    def __init__(self, svg, t_in=.2, world=True):
+        self.t = svg_layer(svg); self.t_in = t_in; self.world = world
+    def draw(self, img, lt, d):
+        if lt < self.t_in or self.t is None: return
+        p = (lt - self.t_in) / .45; s = .55 + .45 * eob(p) if p < 1 else 1 + .012 * math.sin(lt * 2.5)
+        im = self.t['img']; h, w = im.shape[:2]
+        im2 = cv2.resize(im, (max(1, int(w * s)), max(1, int(h * s))), interpolation=cv2.INTER_LINEAR)
+        x = self.t['x'] + w / 2 - im2.shape[1] / 2; y = self.t['y'] + h / 2 - im2.shape[0] / 2
+        blend(img, im2, x, y, ease(p * 2))
+        q = (lt - self.t_in - .5) / .6
+        if 0 < q < 1:  # brillo que recorre el objeto
+            band = np.zeros(im2.shape[:2], np.float32); bx = int(-80 + (im2.shape[1] + 160) * q)
+            cv2.line(band, (bx, 0), (bx - im2.shape[0] // 2, im2.shape[0]), 1.0, 40)
+            band = cv2.GaussianBlur(band, (0, 0), 12) * (im2[..., 3] / 255.0)
+            gl = np.zeros_like(im2); gl[..., :3] = 255; gl[..., 3] = (band * 200).astype(np.uint8)
+            blend(img, gl, x, y)

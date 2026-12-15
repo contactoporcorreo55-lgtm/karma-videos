@@ -86,7 +86,13 @@ def texture(name):
 def blend(dst, tile, x, y, a=1.0):
     if tile is None or a <= 0.003: return
     h, w = tile.shape[:2]
-    x, y = int(round(x)), int(round(y))
+    # posición subpíxel: los elementos que se mueven despacio no avanzan a saltos de 1 px (se ven fluidos)
+    fx, fy = x - math.floor(x), y - math.floor(y)
+    if (fx > .08 or fy > .08) and h * w <= 900 * 900 and tile.shape[2] == 4:
+        M = np.float32([[1, 0, fx], [0, 1, fy]])
+        tile = cv2.warpAffine(tile, M, (w + 1, h + 1), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+        h, w = tile.shape[:2]
+    x, y = int(math.floor(x)), int(math.floor(y))
     x0, y0 = max(x, 0), max(y, 0); x1, y1 = min(x + w, dst.shape[1]), min(y + h, dst.shape[0])
     if x1 <= x0 or y1 <= y0: return
     t = tile[y0 - y:y1 - y, x0 - x:x1 - x]
@@ -131,8 +137,8 @@ def _fallback(size, fname):
     if k not in _fbc: _fbc[k] = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', int(size * (.78 if fname == 'anton' else .92)))
     return _fbc[k]
 def hexrgb(h): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-def text_tile(txt, fname, size, color=TXT, spacing=0, glow=0, glowcol=None, var=None, stroke=0, strokecol='#000000', shadow=0):
-    key = (txt, fname, size, color, spacing, glow, glowcol, var, stroke, shadow)
+def text_tile(txt, fname, size, color=TXT, spacing=0, glow=0, glowcol=None, var=None, stroke=0, strokecol='#000000', shadow=0, crop='xy'):
+    key = (txt, fname, size, color, spacing, glow, glowcol, var, stroke, shadow, crop)
     if key in _tc: return _tc[key]
     f = font(fname, size, var)
     d = ImageDraw.Draw(Image.new('RGBA', (4, 4)))
@@ -155,6 +161,7 @@ def text_tile(txt, fname, size, color=TXT, spacing=0, glow=0, glowcol=None, var=
         g.putalpha(im.getchannel('A').filter(ImageFilter.GaussianBlur(glow)).point(lambda v: min(255, int(v * 1.7))))
         base = Image.new('RGBA', im.size, (0, 0, 0, 0)); base.alpha_composite(g); base.alpha_composite(g); base.alpha_composite(im); im = base
     bb = im.getbbox() or (0, 0, 1, 1)
+    if crop == 'x': bb = (bb[0], 0, bb[2], im.height)
     im = im.crop(bb)
     arr = cv2.cvtColor(np.array(im), cv2.COLOR_RGBA2BGRA)
     _tc[key] = arr
