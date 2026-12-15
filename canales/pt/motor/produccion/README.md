@@ -24,3 +24,9 @@ Las fábricas de escenas están en `scenes.py`:
 - `stage_cards`, `brmap`, `africa`, `title_card`
 - `real_slot` (hueco del editor)
 - overlays `ov_*` y botones `btn_layer('sub'|'com')`
+
+## Reparto real / animado (regla del usuario desde el primer video)
+- Objetivo: ~60 % tomas reales de la marca, con texto, números, stickers e íconos encima (overlays con alfa). El resto es mío: HUMANO, gráficas, datos y fondos crema/negro/cuadrícula con recortes PNG del editor (`board()`).
+- La animación HUMANO va solo donde no hay imagen real posible o donde luce más: historia de 1929, peleas o discusiones, prueba a ciegas, fila de gente, adelanto.
+- El gancho (primer minuto) es casi todo tomas reales con texto grande.
+- `shotlist2.py` es el ejemplo. `RM(...)` define cada hueco real con su descripción, búsqueda, fuente y prioridad; `material2.py` genera la lista para el editor.

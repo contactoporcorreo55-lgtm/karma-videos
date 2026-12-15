@@ -502,3 +502,47 @@ KIND_ES = {'scene': 'Animación HUMANO (personajes)', 'closeup': 'Primer plano d
            'stage_cards': 'Escenario con tarjetas', 'brmap': 'Mapa de Brasil', 'africa': 'Mapa de África', 'title_card': 'Título en pantalla', 'real_slot': 'MATERIAL DEL EDITOR'}
 for _n in KIND_ES:
     globals()[_n] = _kind(globals()[_n], _n)
+
+# ======================= estilo do editor: fundos crema / negro / cuadrícula com recortes =======================
+def bg_grid():
+    o = '<rect width="1920" height="1080" fill="#03110d"/><rect width="1920" height="560" fill="#04201b"/>'
+    o += '<circle cx="960" cy="560" r="420" fill="url(#neon)" opacity=".6"/>'
+    for i in range(-14, 15):
+        o += f'<line x1="{960+i*40}" y1="560" x2="{960+i*260}" y2="1080" stroke="#3dffb0" stroke-opacity=".55" stroke-width="2"/>'
+    y = 560; d = 8
+    while y < 1080:
+        o += f'<line x1="0" y1="{y:.0f}" x2="1920" y2="{y:.0f}" stroke="#3dffb0" stroke-opacity=".5" stroke-width="2"/>'; y += d; d *= 1.32
+    o += '<line x1="0" y1="560" x2="1920" y2="560" stroke="#9dffd0" stroke-width="3" filter="url(#glow)"/>'
+    o += ''.join(f'<circle cx="{R.uniform(0,1920):.0f}" cy="{R.uniform(0,520):.0f}" r="{R.uniform(1,2.2):.1f}" fill="#eafff3" opacity="{R.uniform(.3,.8):.2f}"/>' for _ in range(90))
+    return o
+BGS['grid'] = (bg_grid, {})
+
+def board(t0, t1, bg='papel', title='', kicker='', slots=(), texts=(), stickers=(), flash=False, name=''):
+    """Composição tipo editor: fundo (papel/mapa/grid/stage) + recortes PNG do editor (placeholders) + números/texto.
+    slots: [(x, y, w, h, arquivo, t_in)] ; texts: [(svg, t_in, anim)] ; stickers: [(txt, x, y, t_in)] (coords 1920x1080)"""
+    if bg in ('papel', 'mapa', 'filme'): plate = plate_tex(bg, dark=.55 if bg == 'mapa' else 1.0)
+    else: plate = bgplate(bg)
+    ink = '#1f2a25' if bg == 'papel' else '#f3fff9'
+    lays = []
+    if title: lays.append(L(f'<text x="960" y="{170 if kicker else 190}" text-anchor="middle" font-family="Anton" font-size="96" fill="{ink}">{title}</text>', .05, 'stamp', .3))
+    if kicker: lays.append(L(f'<text x="960" y="245" text-anchor="middle" font-family="Space Grotesk Light" font-weight="700" font-size="30" letter-spacing="6" fill="{"#0b6b47" if bg=="papel" else "#9dffd0"}">{kicker}</text>', .3, 'fade'))
+    for (x, y, w, h, fname, ti) in slots:
+        sh = ('rgba(0,0,0,.25)')
+        lays.append(L(f'<g><rect x="{x+10}" y="{y+14}" width="{w}" height="{h}" rx="10" fill="#000" opacity=".22"/>'
+                      f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{"#fbf6e8" if bg=="papel" else "#0d2a22"}" stroke="{"#9a8f78" if bg=="papel" else "#7dffc4"}" stroke-width="4" stroke-dasharray="18 12"/>'
+                      f'<text x="{x+w/2}" y="{y+h/2-10}" text-anchor="middle" font-family="Space Grotesk Light" font-weight="700" font-size="26" fill="{"#7a6f58" if bg=="papel" else "#9dffd0"}">RECORTE PNG DEL EDITOR</text>'
+                      f'<text x="{x+w/2}" y="{y+h/2+30}" text-anchor="middle" font-family="Space Grotesk Light" font-weight="700" font-size="24" fill="{"#7a6f58" if bg=="papel" else "#cfeee0"}">{fname}</text></g>', ti, 'pop'))
+    for s, ti, an in texts: lays.append(L(s, ti, an))
+    sh = Shot(t0, t1, plate, lays, cam=(1.0, 1.05, (.5, .5), (.5, .5)), flash=flash, name=name)
+    for (txt, x, y, ti) in stickers: sh.screen.append(ov_sticker(txt, x, y, t_in=ti))
+    sh.kind = 'board'; sh.cuts = [sl[4] for sl in slots]
+    return sh
+KIND_ES['board'] = 'Fondo del editor con recortes (crema/negro/cuadrícula)'
+
+def ov_hud(**h):
+    class _H:
+        world = False
+        def draw(self, fr, lt, dur): draw_hud(fr, h, lt)
+    return _H()
+def bigtxt(x, y, txt, size=200, col='#1f2a25', font_='Anton'):
+    return f'<text x="{x}" y="{y}" text-anchor="middle" font-family="{font_}" font-size="{size}" fill="{col}">{txt}</text>'

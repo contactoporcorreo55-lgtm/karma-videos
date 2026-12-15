@@ -1,5 +1,5 @@
 import csv, subprocess, json, os, numpy as np, cv2
-from shotlist import build
+from shotlist2 import build
 from engine import split_long, SubShot, W, H, FPS
 from scenes import KIND_ES
 shots = build()
@@ -30,12 +30,12 @@ for i, s in enumerate(shots):
             p.stdin.write(fr.tobytes())
         p.stdin.close(); p.wait()
     rows.append([f'{i+1:03d}', tc(s.t0), tc(s.t1), f'{s.t1-s.t0:.2f}', 'MATERIAL DEL EDITOR' if real else 'Animación de Claude (ya está en el video)',
-                 kind, f'{real[1]}' if real else '', ovname, ' · '.join(texts), said(s.t0, s.t1)])
-hdr = ['Nº', 'Inicio (mm:ss.cc)', 'Fin', 'Duración (s)', 'Qué va', 'Tipo de plano', 'Material del editor (pista V2)', 'Overlay con transparencia (pista V3, encima del material)', 'Texto en pantalla (HUD)', 'Narración (PT)']
+                 kind, f'{real[1]}' if real else '', ovname, ' + '.join(getattr(s, 'cuts', [])), ' · '.join(texts), said(s.t0, s.t1)])
+hdr = ['Nº', 'Inicio (mm:ss.cc)', 'Fin', 'Duración (s)', 'Qué va', 'Tipo de plano', 'Material del editor (pista V2)', 'Overlay con transparencia (pista V3, encima del material)', 'Recortes PNG (pista V2, sobre el recuadro punteado)', 'Texto en pantalla (HUD)', 'Narración (PT)']
 with open('out/mapa_de_tiempos.csv', 'w', newline='') as fh:
     c = csv.writer(fh)
-    c.writerow(['MAPA DE TIEMPOS — Bem Feito · Garoto · 18:07 · 30 fps · 1920x1080'])
-    c.writerow(['CÓMO ARMAR EN FILMORA: V1 = Bem Feito - Garoto - ANIMACION COMPLETA.mp4 en 00:00 (trae narración, efectos y música). En cada fila "MATERIAL DEL EDITOR" pon tu clip en V2 con el inicio y la duración exactos (tapa el marcador verde). Si hay overlay, ponlo en V3 en el mismo inicio. Nada más que mover.'])
+    c.writerow(['MAPA DE TIEMPOS v2 — Bem Feito · Garoto · 18:07 · 30 fps · 1920x1080 · ~60% material real'])
+    c.writerow(['CÓMO ARMAR EN FILMORA: V1 = Bem Feito - Garoto - ANIMACION COMPLETA.mp4 en 00:00 (trae narración, efectos y música). En cada fila "MATERIAL DEL EDITOR" pon tu clip en V2 con el inicio y la duración exactos (tapa el marcador verde). Si hay overlay, ponlo en V3 en el mismo inicio. En los fondos crema/cuadrícula, coloca el RECORTE PNG encima del recuadro punteado que dice su nombre.'])
     c.writerow([])
     c.writerow(hdr); c.writerows(rows)
 print('rows', len(rows), 'overlays', n_ov)

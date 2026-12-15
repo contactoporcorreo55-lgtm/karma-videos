@@ -1,5 +1,5 @@
 import numpy as np, wave, json, subprocess
-from shotlist import build
+from shotlist2 import build
 from engine import split_long, Layer, SubShot
 SR = 48000; DUR = 1087.0
 rng = np.random.default_rng(3)
