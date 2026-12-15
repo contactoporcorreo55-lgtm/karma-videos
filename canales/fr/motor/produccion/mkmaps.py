@@ -1,0 +1,61 @@
+# Genera maps.json (Francia + vecinos, EE. UU. por estado, mundo) desde world-atlas / us-atlas (Natural Earth, dominio público).
+import json, math
+def decode(topo, objname):
+    sc = topo['transform']['scale']; tr = topo['transform']['translate']
+    arcs = []
+    for a in topo['arcs']:
+        x = y = 0; pts = []
+        for dx, dy in a:
+            x += dx; y += dy; pts.append((x * sc[0] + tr[0], y * sc[1] + tr[1]))
+        arcs.append(pts)
+    def ring(r):
+        out = []
+        for i in r:
+            p = arcs[i] if i >= 0 else arcs[~i][::-1]
+            out += p if not out else p[1:]
+        return out
+    feats = {}
+    for g in topo['objects'][objname]['geometries']:
+        polys = []
+        if g['type'] == 'Polygon': polys = [[ring(r) for r in g['arcs']]]
+        elif g['type'] == 'MultiPolygon': polys = [[ring(r) for r in p] for p in g['arcs']]
+        feats[str(g.get('id'))] = (g.get('properties', {}).get('name'), polys)
+    return feats
+def proj_fit(bbox, box, lat0):
+    (lo0, la0, lo1, la1) = bbox; (X, Y, Wd, Hd) = box; k = math.cos(math.radians(lat0))
+    sx = Wd / ((lo1 - lo0) * k); sy = Hd / (la1 - la0); s = min(sx, sy)
+    ox = X + (Wd - (lo1 - lo0) * k * s) / 2; oy = Y + (Hd - (la1 - la0) * s) / 2
+    return lambda lo, la: (ox + (lo - lo0) * k * s, oy + (la1 - la) * s)
+def path(polys, P, clip=None):
+    d = ''
+    for poly in polys:
+        for r in poly:
+            if clip and not any(clip[0] <= lo <= clip[2] and clip[1] <= la <= clip[3] for lo, la in r): continue
+            pts = [P(lo, la) for lo, la in r]
+            d += 'M' + 'L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + 'Z'
+    return d
+W = json.load(open('world-atlas-2.0.2/package/countries-50m.json'))
+C = decode(W, 'countries')
+out = {}
+# Francia metropolitana centrada a la derecha
+FB = (-5.5, 41.2, 10.0, 51.3)
+P = proj_fit(FB, (560, 110, 820, 860), 46.5)
+out['france'] = path(C['250'][1], P, clip=FB)
+out['fr_neighbors'] = ''.join(path(C[i][1], P) for i in ('724', '056', '276', '756', '380', '442', '826', '020', '528') if i in C)
+cities = {'paris': (2.35, 48.86), 'creteil': (2.46, 48.79), 'vincennes': (2.44, 48.85), 'dijon': (5.04, 47.32), 'lyon': (4.84, 45.76), 'marseille': (5.37, 43.30),
+          'lille': (3.06, 50.63), 'bordeaux': (-0.58, 44.84), 'toulouse': (1.44, 43.60), 'nantes': (-1.55, 47.22), 'strasbourg': (7.75, 48.58)}
+out['fr_cities'] = {k: [round(v, 1) for v in P(*c)] for k, c in cities.items()}
+# Mundo (para el gancho y el plano internacional)
+PW = proj_fit((-170, -58, 180, 80), (60, 120, 1800, 840), 0)
+out['world'] = {k: path(v[1], PW) for k, v in C.items() if v[1]}
+out['world_names'] = {k: v[0] for k, v in C.items()}
+out['world_pts'] = {k: [round(x, 1) for x in PW(*c)] for k, c in {'usa': (-98, 39), 'france': (2.3, 46.6), 'germany': (10.4, 51.2), 'uk': (-2, 53), 'australia': (134, -25), 'chicago': (-87.6, 41.9), 'california': (-119, 36.7)}.items()}
+# EE. UU. por estado
+U = json.load(open('us-atlas-3.0.1/package/states-10m.json'))
+S = decode(U, 'states')
+UB = (-125, 24.3, -66.9, 49.5)
+PU = proj_fit(UB, (160, 160, 1600, 820), 38)
+out['us'] = {v[0]: path(v[1], PU, clip=UB) for k, v in S.items() if v[0] not in ('Alaska', 'Hawaii', 'Puerto Rico', 'Guam', 'American Samoa', 'United States Virgin Islands', 'Commonwealth of the Northern Mariana Islands')}
+out['us_pts'] = {k: [round(x, 1) for x in PU(*c)] for k, c in {'chicago': (-87.63, 41.88), 'fresno': (-119.79, 36.74), 'connecticut': (-72.7, 41.6), 'sanbernardino': (-117.29, 34.11), 'illinois': (-89.2, 40.0)}.items()}
+json.dump(out, open('maps.json', 'w'))
+print(len(out['france']), len(out['us']), len(out['world']))

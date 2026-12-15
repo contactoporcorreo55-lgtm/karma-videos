@@ -24,4 +24,16 @@ Títulos: misma fórmula como máximo en 2 de cada 5 y nunca en dos videos segui
 
 ## Videos
 
-(Ningún video producido todavía. Programados con guion y narración ya hechos: McDonald's 16-dic, Dacia 18-dic, Doritos 20-dic, Gillette 22-dic de 2026.)
+### 2026-12-16 — McDonald's
+- **Título (estructura):** frase de karma, «Le KARMA rattrape (enfin) McDonald's…» (la decide el usuario).
+- **Gancho del guion:** final primero + fecha (resultados del 4 de noviembre de 2026) y contraste (bajó los precios y aun así perdió clientes).
+- **Frase de cierre:** versión 1.
+- **1. Apertura:** mapa del mundo que se enciende (EE. UU. Nº 1, Francia Nº 2 en frambuesa) → toma real de una fachada con «▼ RECUL» → mapa de Francia → stickman 2D frente al McDo → tarjetas 9 € / 7,50 € en el escenario.
+- **2. Proporción:** ~65 % Claude (2D HUMANO, escenario con mascota, gráficas, mapas, papel, película, cuadrícula) / ~35 % material del editor (≈ 32 % tomas + recortes PNG). Regla del usuario desde este video: 35 % editor / 65 % Claude, con representación visual todo el tiempo.
+- **3. Orden de bloques:** gancho 0:00–1:30 → historia 1948–2025 (con película vieja) → Erreur 1 (precio) → franquicias → Erreur 2 (clientes) → Erreur 3 (E. coli) → karma EE. UU. → Francia 2026 → algoritmo (la promesa del gancho) → balance justo → cierre que vuelve a 1948 y a la borne.
+- **4. Duración de planos:** 1,5–4,6 s en lo animado (punch-in cada ~3,5 s); tomas reales lo que dura la frase. Primeros 8 min: ~120 planos.
+- **5. Capítulos:** Erreur 1 = papel crema · Erreur 2 = título sobre autopista nocturna (2D) · Erreur 3 = película vieja · Karma = escenario con reflectores y mascota.
+- **6. Transiciones:** cortes secos con whoosh, flash blanco en aperturas de bloque, glitch de película en archivos, barrido (wipe) en flechas.
+- **7. Comentarios:** botón COMMENTER en ~49 % («Ce qu'on pardonne») y pregunta final (~93 %). **Suscribirse:** ~19 %, ~57 % y ~95 %.
+- **8. Música:** pulso nocturno en La menor (Am–F–C–G), arpegio pulsado a 92 BPM + bajo, sintetizada.
+- **9. Gráficas:** mapa del mundo, mapa de Francia con ciudades, mapa de EE. UU. por estado (Connecticut, 14 estados E. coli, Illinois, California), barras 3D, línea, tarjetas de dato con fuente, comparación en escenario, división por restaurante, ciclo (le cercle), contadores.

@@ -1,0 +1,94 @@
+# Efectos y música propios de Ils l'ont cherché (todo sintetizado; sin bancos ajenos).
+# Juego del canal: clic de máquina de escribir (textos), ting de cristal (datos), tom grave (contadores),
+# sub boom (revelaciones/capítulos), whoosh suave (cortes), remate de 3 notas de piano descendentes (cierre).
+import numpy as np, wave, sys, os
+from shotlist import build
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'motor', 'produccion'))
+from engine import split_long, Layer, SubShot
+SR = 48000
+rng = np.random.default_rng(7)
+def env(n, a=.005, r=.2):
+    t = np.arange(n) / SR; return np.minimum(1, t / a) * np.exp(-t / r)
+def bandnoise(n, lo, hi):
+    x = rng.normal(0, 1, n); X = np.fft.rfft(x); f = np.fft.rfftfreq(n, 1 / SR); X[(f < lo) | (f > hi)] *= .03
+    x = np.fft.irfft(X, n); return x / (np.abs(x).max() + 1e-9)
+def whoosh(d=.42, lo=300, hi=3500, vol=.3):
+    n = int(d * SR); t = np.linspace(0, 1, n); return bandnoise(n, lo, hi) * np.sin(np.pi * t) ** 2 * vol
+def typeclick(vol=.18):
+    n = int(.035 * SR); return bandnoise(n, 1800, 7000) * env(n, .0005, .006) * vol
+def typing(k=4, vol=.16):
+    out = np.zeros(int(.08 * SR * k + .05 * SR))
+    for i in range(k):
+        c = typeclick(vol * rng.uniform(.7, 1.1)); st = int(i * .075 * SR + rng.uniform(0, .01) * SR); out[st:st + len(c)] += c
+    return out
+def glass(vol=.16):
+    n = int(1.3 * SR); t = np.arange(n) / SR
+    return sum(np.sin(2 * np.pi * 2093 * k * t) / (k * k) for k in (1, 2.41, 3.9)) * env(n, .001, .35) * vol
+def tom(vol=.3):
+    n = int(.45 * SR); t = np.arange(n) / SR; f = 110 * np.exp(-t * 6) + 70
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .002, .12) * vol
+def boom(vol=.55):
+    n = int(1.4 * SR); t = np.arange(n) / SR; f = 48 * np.exp(-t * 1.3) + 28
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .003, .5) * vol + bandnoise(n, 30, 300) * env(n, .002, .08) * vol * .3
+def pluck(f, d=.9, vol=.25):
+    n = int(d * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * f * t) + .45 * np.sin(2 * np.pi * 2 * f * t) + .18 * np.sin(2 * np.pi * 3 * f * t)) * env(n, .002, .28) * vol
+def piano_sting(vol=.32):
+    out = np.zeros(int(2.4 * SR))
+    for i, f in enumerate((659.3, 523.3, 392.0)):
+        s = pluck(f, 1.4, vol) + pluck(f / 2, 1.4, vol * .4); st = int(i * .3 * SR); out[st:st + len(s)] += s
+    return out
+
+def make(out_dir='out'):
+    os.makedirs(out_dir, exist_ok=True)
+    shots = build(); subs = split_long(shots); DUR = shots[-1].t1
+    trk = np.zeros(int(DUR * SR) + SR * 3, np.float32)
+    def add(t, sig):
+        i = max(0, int(t * SR)); trk[i:i + len(sig)] += sig[:len(trk) - i]
+    for s in subs:
+        if isinstance(s, SubShot):
+            if s.t0 > s.parent.t0 + .1: add(s.t0 - .1, whoosh(.28, 900, 5000, .09))
+            continue
+        if getattr(s, 'real', None):
+            add(max(0, s.t0 - .18), whoosh(.36, 400, 4000, .16))
+        elif getattr(s, 'flash', False):
+            add(max(0, s.t0 - .25), whoosh(.55, 200, 2500, .36)); add(s.t0, boom(.42))
+        else:
+            add(max(0, s.t0 - .18), whoosh(.38, 400, 4000, .18))
+        for L in list(s.layers) + list(s.screen):
+            if isinstance(L, Layer) and L.tile is not None:
+                t = s.t0 + L.t_in
+                if L.anim == 'stamp': add(t, boom(.2)); add(t, tom(.18))
+                elif L.anim == 'pop': add(t, typing(3, .12))
+                elif L.anim == 'up': add(t, typeclick(.12))
+                elif L.anim == 'wipe': add(t, whoosh(.45, 1500, 6000, .08))
+        h = s.hud or {}
+        for k in ('counter', 'counter2'):
+            if k in h: t = s.t0 + h[k][2]; add(t, tom(.3)); add(t + .32, glass(.12))
+        if getattr(s, 'kind', '') == 'datacard': add(s.t0 + .35, glass(.14))
+        if 'title' in h: add(s.t0 + .05, boom(.45))
+        if 'lower' in h: add(s.t0 + h['lower'][2] + .1, typing(5, .08))
+    add(DUR - 3.0, piano_sting(.34))
+    # música: pulso nocturno en menor (La m – Fa – Do – Sol), arpegio suave + bajo; distinta en cada video (semilla/progresión en la ficha)
+    prog = [(220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (261.6, 329.6, 392.0), (196.0, 246.9, 293.7)]
+    mus = np.zeros(len(trk), np.float32); beat = 60 / 92
+    nb = int(len(trk) / SR / beat)
+    for b in range(nb):
+        ch = prog[(b // 8) % 4]; t0 = b * beat
+        n = ch[b % 3] * (2 if (b // 4) % 2 else 1)
+        s = pluck(n, beat * 1.6, .05); i = int(t0 * SR); mus[i:i + len(s)] += s[:len(mus) - i]
+        if b % 4 == 0:
+            n2 = int(beat * 4 * SR); tt = np.arange(n2) / SR
+            bass = np.sin(2 * np.pi * ch[0] / 2 * tt) * np.minimum(1, tt / .05) * np.exp(-tt / 1.6) * .07
+            mus[i:i + n2] += bass[:len(mus) - i]
+    k = int(1.5 * SR); mus[:k] *= np.linspace(0, 1, k)
+    def wr(name, x):
+        x = np.clip(x, -1, 1); y = (x * 32767).astype(np.int16); st = np.stack([y, y], 1)
+        w = wave.open(os.path.join(out_dir, name), 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(st.tobytes()); w.close()
+    wr('efectos_sfx.wav', trk * .9); wr('musica.wav', mus)
+    # sonidos sueltos del canal para el editor
+    for nm, sig in (('whoosh', whoosh(.45)), ('maquina_escribir', typing(6)), ('ting_cristal', glass(.3)), ('tom_contador', tom(.5)), ('golpe_grave', boom(.7)), ('remate_piano_cierre', piano_sting(.4))):
+        wr(f'sfx_{nm}.wav', sig / max(1e-9, np.abs(sig).max()) * .8)
+    return DUR
+if __name__ == '__main__':
+    print('ok', make(sys.argv[1] if len(sys.argv) > 1 else 'out'))
