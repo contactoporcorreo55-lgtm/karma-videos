@@ -30,31 +30,90 @@ def sting(vol=.35):
         s = (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 2 * t) + .25 * np.sin(2 * np.pi * f * 3 * t)) * env(n, .003, .35) * vol
         st = int(i * .28 * SR); out[st:st + n] += s
     return out
+def bandnoise(n, lo, hi):
+    x = rng.normal(0, 1, n); X = np.fft.rfft(x); f = np.fft.rfftfreq(n, 1 / SR); X[(f < lo) | (f > hi)] = 0; x = np.fft.irfft(X, n); return x / (np.abs(x).max() + 1e-9)
+def sweep(d=.45, f0=300, f1=4000, vol=.3, shape='bell'):
+    # whoosh com varredura de frequência (8 faixas encadeadas) — soa mais "produzido"
+    n = int(d * SR); out = np.zeros(n); k = 8
+    for j in range(k):
+        lo = f0 * (f1 / f0) ** (j / k); hi = lo * 2.2
+        b = bandnoise(n, lo, hi); c = (j + .5) / k
+        t = np.linspace(0, 1, n); w = np.exp(-((t - c) / .16) ** 2)
+        out += b * w
+    t = np.linspace(0, 1, n)
+    e = np.sin(np.pi * t) ** 2 if shape == 'bell' else t ** 2.2 * (t < .97) + (t >= .97) * (1 - (t - .97) / .03)
+    return out / (np.abs(out).max() + 1e-9) * e * vol
+def impact(vol=.5):
+    n = int(1.4 * SR); t = np.arange(n) / SR
+    f = 70 * np.exp(-t * 3) + 34; sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .002, .35)
+    click = bandnoise(n, 2500, 9000) * env(n, .0005, .012) * .7
+    body = bandnoise(n, 120, 900) * env(n, .001, .08) * .5
+    tail = bandnoise(n, 300, 4000) * env(n, .01, .5) * .08
+    x = sub + click + body + tail; return x / np.abs(x).max() * vol
+def glitch(vol=.22):
+    n = int(.32 * SR); out = np.zeros(n)
+    for j in range(5):
+        st = int(rng.uniform(0, .26) * SR); m = int(rng.uniform(.015, .05) * SR)
+        sq = np.sign(np.sin(2 * np.pi * rng.uniform(200, 1800) * np.arange(m) / SR)) * .6 + rng.normal(0, .5, m)
+        sq = np.round(sq * 4) / 4
+        out[st:st + m] += sq[:n - st]
+    return out / (np.abs(out).max() + 1e-9) * vol
+def riser(d=.9, vol=.22):
+    n = int(d * SR); t = np.linspace(0, 1, n)
+    s = sweep(d, 200, 7000, 1.0, 'rise'); tone = np.sin(2 * np.pi * np.cumsum(220 + 660 * t ** 2) / SR) * t ** 2 * .35
+    x = s + tone; return x / np.abs(x).max() * vol
+def crunch(d=1.0, vol=.08):
+    n = int(d * SR); out = np.zeros(n)
+    for _ in range(int(d * 18)):
+        st = int(rng.uniform(0, d - .05) * SR); m = int(.03 * SR)
+        out[st:st + m] += bandnoise(m, 1500, 7000) * env(m, .0005, .006)
+    return out / (np.abs(out).max() + 1e-9) * vol
+def tick(f, vol=.12):
+    n = int(.05 * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * f * t) + .3 * bandnoise(n, 3000, 9000)) * env(n, .0008, .012) * vol
 trk = np.zeros(int(DUR * SR) + SR * 3, np.float32)
+_last = {}
+def add2(kind, t, sig, gap=.09):
+    if t - _last.get(kind, -9) < gap: return
+    _last[kind] = t; add(t, sig)
 def add(t, sig):
     i = int(t * SR); trk[i:i + len(sig)] += sig[:len(trk) - i]
 shots = build(); subs = split_long(shots)
-ev = []
 for s in subs:
     if isinstance(s, SubShot):
-        if s.t0 > s.parent.t0 + .1: add(s.t0 - .12, whoosh(.3, 800, 5000, .12)); continue
+        if s.prev is not None:
+            add2('zoom', s.t0 - .05, sweep(.34, 900, 6000, .07)); continue
         s = s.parent
-    if getattr(s, 'flash', False): add(max(0, s.t0 - .25), whoosh(.55, 200, 2500, .42)); add(s.t0, boom(.35))
-    else: add(max(0, s.t0 - .18), whoosh(.38, 400, 4000, .2))
+    if getattr(s, 'real', None):
+        add2('cut', max(0, s.t0 - .2), sweep(.4, 300, 5000, .16))
+    elif getattr(s, 'anchor', '').startswith('Erro número'):
+        for j in range(3): add(s.t0 + j * .283, tick(1000, .16))
+        add2('imp', s.t0 + .85, impact(.45), .2)
+    elif getattr(s, 'flash', False):
+        add2('rise', max(0, s.t0 - .9), riser(.9, .16), .5); add2('imp', s.t0, impact(.42), .2)
+    elif getattr(s, 'trans', None) == 'glitch':
+        add2('gl', s.t0, glitch(.2)); add2('cut', max(0, s.t0 - .15), sweep(.3, 600, 7000, .12))
+    elif getattr(s, 'trans', None) == 'whip':
+        add2('cut', max(0, s.t0 - .22), sweep(.42, 250, 6000, .3))
+    else:
+        add2('cut', max(0, s.t0 - .18), sweep(.38, 400, 4500, .18))
     for L in list(s.layers) + list(s.screen):
         if isinstance(L, Layer) and L.tile is not None:
             t = s.t0 + L.t_in
-            if L.anim == 'stamp': add(t, boom(.22)); add(t, pop(220, .15, .25))
-            elif L.anim == 'pop': add(t, pop(rng.choice([660, 784, 880, 988]), .12, .16))
-            elif L.anim == 'wipe': add(t, whoosh(.5, 1500, 6000, .1))
+            if L.anim == 'stamp': add2('imp', t, impact(.3), .2)
+            elif L.anim == 'pop': add2('pop', t, pop(rng.choice([660, 784, 880, 988]), .12, .15))
+            elif L.anim == 'wipe': add2('wipe', t, sweep(.45, 1500, 8000, .09))
+            elif L.anim == 'up': add2('up', t, sweep(.25, 2500, 9000, .05), .25)
+        elif L.__class__.__name__ == 'Fn' and getattr(s, 'kind', '') == 'datacard' and 'counter_sfx' not in (s.hud or {}):
+            add2('crunch', s.t0 + .1, crunch(1.0, .06), 1)
     h = s.hud or {}
     for k in ('counter', 'counter2', 'counter_sfx'):
         if k in h:
             t = s.t0 + h[k][2]
-            for j in range(5): add(t + j * .07, wood(.14))
-            add(t + .38, bell(.12))
-    if 'title' in h: add(s.t0 + .05, boom(.45))
-    if 'lower' in h: add(s.t0 + .3, whoosh(.35, 1000, 6000, .08))
+            for j in range(22): add(t + j * .07, tick(900 + j * 45, .09))
+            add(t + 1.6, bell(.1)); add(t + 1.6, impact(.18))
+    if 'title' in h: add2('imp', s.t0 + .05, impact(.45), .2)
+    if 'lower' in h: add2('low', s.t0 + .3, sweep(.35, 1000, 6000, .07))
 # assinatura final
 from anchors import find
 add(find('Bem feito', 1110)[0] - .05, sting(.38))
@@ -72,6 +131,18 @@ pad = pad / np.abs(pad).max() * .06
 # pulso suave (tique abafado a 96 bpm) — diferencia a cama do Doritos
 beat = int(SR * 60 / 96); tk = np.sin(2 * np.pi * 60 * np.arange(int(.12 * SR)) / SR) * env(int(.12 * SR), .003, .05)
 for i in range(0, len(pad) - len(tk), beat): pad[i:i + len(tk)] += tk * .035
+def ks(f, d=.7):
+    n = int(d * SR); N = int(SR / f); buf = rng.uniform(-1, 1, N); out = np.zeros(n)
+    for i in range(n):
+        out[i] = buf[i % N]; buf[i % N] = .5 * (buf[i % N] + buf[(i + 1) % N]) * .996
+    return out * env(n, .002, .35)
+plk = {}
+step = 60 / 96 / 2
+for i in range(int(DUR / step)):
+    t = i * step; ch = chords[int(t * SR) // seg % 4]; f = ch[1:][i % 3] * (2 if (i // 3) % 2 else 1)
+    if f not in plk: plk[f] = ks(f)
+    v = .018 * (1.0 if t < 480 else .75) * (1 if i % 2 == 0 else .6)
+    j = int(t * SR); x = plk[f]; pad[j:j + len(x)] += x[:len(pad) - j] * v
 def wr(name, x):
     x = np.clip(x, -1, 1); y = (x * 32767).astype(np.int16); st = np.stack([y, y], 1)
     w = wave.open(name, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(st.tobytes()); w.close()

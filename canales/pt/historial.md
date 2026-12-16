@@ -53,3 +53,14 @@ Antes de construir cada video, leer las últimas 5 fichas. Ningún punto se repi
 - **9. Gráficas nuevas:** mapa de EE. UU., mapa de Europa (Francia, Italia, Bélgica, España), estante que cambia de dueño (Frito-Lay → marca propia → Takis), línea de tiempo, contadores gigantes (−15 %, 53 trimestres, R$ 103/kg, R$ 452), etiqueta de precio, chips tachados (−5), versus de recortes.
 - **Escenas HUMANO nuevas:** pasillo de salgadinhos, restaurante años 60 (genérico, sin imágenes de Disney), cocina de Curitiba, Wall Street con ticker.
 - **v2 (15-dic, pedido del usuario): motion graphics en todo el video, al máximo en los primeros 8 min.** Texto cinético (sube desde una línea de base), stickers que entran girando, todo flota después de entrar, sacudida y zoom de golpe en cada sello, cámara en mano con giro leve, rayos girando detrás de cifras y títulos, partículas, cuadrícula que avanza, esquinas y línea de escaneo en gráficas, lluvia de chips en el gancho. Intensidad 1.0 hasta 8:00 y 0.6 después.
+- **v3 (15-dic): kit de motion graphics `mgkit.py`** inspirado en el gancho de referencia que mandó el usuario (sin copiar: paleta y fondos propios). Incluye:
+  - cifras con brillo, subrayado que se dibuja e ícono con destello;
+  - el producto bajo reflector (se encoge, se infla);
+  - sellos sobre íconos;
+  - barras 3D isométricas con recuadro circulado a mano;
+  - secuencias de íconos;
+  - pulsos y rutas punteadas en mapas;
+  - cuenta regresiva 3·2·1 en capítulos;
+  - primer plano con palabra que golpea.
+
+  Fluidez: posición subpixel, zooms suaves entre subplanos (sin saltos), grano sin patrón y zooms de subplano ≤1,16 para no cortar textos. SFX nuevos: barridos, impactos, glitch, riser, ticks y crujido; música con arpegio pulsado.
