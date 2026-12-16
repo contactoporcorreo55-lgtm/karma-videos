@@ -3,9 +3,11 @@
 # firma final de piano grave (dos notas). Música: cama oscura de documental (piano menor + drone + pulso), distinta por video.
 import sys, os, wave, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import shotlist as S
-from engine import split_long, Layer, SubShot
-OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
+import shotlist as S, json as _json
+from engine import split_long, Layer, SubShot, Fn
+import mg, standins
+WITH_STANDINS = '--standins' in sys.argv
+OUT = [a for a in sys.argv[1:] if not a.startswith('--')][0] if len(sys.argv) > 1 else 'out'
 SR = 48000; DUR = S.END
 rng = np.random.default_rng(16)
 
@@ -52,12 +54,63 @@ def signature(vol=.45):                        # firma: dos notas graves de pian
     out[:len(a)] += a; st = int(.42 * SR); out[st:st + len(b)] += b; h = hit(vol * .6, 40); out[st:st + len(h)] += h
     return out
 
+def marker(vol=.12):                          # trazo de marcador
+    n = int(.32 * SR); t = np.arange(n) / SR; e = np.sin(np.pi * np.minimum(1, t / .32)) ** .7
+    return band(n, 1800, 8000) * e * vol * (1 + .3 * np.sin(2 * np.pi * 22 * t))
+def ping(vol=.12, f=1320):                     # pin del mapa
+    n = int(.9 * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * f * t) + .4 * np.sin(2 * np.pi * f * 2.01 * t)) * env(n, .002, .25) * vol
+def shimmer(vol=.08):                          # rayos de luz
+    n = int(1.6 * SR); t = np.arange(n) / SR
+    s = sum(np.sin(2 * np.pi * f * t + k) for k, f in enumerate((2637, 3136, 3520, 4186))) / 4
+    return s * np.sin(np.pi * t / 1.6) ** 2 * vol * (1 + .5 * np.sin(2 * np.pi * 7 * t))
+def sparkle(vol=.05):
+    out = np.zeros(int(.5 * SR))
+    for k in range(5):
+        p = ping(vol, rng.choice([2793, 3136, 3520, 4186])); st = int(k * .06 * SR); m = min(len(p), len(out) - st); out[st:st + m] += p[:m]
+    return out
+def passby(vol=.35):
+    n = int(2.2 * SR); t = np.arange(n) / SR; e = np.exp(-((t - 1.0) / .35) ** 2)
+    f = 90 * (1 + .25 * np.tanh((1.0 - t) * 4)); eng = np.sin(2 * np.pi * np.cumsum(f) / SR) + .5 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+    return (np.tanh(eng * 2) * .6 + band(n, 300, 5000) * .5) * e * vol
+def coins(vol=.12):
+    out = np.zeros(int(.6 * SR))
+    for k in range(4):
+        p = ping(vol, rng.choice([3951, 4435, 4978, 5274])); st = int(k * .07 * SR); m = min(len(p), len(out) - st); out[st:st + m] += p[:m] * .7
+    return out
+def bubble(vol=.06):
+    n = int(.12 * SR); t = np.arange(n) / SR; f = 500 + 1800 * t / .12
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .002, .04) * vol
+def boom(vol=.3):
+    n = int(1.6 * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * (38 + 30 * np.exp(-t * 6)) * t) * env(n, .01, .6) + band(n, 40, 300) * env(n, .005, .3) * .6) * vol
+def flashpop(vol=.18):
+    n = int(.35 * SR); return band(n, 2500, 12000) * env(n, .001, .06) * vol
+SFXMAP = {'marker': marker, 'ping': ping, 'shimmer': shimmer, 'sparkle': sparkle, 'passby': passby, 'coins': coins,
+          'bubble': bubble, 'thud': lambda: hit(.12, 90), 'swish': lambda: whoosh(.6, 600, 5000, .1)}
+
 trk = np.zeros(int(DUR * SR) + SR * 5, np.float32)
 def add(t, sig):
     i = max(0, int(t * SR)); m = min(len(sig), len(trk) - i)
     if m > 0: trk[i:i + m] += sig[:m]
 
-shots = S.build(); subs = split_long(shots)
+shots = S.build()
+if WITH_STANDINS:
+    st = {round(x.t0, 2): x for x in standins.standin_shots(shots, _json.load(open('/home/claude/de/tob/words.json')))}
+    shots = [st.get(round(x.t0, 2), x) if getattr(x, 'kind', '') == 'real' else x for x in shots]
+subs = split_long(shots)
+# señales de los motion graphics
+for s_ in shots:
+    for L_ in list(s_.layers) + list(s_.screen):
+        for nm, tt in getattr(L_, 'sfx', []):
+            if s_.t0 + tt < s_.t1: add(s_.t0 + tt, SFXMAP[nm]())
+# transiciones animadas
+_fx = mg.make_fx(shots, S.KARMA_T)
+for T0, typ, sg, a_, b_ in _fx.cuts:
+    if typ == 'zoom': add(T0 - .25, boom(.16))
+    elif typ == 'gold': add(T0 - .1, shimmer(.07))
+    elif typ == 'flash': add(T0 - .02, flashpop(.2))
+    elif typ == 'whip': add(T0 - .18, whoosh(.36, 500, 6000, .12, rev=True))
 for s in subs:
     if isinstance(s, SubShot):
         if s.t0 > s.parent.t0 + .1: add(s.t0 - .1, whoosh(.25, 900, 5500, .08)); continue

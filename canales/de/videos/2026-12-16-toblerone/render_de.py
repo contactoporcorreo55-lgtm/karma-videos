@@ -25,6 +25,13 @@ def blocks():
 if __name__ == '__main__':
     w, nw, od = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
     allb = blocks(); bl = [b for b in allb if b['kind'] == 'anim']
+    if '--standins' in sys.argv:
+        import standins, json
+        st = {round(x.t0, 2): x for x in standins.standin_shots([b['shot'] for b in allb if b['kind'] == 'real'], json.load(open('/home/claude/de/tob/words.json')))}
+        for b in allb:
+            if b['kind'] == 'real':
+                b2 = dict(kind='si', f0=b['f0'], f1=b['f1'], num=b['num'], fname=f"E{b['num']:02d}_{b['f0']/FPS:07.2f}.mp4", shots=[st[round(b['shot'].t0, 2)]])
+                bl.append(b2)
     import mg, engine
     engine.FX[0] = mg.make_fx([s for b in allb for s in (b['shots'] if b['kind'] == 'anim' else [b['shot']])], S.KARMA_T)
     load = [0] * nw; mine = []
@@ -32,7 +39,8 @@ if __name__ == '__main__':
         k = load.index(min(load)); load[k] += b['f1'] - b['f0']
         if k == w: mine.append(b)
     for b in sorted(mine, key=lambda b: b['f0']):
-        out = os.path.join(od, b['fname'])
+        out = os.path.join(od if b['kind'] == 'anim' else od.rstrip('/').rsplit('/', 1)[0] + '/escenas_respaldo', b['fname'])
+        os.makedirs(os.path.dirname(out), exist_ok=True)
         if os.path.exists(out + '.done'): continue
         sh = split_long(b['shots'])
         encode(sh, out, t_start=b['f0'] / FPS, t_end=b['f1'] / FPS, crf=20)

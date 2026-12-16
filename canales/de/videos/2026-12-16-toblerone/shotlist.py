@@ -332,7 +332,7 @@ def build(mg_on=True):
         shots.append(fn(t0, t1))
     if mg_on:
         import mg, json
-        mg.apply(shots, json.load(open('/home/claude/de/tob/words.json')), hook_end=495.0)
+        mg.apply(shots, json.load(open('/home/claude/de/tob/words.json')), hook_end=END + 1)
     return shots
 
 if __name__ == '__main__':

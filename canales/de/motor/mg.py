@@ -56,7 +56,7 @@ def rays(cx, cy, R=520, col='#D9A657', t_in=0.0, speed=9):
         x0, y0 = int(cx * S - h / 2), int(cy * S - h / 2)
         xa, ya = max(0, x0), max(0, y0); xb, yb = min(img.shape[1], x0 + h), min(img.shape[0], y0 + h)
         cv2.add(img[ya:yb, xa:xb], r[ya - y0:yb - y0, xa - x0:xb - x0], dst=img[ya:yb, xa:xb])
-    return Fn(f, world=True)
+    fn = Fn(f, world=True); fn.sfx = [('shimmer', t_in)]; return fn
 
 # ---------------------------------------------------------------- brillo que recorre un objeto (usa el alfa de su capa)
 def sheen(layer, period=2.6, t_first=.5):
@@ -71,7 +71,7 @@ def sheen(layer, period=2.6, t_first=.5):
         x0, y0 = t['x'], t['y']; roi = img[y0:y0 + h, x0:x0 + w]
         if roi.shape[:2] != band.shape: return
         cv2.add(roi, cv2.merge([band.astype(np.uint8)] * 3), dst=roi)
-    return Fn(f, world=True)
+    fn = Fn(f, world=True); t0_ = max(t_first, layer.t_in + .4); fn.sfx = [('sparkle', t0_ + k * period) for k in range(6)]; return fn
 
 # ---------------------------------------------------------------- trazos que se dibujan (pantalla)
 def draw_ellipse(cx, cy, rx, ry, t_in, col='#CE3859', dur=.45, rot=-6, th=9):
@@ -80,7 +80,7 @@ def draw_ellipse(cx, cy, rx, ry, t_in, col='#CE3859', dur=.45, rot=-6, th=9):
         p = ease((lt - t_in) / dur); end = int(-30 + 380 * p)
         cv2.ellipse(img, (int(cx), int(cy)), (int(rx), int(ry)), rot, -30, end, bgr('#000000'), th + 8, cv2.LINE_AA)
         cv2.ellipse(img, (int(cx), int(cy)), (int(rx), int(ry)), rot, -30, end, bgr(col), th, cv2.LINE_AA)
-    return Fn(f, world=False)
+    fn = Fn(f, world=False); fn.sfx = [('marker', t_in)]; return fn
 def underline(x0, x1, y, t_in, col='#D9A657', dur=.35, th=12):
     def f(img, lt, d):
         if lt < t_in: return
@@ -90,7 +90,7 @@ def underline(x0, x1, y, t_in, col='#D9A657', dur=.35, th=12):
             if xe2 > xs:
                 cv2.line(img, (xs, y + yo), (xe2, y + yo - 6 * k), bgr('#000000'), tt + 6, cv2.LINE_AA)
                 cv2.line(img, (xs, y + yo), (xe2, y + yo - 6 * k), bgr(col), tt, cv2.LINE_AA)
-    return Fn(f, world=False)
+    fn = Fn(f, world=False); fn.sfx = [('marker', t_in)]; return fn
 def arrow(p0, p1, t_in, col='#F3D9A4', dur=.4, th=10, bend=-120):
     (x0, y0), (x1, y1) = p0, p1; mx, my = (x0 + x1) / 2, (y0 + y1) / 2 + bend
     pts = [((1 - s) ** 2 * x0 + 2 * (1 - s) * s * mx + s * s * x1, (1 - s) ** 2 * y0 + 2 * (1 - s) * s * my + s * s * y1) for s in np.linspace(0, 1, 40)]
@@ -144,7 +144,7 @@ def map_life(sh):
                 s = ((lt - ti) / 1.5 - j * .025) % 1.0
                 px = (1 - s) ** 2 * x0 + 2 * (1 - s) * s * mx + s * s * x1; py = (1 - s) ** 2 * y0 + 2 * (1 - s) * s * my + s * s * y1
                 add_sprite(img, SPR['l'] if j == 0 else SPR['m'], px * S, py * S, 1 - j / 7)
-    return Fn(f, world=True)
+    fn = Fn(f, world=True); fn.sfx = [('ping', ti + .3) for _, _, ti in pins] + [('swish', r[7]) for r in routes]; return fn
 
 def line_head(sh):
     P = sh.linepts
@@ -253,4 +253,5 @@ def make_fx(shots, karma_times=()):
             for _ in range(int(6 * w)):
                 y0 = int(rng.integers(0, H - 60)); hh = int(rng.integers(10, 60)); fr[y0:y0 + hh] = np.roll(fr[y0:y0 + hh], int(rng.integers(-120, 120)), 1)
         return fr
+    fx.cuts = cuts
     return fx
