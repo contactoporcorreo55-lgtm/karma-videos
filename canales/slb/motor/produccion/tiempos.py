@@ -36,3 +36,10 @@ def T(phrase, after=None):
 END = round(TE[-1] + 3.4, 2)
 if __name__ == '__main__':
     print('palabras', len(ST), 'coincidencia', round(MATCH, 3), 'fin', END)
+
+def TT(phrase, t_from):
+    """Primera aparición de 'phrase' que empieza en o después de t_from (s)."""
+    p = norm(phrase)
+    for i in range(len(ST) - len(p) + 1):
+        if TS[i] >= t_from - .05 and ST[i:i + len(p)] == p: return round(TS[i], 3)
+    raise ValueError('no encontrado: ' + phrase)

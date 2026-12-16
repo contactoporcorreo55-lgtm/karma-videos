@@ -100,10 +100,15 @@ def add(t, sig):
     i = max(0, int(t * SR)); n = min(len(sig), len(trk) - i)
     if n > 0: trk[i:i + n] += sig[:n]
 
-shots = build(); subs = split_long(shots)
+shots = build(); subs = getattr(_S, 'split', split_long)(shots)
+import dinamica as DY
 for s in subs:
     if isinstance(s, SubShot):
-        if not s.cont and s.t0 > s.parent.t0 + .1: add(s.t0 - .1, whoosh(.25, 900, 6000, .07, .3, -.3))
+        tn = getattr(s, 'trans', None)
+        if tn == 'tr_flash': add(s.t0 - .02, impact(.16)); add(s.t0 - .1, whoosh(.22, 1200, 7000, .1, .4, -.4))
+        elif tn == 'tr_shakein': add(s.t0, impact(.22))
+        elif tn == 'tr_glitch': add(s.t0, glitch(.1))
+        elif tn: add(s.t0 - .12, whoosh(.26, 700, 6500, .14, rng.uniform(-.8, .8), rng.uniform(-.8, .8)))
         continue
     t0 = s.t0
     if getattr(s, 'real', None):
@@ -115,6 +120,20 @@ for s in subs:
         elif tr == 'tr_zoom': add(max(0, t0 - .2), whoosh(.38, 200, 3500, .22, 0, 0))
         elif tr == 'tr_fog': add(max(0, t0 - .2), fogsnd(.2))
         elif tr == 'tr_glitch': add(t0, glitch(.13))
+        elif tr == 'tr_flash': add(max(0, t0 - .25), whoosh(.3, 300, 5000, .2)); add(t0, impact(.3))
+        elif tr == 'tr_push': add(max(0, t0 - .15), whoosh(.36, 250, 4500, .26, -.9, .9))
+        elif tr == 'tr_spin': add(max(0, t0 - .2), whoosh(.42, 200, 4000, .24, .8, -.8)); add(t0 + .2, impact(.2))
+        elif tr == 'tr_bars': add(max(0, t0 - .1), whoosh(.35, 600, 7000, .2, -.5, .5)); add(t0, tick(.12, 1800))
+        elif tr == 'tr_shakein': add(max(0, t0 - .2), whoosh(.3, 200, 3000, .2, 0, 0)); add(t0, impact(.38))
+        if isinstance(L, DY.Sticker):
+            t = t0 + L.t_in; px = L.x / 960 - 1
+            add(t, pop(rng.choice([523, 587, 659, 784, 880, 988]), .17, px * .8)); add(t - .06, whoosh(.18, 2500, 9000, .05, px, px))
+            if L.kind in ('x', 'sirena', 'baja', 'enojo', 'triste'): add(t + .05, impact(.2))
+            elif L.kind in ('dinero', 'bolsa', 'sube', 'check'): add(t + .2, cash(.08))
+            elif L.kind == 'reloj': [add(t + q * .14, tick(.08, 2600)) for q in range(5)]
+            elif L.kind == 'fuego': add(t, fogsnd(.12))
+        elif isinstance(L, DY.Kinetic):
+            add(t0 + L.t_in - .22, whoosh(.3, 300, 5000, .2, 0, 0)); add(t0 + L.t_in + .14, impact(.42))
         if getattr(L, 'exitb', False): add(s.t1 - .28, whoosh(.3, 500, 6000, .1, 0, 0, rise=False))
         if hasattr(L, 'roll'):
             ti, dur, has = L.roll
@@ -197,5 +216,5 @@ def wr(name, x):
     x = np.clip(x, -1, 1); y = (x * 32767).astype(np.int16)
     w = wave.open(name, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(y.tobytes()); w.close()
 trk = trk / max(1, np.abs(trk).max() / .95)
-wr('out/kavak/efectos.wav', trk); wr('out/kavak/musica.wav', mus)
+wr('out/kavak2/efectos.wav', trk); wr('out/kavak2/musica.wav', mus)
 print('ok', len(subs))
