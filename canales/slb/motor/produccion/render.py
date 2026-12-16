@@ -1,5 +1,5 @@
 import sys, time
-from shotlist import build, END
+import importlib, os as _os; _SL = importlib.import_module(_os.environ.get("SL", "shotlist")); build, END = _SL.build, _SL.END
 from engine import split_long, encode
 a, b, out = float(sys.argv[1]), float(sys.argv[2]), sys.argv[3]
 shots = split_long(build())

@@ -1,6 +1,6 @@
 import time, sys
 t=time.time()
-from shotlist import build
+import importlib, os as _os; build = importlib.import_module(_os.environ.get("SL", "shotlist")).build
 from engine import split_long, W, H
 import cv2, numpy as np
 shots=build()

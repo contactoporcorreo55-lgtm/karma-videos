@@ -1,10 +1,10 @@
 # Sonido Se Lo Buscaron: efectos estéreo sincronizados con cada motion graphic + música propia (cambia en cada video).
 import numpy as np, wave
 from scipy import signal
-from shotlist import build
+import importlib, os as _os; build = importlib.import_module(_os.environ.get("SL", "shotlist")).build
 from engine import split_long, Layer, SubShot, Fn
 import mg
-import shotlist as _S
+_S = importlib.import_module(_os.environ.get("SL", "shotlist"))
 SR = 48000; DUR = _S.END
 rng = np.random.default_rng(3)
 T = lambda d: np.arange(int(d * SR)) / SR
