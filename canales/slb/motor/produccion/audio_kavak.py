@@ -108,6 +108,7 @@ for s in subs:
         if tn == 'tr_flash': add(s.t0 - .02, impact(.16)); add(s.t0 - .1, whoosh(.22, 1200, 7000, .1, .4, -.4))
         elif tn == 'tr_shakein': add(s.t0, impact(.22))
         elif tn == 'tr_glitch': add(s.t0, glitch(.1))
+        elif tn == 'move': add(s.t0 - .05, whoosh(.42, 500, 5000, .09, rng.uniform(-.7, .7), rng.uniform(-.7, .7)))
         elif tn: add(s.t0 - .12, whoosh(.26, 700, 6500, .14, rng.uniform(-.8, .8), rng.uniform(-.8, .8)))
         continue
     t0 = s.t0
@@ -132,6 +133,8 @@ for s in subs:
             elif L.kind in ('dinero', 'bolsa', 'sube', 'check'): add(t + .2, cash(.08))
             elif L.kind == 'reloj': [add(t + q * .14, tick(.08, 2600)) for q in range(5)]
             elif L.kind == 'fuego': add(t, fogsnd(.12))
+        elif isinstance(L, DY.NumBadge):
+            t = t0 + L.t_in; add(t, pop(698 if L.year else 880, .16, 0)); [add(t + .05 + q * .06, tick(.05, 3200)) for q in range(8)] if not L.year else None
         elif isinstance(L, DY.Kinetic):
             add(t0 + L.t_in - .22, whoosh(.3, 300, 5000, .2, 0, 0)); add(t0 + L.t_in + .14, impact(.42))
         if getattr(L, 'exitb', False): add(s.t1 - .28, whoosh(.3, 500, 6000, .1, 0, 0, rise=False))
@@ -216,5 +219,5 @@ def wr(name, x):
     x = np.clip(x, -1, 1); y = (x * 32767).astype(np.int16)
     w = wave.open(name, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(y.tobytes()); w.close()
 trk = trk / max(1, np.abs(trk).max() / .95)
-wr('out/kavak2/efectos.wav', trk); wr('out/kavak2/musica.wav', mus)
+wr('out/kavak3/efectos.wav', trk); wr('out/kavak3/musica.wav', mus)
 print('ok', len(subs))

@@ -57,6 +57,30 @@ class Actor:
         for t, d in self.keys:
             if lt >= t: st.update(d)
         return st
+    AUTO = [dict(arm_l='front'), dict(arm_r='point'), dict(arm_l='hips', arm_r='hips'), dict(arm_r='front'), dict(arm_l='down', arm_r='down'), dict(arm_l='cross', arm_r='cross')]
+    LOOKS = [(.5, -.1), (-.4, .1), (0, -.3), (.3, .2), (-.5, -.2)]
+    def changes(self, dur=60):
+        """Tiempos de cambio de gesto (keys + actuación automática) para el rebote."""
+        if not hasattr(self, '_ch'):
+            ch = [t for t, _ in self.keys]
+            if not self.walk:
+                k = int(self.seed * 10) % 5; t = 1.5 + (self.seed % .7)
+                while t < dur: ch.append(t); t += 1.6 + ((k + len(ch)) % 3) * .35
+            self._ch = sorted(ch)
+        return self._ch
+    def state(self, lt):
+        st = dict(self.kw)
+        for t, d in self.keys:
+            if lt >= t: st.update(d)
+        if not self.walk and not getattr(self, 'noact', False):   # actuación automática: gesto y mirada nuevos cada ~2 s
+            auto = [t for t in self.changes() if t not in [k for k, _ in self.keys] and t <= lt]
+            if auto:
+                n = len(auto) + int(self.seed * 10)
+                g = dict(self.AUTO[n % len(self.AUTO)])
+                if st.get('arm_r') in ('ear', 'hold', 'up', 'wave') or st.get('arm_l') in ('ear', 'hold', 'up'):   # no romper gestos con utilería
+                    g = {}
+                st.update(g); st['look'] = self.LOOKS[n % len(self.LOOKS)]
+        return st
     def draw(self, img, lt, dur):
         if lt < self.t_in: return
         st = self.state(lt)
@@ -71,13 +95,19 @@ class Actor:
             s = self.s; w, h = int(400 * s), int(420 * s)
             body = person3(200 * s, 400 * s, s, blink=blink, phase=phase, **st)
             self.cache[key] = rsvg3(body, w, h)
+            if len(self.cache) > 40: self.cache.pop(next(iter(self.cache)))
         t = self.cache[key]
-        bob = 2.2 * math.sin(lt * 2.1 + self.seed) * self.s if phase is None else 0
-        a = 1.0
-        dx = 0
+        bob = 5.0 * math.sin(lt * 2.3 + self.seed) * self.s if phase is None else 0
+        sway = 3.0 * math.sin(lt * 1.3 + self.seed * 2) * self.s if phase is None else 0
+        sc = 1.0
+        prev = [c for c in self.changes(dur + 5) if c <= lt]
+        if prev and lt - prev[-1] < .22:   # rebote al cambiar de gesto (oculta el salto de pose)
+            sc = 1 + .06 * math.sin(math.pi * (lt - prev[-1]) / .22)
+        a = 1.0; dx = 0
         if self.enter:   # entra desde un lado
             pe = ease((lt - self.t_in) / .5); dx = (1 - pe) * self.enter; a = pe
-        blend(img, t, (x + dx) * 1.1 - 200 * self.s, self.y * 1.1 - 400 * self.s + bob, a)
+        h, w = t.shape[:2]
+        blend(img, t, (x + dx + sway) * 1.1 - 200 * self.s - w * (sc - 1) / 2, self.y * 1.1 - 400 * self.s + bob - h * (sc - 1), a, sc)
 
 def P(x, s=1.9, y=960, **k): return Actor(x, y, s, **k)
 PROTA = dict(top='#7b4dff', hair='cap')                # protagonista del canal: sudadera ultravioleta + gorra ámbar
@@ -86,15 +116,25 @@ class Bust:
     """Primer plano con gesto animado (keys) sobre fondo desenfocado."""
     def __init__(self, cx=960, cy=560, r=230, keys=(), **kw):
         self.cx, self.cy, self.r, self.keys, self.kw = cx, cy, r, sorted(keys, key=lambda k: k[0]), kw; self.cache = {}
+    LOOKS = [(.5, -.2), (-.45, .1), (0, -.35), (.35, .25), (-.3, -.3), (0, 0)]
     def draw(self, img, lt, dur):
         st = dict(self.kw)
         for t, d in self.keys:
             if lt >= t: st.update(d)
+        # actuación automática: la mirada cambia cada ~1.3 s; rebote al cambiar
+        ch = [t for t, _ in self.keys] + [k * 1.3 + .9 for k in range(int(dur / 1.3) + 2)]
+        n = int(max(0, lt - .9) / 1.3) + (1 if lt >= .9 else 0)
+        if 'look' not in dict(self.keys[-1][1] if self.keys else {}) or lt > 1.5: st['look'] = self.LOOKS[n % len(self.LOOKS)] if n else st.get('look', (0, 0))
         blink = (lt % 3.1) < .11
         key = tuple(sorted((k, str(v)) for k, v in st.items())) + (blink,)
-        if key not in self.cache: self.cache[key] = layer3(bust3(self.cx, self.cy, self.r, blink=blink, **st))
-        t = self.cache[key]; bob = 3 * math.sin(lt * 1.9)
-        blend(img, t['img'], t['x'], t['y'] + bob)
+        if key not in self.cache:
+            self.cache[key] = layer3(bust3(self.cx, self.cy, self.r, blink=blink, **st))
+            if len(self.cache) > 30: self.cache.pop(next(iter(self.cache)))
+        t = self.cache[key]; bob = 5 * math.sin(lt * 1.9); sway = 4 * math.sin(lt * 1.1)
+        prev = [c for c in ch if c <= lt]; sc = 1.0
+        if prev and lt - prev[-1] < .22: sc = 1 + .045 * math.sin(math.pi * (lt - prev[-1]) / .22)
+        h, w = t['img'].shape[:2]
+        blend(img, t['img'], t['x'] + sway - w * (sc - 1) / 2, t['y'] + bob - h * (sc - 1) * .5, 1, sc)
 
 # ------------------------------------------------------------------ textos del estilo
 _FUI = os.path.join(HERE, '..', '..', 'fuentes', 'Manrope-ExtraBold.ttf')

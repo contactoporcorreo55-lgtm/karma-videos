@@ -205,7 +205,7 @@ at('Coches con papeles que no cuadraban', I([(doc_card(660, 170, 600, 760, 'FACT
 at('coches con reporte de robo', E('calle', [], props=((car_side(960, 930, 2.0, '#7b4dff'), 0, 'fade'), (police_tape(700, -5, 'REPORTE DE ROBO'), .4, 'wipe')), name='robo'))
 at('Les decían autos cangrejo', crab_panel())
 at('Así lo publicó en abril', PAPER((('Abril de 2026.', 640, 330, 110, .1),), ((pill(640, 400, 'FUENTE: EL CEO', '#5b2bb5', size=24), .6, 'pop'),),
-                                    (Polaroid('oficina', person3(800, 1000, 2.2, view='back', **EMP[0]) + person3(1150, 1000, 2.2, view='back', **EMP[3]), 1330, 540, 620, 4, .3),), 'revista'))
+                                    (Polaroid('oficina', person3(800, 1000, 2.2, **EMP[0]) + person3(1150, 1000, 2.2, **EMP[3]), 1330, 540, 620, 4, .3),), 'revista'))
 at('La empresa responde que ese término', PQ('KAVAK RESPONDE', 'NO ES UNA CATEGORÍA', 'NI REFLEJA SUS PROCESOS'))
 at('Pero los casos que documentó', PAPER((), ((pill(960, 920, 'CASOS DOCUMENTADOS', '#d61f7f', size=26), 1.0, 'stamp'),),
                                          (Polaroid('calle', pickup(960, 930, 2.0), 560, 500, 560, -5, .1), Polaroid('calle', car_side(960, 930, 2.0, '#2fbf9b') + police_tape(760, -4, 'ASEGURADO'), 1340, 520, 560, 4, .5)), 'casos'))
@@ -316,8 +316,8 @@ at('habló de esa etapa en el pódcast', I([(mic(960, 680, 1.6), 0, 'up')], rays
 at('describió aquella expansión como un laboratorio', I([(flask(960, 620, 1.6), 0, 'pop'), (''.join(f'<circle cx="{960+dx}" cy="{300+dy}" r="{r}" fill="#c58bff" opacity=".7"/>' for dx, dy, r in ((-40, 0, 18), (30, -60, 24), (-10, -130, 30))), .5, 'up')], name='laboratorio'))
 at('Y reconoció que le estaba costando', burn_panel('$1,000,000', 'DIARIOS', 'FUENTE: EL CEO, 2026'))
 at('La misma investigación recoge testimonios', PAPER((('Testimonios', 600, 320, 110, .1),), ((pill(600, 390, 'EXEMPLEADOS · EL CEO', '#5b2bb5', size=22), .5, 'pop'),),
-                                                     (Polaroid('oficina', person3(960, 1000, 2.3, view='back', **EMP[2]), 1320, 560, 600, 3, .3),), 'testimonios'))
-at('Hablan de una oficina en Polanco', E('oficina', [P(700, 1.9, 975, view='back', **EMP[0]), P(1200, 1.9, 975, view='back', **EMP[1])], props=((screens_wall(960, 120), 0, 'fade'),), cam=(1.0, 1.08, (.5, .4), (.5, .45)), name='sala_nasa'))
+                                                     (Polaroid('oficina', person3(960, 1000, 2.3, **EMP[2]), 1320, 560, 600, 3, .3),), 'testimonios'))
+at('Hablan de una oficina en Polanco', E('oficina', [P(700, 1.9, 975, **EMP[0]), P(1200, 1.9, 975, **EMP[1])], props=((screens_wall(960, 120), 0, 'fade'),), cam=(1.0, 1.08, (.5, .4), (.5, .45)), name='sala_nasa'))
 at('Hoy ese lugar, según esas fuentes', E('calle', [], props=((shelf_cars(6, 960), 0, 'fade'), (sign_box(760, 560, 420, 80, 'ESTACIONAMIENTO', '#1e1238', '#ffffff', 38), .4, 'pop')), name='estacionamiento'))
 at('La empresa responde que se mudó', I([(building_torre(960, 980, 1.5), 0, 'up')], name='torre'))
 at('Y hablan de un proyecto', I([(ev_car(960, 760, 2.2), 0, 'pop')], rays=True, name='electrico'))
@@ -392,12 +392,12 @@ at('Cuando vendes coches como si fueran aplicaciones', I([(phone(960, 560, 1.1, 
 at('Y hablando de facturas', lambda a, b: (lambda sh: (sh.layers.insert(0, mg.Rays(960, 560, t_in=.05, amt=.25, r=1000, col=(80, 30, 200))), sh)[1])(
     panel_shot(a, b, [(doc_card(660, 170, 600, 760, 'FACTURA', (('Vehículo', 'Camioneta'), ('Folio', '•••• ••'), ('Monto', '$ •••')), rot=-3), 0, 'up')], name='oscura')))
 at('El Si i óu publicó la investigación'.replace('El Si i óu ', ''), PAPER((('La investigación.', 640, 320, 110, .1),), ((pill(640, 390, 'EL CEO · ABRIL 2026', '#5b2bb5', size=24), .5, 'pop'),),
-                                                     (Polaroid('ventanilla', person3(960, 1000, 2.3, view='back', **ANTONIO), 1330, 560, 600, 4, .3),), 'investigacion'))
+                                                     (Polaroid('ventanilla', person3(960, 1000, 2.3, **ANTONIO), 1330, 560, 600, 4, .3),), 'investigacion'))
 at('Y empieza con un cliente al que la revista llamó', E('calle', [P(620, 2.0, 975, keys=((0, dict(expr='happy', arm_l='hips')),), **ANTONIO)], props=((pickup(1240, 930, 1.7, '#c0392b', flip=True), 0, 'fade'),),
                                                                    screen=[TAG('“ANTONIO”', '(NOMBRE FICTICIO)')], name='antonio'))
 at('Antonio le compró una camioneta', E('agencia', [P(640, 2.0, 975, keys=((0, dict(expr='happy', arm_r='hold')),), **VEND), P(1220, 2.0, 975, view='left', keys=((0, dict(expr='happy', arm_r='hold')),), **ANTONIO)],
                                          props=((keys_icon(930, 640, .7), .3, 'pop'),), name='compra_antonio'))
-at('Un día, al hacer un trámite', E('ventanilla', [P(960, 2.1, 975, view='back', keys=((0, dict(arm_r='hold')),), **ANTONIO)], name='tramite'))
+at('Un día, al hacer un trámite', E('ventanilla', [P(960, 2.1, 975, keys=((0, dict(arm_r='hold')),), **ANTONIO)], name='tramite'))
 at('las autoridades de movilidad le dijeron', I([(doc_card(660, 170, 600, 760, 'FACTURA', (('Vehículo', 'Camioneta'), ('Folio', 'A-•••'), ('Monto', '$ •••'))), 0, 'up'), (stamp3('FALSA', 960, 600, -12, size=130), .5, 'stamp')], name='falsa'))
 at('El folio estaba alterado', I([(doc_card(220, 200, 680, 680, 'FACTURA', (('Folio', 'A-7741'), ('Monto', '$ 6•• •••')), rot=-2), 0, 'up'),
                                   (doc_card(1020, 200, 680, 680, 'REGISTRO SAT', (('Folio', 'A-1174'), ('Monto', '$ 4•• •••')), rot=2, head='#1e1238'), .4, 'up')],
@@ -423,7 +423,7 @@ at('Uno de ellos aseguró que la mayoría', I([(doc_card(150 + i * 595, 230, 430
 at('Y aquí es donde aparece el apodo', crab_panel())
 at('se vendían, regresaban y se volvían a vender', I([(cycle_arrows(960, 560, 320), 0, 'fade'), (car_crab(960, 640, .9), .3, 'pop')], name='ciclo'))
 at('Algunos con fallas mecánicas graves', E('calle', [], props=((bus(960, 930, 1.6, '#9b8cff'), 0, 'fade'), (''.join(f'<circle cx="{1340+dx}" cy="{700+dy}" r="{r}" fill="#9a96a8" opacity=".75"/>' for dx, dy, r in ((0, 0, 50), (50, -60, 64), (-30, -120, 72))), .4, 'pop')), name='flotilla'))
-at('Un exgerente explicó cómo', E('oficina', [P(960, 2.2, 975, view='back', **VEND)], cam=(1.05, 1.12, (.5, .55), (.5, .5)), name='exgerente'))
+at('Un exgerente explicó cómo', E('oficina', [P(960, 2.2, 975, **VEND)], cam=(1.05, 1.12, (.5, .55), (.5, .5)), name='exgerente'))
 at('Kavak llegó a vender hasta seis mil', PN('EN SU MEJOR MOMENTO', '6,000', 'AUTOS AL MES', '', 'FUENTE: EXGERENTE VÍA EL CEO'))
 at('Para poder crecer tan rápido, las inspecciones', I([(doc_card(560, 170, 800, 760, 'INSPECCIÓN', (('Motor', ''), ('Frenos', ''), ('Papeles', ''), ('Robo', ''), ('Peritaje', '')), rot=-1), 0, 'up')],
                                                        extra=[Checks([(1290, 300 + i * 56) for i in range(2)], 0, .4, .3, r=22), Checks([(1290, 412 + i * 56) for i in range(3)], 0, 1.2, .35, '#d61f7f', '✕', r=22)], name='inspeccion_rapida'))
@@ -488,7 +488,7 @@ at('Todas, de una forma u otra', lambda a, b: (lambda sh: (sh.screen.append(btn_
 # ------------------------------------------------------------------ cortes extra dentro de paneles largos (nunca más de ~4 s sin cambio de imagen)
 from tiempos import TT
 EX = [
- (22, 'con base en testimonios de exempleados', E('oficina', [P(760, 2.0, 975, view='back', **EMP[0]), P(1160, 2.0, 975, view='back', **EMP[3])], name='testimonio')),
+ (22, 'con base en testimonios de exempleados', E('oficina', [P(760, 2.0, 975, **EMP[0]), P(1160, 2.0, 975, **EMP[3])], name='testimonio')),
  (30, 'y que no refleja sus procesos', E('oficina', [P(960, 2.1, 975, keys=((0, dict(expr='smug', arm_l='cross', arm_r='cross')),), **VEND)], name='vend_niega')),
  (37, 'y te los voy a contar', LY('wink')),
  (79, 'su valor había caído a dos mil doscientos', PN('2025', '$2,200', 'MILLONES DE DÓLARES', '', 'FUENTE: BLOOMBERG, 2025', numcol='#ff7cc0')),
@@ -539,7 +539,7 @@ EX = [
  (1052, 'alrededor de cuarenta por ciento más', PN('2025 VS. 2024', '+40 %', 'OPERACIONES', '', 'FUENTE: KAVAK, 2026', numcol='#7ff0d8')),
  (1086, 'sin contar el impuesto', I([(phone(960, 560, 1.0, '<rect x="-136" y="-282" width="272" height="70" fill="#7b4dff"/><text x="0" y="-236" text-anchor="middle" font-family="SLB UI" font-size="22" fill="#fff">CRÉDITO</text>'
                                        + ''.join(f'<rect x="-110" y="{-170+i*80}" width="220" height="60" rx="12" fill="#f1ecfb"/><text x="0" y="{-130+i*80}" text-anchor="middle" font-family="SLB UI" font-size="24" fill="#1e1a2e">Pago {i+1}</text>' for i in range(5))), 0, 'up')], name='pagos2')),
- (1121, 'según la oficina de prensa', E('ventanilla', [P(960, 2.0, 975, view='back', **CLI3)], name='profeco')),
+ (1121, 'según la oficina de prensa', E('ventanilla', [P(960, 2.0, 975, **CLI3)], name='profeco')),
  (1144, 'la solución llegó demasiado tarde', PP('ventanilla', keys=((0, dict(expr='sad', look=(.2, .3))),), name='tarde', **ANTONIO)),
  (1181, 'antes de expandirse', PW([('Mexico', 0), ('Brazil', 0), ('Argentina', 0), ('Chile', 0), ('Colombia', 0), ('Peru', 0), ('Turkey', 0)], closed=[('Colombia', .3), ('Peru', .5)], cam=(1.15, 1.2, (.42, .52), (.43, .52)))),
  (1181, 'y entender mejor cada mercado', PP('oficina', keys=((0, dict(expr='think', look=(.5, -.4))),), name='entender', **FUND)),

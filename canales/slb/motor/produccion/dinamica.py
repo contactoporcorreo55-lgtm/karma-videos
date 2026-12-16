@@ -96,6 +96,7 @@ S = {
  'micro': f'<rect x="-40" y="-120" width="80" height="140" rx="40" fill="#3a3d48" {OUT}/><path d="M-66,-30 Q-66,60 0,60 Q66,60 66,-30" stroke="#3a3d48" stroke-width="12" fill="none"/><path d="M0,60 V110" stroke="#3a3d48" stroke-width="12"/>',
 }
 SIZE = 330
+BURST = {'x': (149, 45, 255), 'sirena': (77, 45, 255), 'baja': (149, 45, 255), 'dinero': (155, 211, 127), 'bolsa': (110, 189, 224), 'sube': (195, 229, 44), 'check': (141, 165, 44), 'fuego': (61, 122, 255), 'karma': (255, 70, 166)}
 
 _tiles = {}
 def sticker_tile(kind):
@@ -120,6 +121,13 @@ class Sticker:
         ang = self.rot + (1 - min(1, t / .28)) * -25 + 4 * math.sin(t * 5)
         M = cv2.getRotationMatrix2D((SIZE / 2, SIZE / 2), ang, 1)
         im = cv2.warpAffine(self.tile, M, (SIZE, SIZE), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0)); s = max(.05, s)
+        if t < .55:   # estallido de rayos + anillo que se expande
+            q = t / .55; r0 = SIZE * (.35 + .55 * q); r1 = r0 + SIZE * .22 * (1 - q)
+            col = BURST.get(self.kind, (255, 255, 255)); th = max(2, int(9 * (1 - q)))
+            for k in range(10):
+                an = k * math.pi / 5 + t * 2
+                cv2.line(fr, (int(self.x + r0 * math.cos(an)), int(self.y + r0 * math.sin(an))), (int(self.x + r1 * math.cos(an)), int(self.y + r1 * math.sin(an))), col, th, cv2.LINE_AA)
+            cv2.circle(fr, (int(self.x), int(self.y)), int(SIZE * (.3 + .5 * q)), col, max(1, int(6 * (1 - q))), cv2.LINE_AA)
         blend(fr, im, self.x - SIZE * s / 2, self.y - SIZE * s / 2, a, s)
 
 class Kinetic:
@@ -140,6 +148,12 @@ class Kinetic:
         if .16 <= t < .42:   # sacudida al impactar
             k = (.42 - t) / .26; dx = int(16 * k * math.sin(t * 95)); dy = int(10 * k * math.cos(t * 80))
             M = np.float32([[1, 0, dx], [0, 1, dy]]); fr[:] = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+        if .12 <= t < .6:
+            q = (t - .12) / .48
+            for k in range(18):
+                an = k * math.pi / 9 + .2; r0 = 260 + 900 * q; r1 = r0 + 160
+                cx, cy = W / 2, self.y
+                cv2.line(fr, (int(cx + r0 * math.cos(an)), int(cy + r0 * .55 * math.sin(an))), (int(cx + r1 * math.cos(an)), int(cy + r1 * .55 * math.sin(an))), (255, 255, 255), max(1, int(7 * (1 - q))), cv2.LINE_AA)
         blend(fr, self.tile, W / 2 - w * s / 2, self.y - h * s / 2, a, s)
 
 class Tr:
@@ -154,11 +168,24 @@ PUNCH2 = [(1.18, 1.24, (.42, .52), (.45, .52)), (1.28, 1.22, (.6, .48), (.57, .5
           (1.05, 1.12, (.52, .5), (.48, .5)), (1.4, 1.44, (.46, .5), (.48, .5))]
 PUNCH_PANEL = [(1.08, 1.12, (.5, .5), (.5, .5)), (1.16, 1.2, (.5, .45), (.5, .46)), (1.05, 1.09, (.48, .52), (.52, .5))]
 
+MOVE = .42
 class SubT(SubShot):
-    def __init__(self, parent, t0, t1, cam, cont=False, tr=None):
-        super().__init__(parent, t0, t1, cam, cont); self.tr = tr; self.trans = tr.__name__ if tr else None
+    """Reencuadre con movimiento de cámara suave desde el encuadre anterior (sin saltos)."""
+    def __init__(self, parent, t0, t1, cam, cont=False, tr=None, prev=None):
+        super().__init__(parent, t0, t1, cam, cont); self.tr = tr; self.trans = tr.__name__ if tr else None; self.prev = prev
     def frame(self, lt, fi):
-        fr = super().frame(lt, fi)
+        if self.prev is not None and not self.cont:
+            z0, z1, c0, c1 = self.cam; d = max(.01, self.t1 - self.t0)
+            if lt < MOVE:
+                q = ease(lt / MOVE); pz, pc = self.prev
+                zc = pz + (z0 - pz) * q; cc = (pc[0] + (c0[0] - pc[0]) * q, pc[1] + (c0[1] - pc[1]) * q)
+                fr = self.parent.frame(lt + self.t0 - self.parent.t0, fi, cam=(zc, zc, cc, cc), camp=0, flash=False)
+                k = int(22 * math.sin(math.pi * lt / MOVE))
+                if k > 1: fr[:] = cv2.blur(fr, (k, max(1, k // 3)))
+            else:
+                fr = self.parent.frame(lt + self.t0 - self.parent.t0, fi, cam=self.cam, camp=(lt - MOVE) / max(.01, d - MOVE), flash=False)
+        else:
+            fr = super().frame(lt, fi)
         if self.tr: self.tr(fr, lt)
         return fr
 
@@ -170,10 +197,16 @@ def split_fast(shots, maxd=2.9, target=2.15):
             out.append(s); continue
         n = int(math.ceil(d / target)); step = d / n; s.t1_full = s.t1
         cams = PUNCH_PANEL if getattr(s, 'kind', '') in ('panel', 'papel') else PUNCH2
+        z0, z1, c0, c1 = s.cam; p = ease(step / d)
+        prev = (z0 + (z1 - z0) * p, (c0[0] + (c1[0] - c0[0]) * p, c0[1] + (c1[1] - c0[1]) * p))
         for i in range(n):
             a, b = s.t0 + i * step, s.t0 + (i + 1) * step
             if i == 0: sub = SubT(s, a, b, s.cam, cont=True); sub.flash = s.flash
-            else: sub = SubT(s, a, b, cams[k % len(cams)], tr=SUB_TR[j % len(SUB_TR)]); k += 1; j += 1
+            else:
+                cam = cams[k % len(cams)]; k += 1; j += 1
+                tr = SUB_TR[j % len(SUB_TR)] if j % 4 == 0 else None     # 1 de cada 4 con golpe; el resto, movimiento suave
+                sub = SubT(s, a, b, cam, tr=tr, prev=prev); sub.trans = tr.__name__ if tr else 'move'
+                prev = (cam[1], cam[3])
             out.append(sub)
     return out
 
@@ -206,8 +239,8 @@ KINETIC = {'confianza': 'CONFIANZA', 'karma': 'KARMA', 'estafaron': '¡ESTAFA!',
            'inspectores': 'POCOS INSPECTORES', 'salvo': '¿SE SALVÓ?', 'cobrarte': 'COBRARTE', 'diecisiete': '17,000', 'nueve': '$9,000',
            'irónico': 'IRÓNICO', 'ironico': 'IRÓNICO', 'clientes': 'LOS CLIENTES', 'ruina': '¿RUINA?', 'lección': 'LA LECCIÓN', 'leccion': 'LA LECCIÓN'}
 ONCE = {'camioneta', 'clientes', 'nueve', 'diecisiete'}
-POS_R = [(1560, 300), (1580, 760), (1500, 520)]
-POS_L = [(360, 760), (380, 320), (420, 560)]
+POS_R = [(1680, 200), (1690, 870), (1680, 200)]
+POS_L = [(240, 870), (240, 200), (240, 870)]
 
 def dinamizar(shots, words, skip_names=('cierre',)):
     """words: [(t_inicio, palabra_original)] de la narración. Añade transiciones, stickers y palabras de impacto."""
@@ -215,6 +248,8 @@ def dinamizar(shots, words, skip_names=('cierre',)):
     for i, s in enumerate(shots):
         s.screen = [L for L in s.screen if not getattr(L, 'trans', None)]
         if i > 0: s.screen.append(Tr(MAIN_TR[i % len(MAIN_TR)]))
+    for i, s in enumerate(shots):
+        if s.name not in skip_names: s.screen.insert(0, Particles(getattr(s, 'kind', '') == 'panel', seed=i))
     starts = [s.t0 for s in shots]
     def shot_at(t):
         lo, hi = 0, len(shots) - 1
@@ -250,4 +285,103 @@ def dinamizar(shots, words, skip_names=('cierre',)):
         side += 1
         s.screen.append(Sticker(kind, t - s.t0 - .05, x, y, rot=(-8, 6, -4, 9)[side % 4]))
         last_st = t; per_shot[id(s)] = per_shot.get(id(s), 0) + 1; ns += 1
+    # cifras dichas por la voz (fuera de paneles, que ya traen su cifra)
+    nb = 0; last_b = -9; ww = [w for _, w in toks]
+    kin_t = [s.t0 + L.t_in for s in shots for L in s.screen if isinstance(L, Kinetic)]
+    for a, b, v in parse_numbers(ww):
+        t = toks[a][0]; s = shot_at(t)
+        if getattr(s, 'kind', '') not in ('escena3', 'primer_plano', 'sobre_hombro') or s.name in skip_names or t - s.t0 < .3 or s.t1 - t < .9 or t - last_b < 2.2: continue
+        if any(abs(t - k) < 1.6 for k in kin_t): continue
+        nxt = ww[b] if b < len(ww) else ''; unit = UNITS.get(nxt, '')
+        year = 1990 <= v <= 2030 and not unit
+        if v <= 1 or (v < 10 and not unit and not year): continue
+        s.screen.append(NumBadge(v, unit, t - s.t0 - .05, year=year)); last_b = t; nb += 1
+    print('cifras animadas', nb)
     return ns, nk
+
+
+class Particles:
+    """Partículas que flotan (bokeh) para que ningún cuadro se sienta quieto."""
+    world = False
+    def __init__(self, dark=False, seed=0, n=26):
+        rng = np.random.default_rng(seed)
+        self.p = [(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(4, 13), rng.uniform(14, 40), rng.uniform(0, 6.28)) for _ in range(n)]
+        self.col = (200, 120, 255) if dark else (255, 255, 255); self.dark = dark
+    def draw(self, fr, lt, d):
+        ov = None
+        for x, y, r, v, ph in self.p:
+            yy = (y - v * lt) % (H + 40) - 20; xx = x + 18 * math.sin(lt * .6 + ph)
+            a = .25 + .2 * math.sin(lt * 1.7 + ph)
+            x0, y0, rr = int(xx), int(yy), int(r)
+            if 0 <= x0 - rr and x0 + rr < W and 0 <= y0 - rr and y0 + rr < H:
+                roi = fr[y0 - rr:y0 + rr + 1, x0 - rr:x0 + rr + 1]
+                m = np.zeros(roi.shape[:2], np.uint8); cv2.circle(m, (rr, rr), rr, 255, -1, cv2.LINE_AA)
+                al = (m.astype(np.float32) / 255 * a)[..., None]
+                roi[:] = (roi * (1 - al) + np.array(self.col, np.float32) * al).astype(np.uint8)
+
+# ------------------------------------------------------------------ números dichos por la voz -> cifra animada
+UN = {'cero': 0, 'un': 1, 'uno': 1, 'una': 1, 'dos': 2, 'tres': 3, 'cuatro': 4, 'cinco': 5, 'seis': 6, 'siete': 7, 'ocho': 8, 'nueve': 9, 'diez': 10, 'once': 11,
+      'doce': 12, 'trece': 13, 'catorce': 14, 'quince': 15, 'dieciseis': 16, 'diecisiete': 17, 'dieciocho': 18, 'diecinueve': 19, 'veinte': 20, 'veintiuno': 21,
+      'veintidos': 22, 'veintitres': 23, 'veinticuatro': 24, 'veinticinco': 25, 'veintiseis': 26, 'veintisiete': 27, 'veintiocho': 28, 'veintinueve': 29,
+      'treinta': 30, 'cuarenta': 40, 'cincuenta': 50, 'sesenta': 60, 'setenta': 70, 'ochenta': 80, 'noventa': 90, 'cien': 100, 'ciento': 100,
+      'doscientos': 200, 'trescientos': 300, 'cuatrocientos': 400, 'quinientos': 500, 'seiscientos': 600, 'setecientos': 700, 'ochocientos': 800, 'novecientos': 900}
+UNITS = {'meses': 'MESES', 'mes': 'MES', 'anos': 'AÑOS', 'dias': 'DÍAS', 'pesos': 'PESOS', 'autos': 'AUTOS', 'empleados': 'EMPLEADOS', 'personas': 'PERSONAS',
+         'paises': 'PAÍSES', 'quejas': 'QUEJAS', 'operaciones': 'OPERACIONES', 'por': '%', 'millones': 'MILLONES', 'patios': 'PATIOS'}
+def _cls(w):
+    v = UN[w]
+    if v >= 100: return 3
+    if v >= 30 and v % 10 == 0: return 2
+    return 1
+def parse_numbers(toks):
+    """Números en palabras -> [(i_inicio, i_fin, valor)] respetando la gramática (centenas > decenas y unidades > 'mil')."""
+    out = []; i = 0
+    while i < len(toks):
+        w = toks[i]
+        if (w in UN and not (w == 'ciento' and i > 0 and toks[i - 1] == 'por')) or (w == 'mil' and False):
+            j = i; total = 0; cur = 0; last = 9
+            while j < len(toks):
+                w = toks[j]
+                if w == 'mil' and last != 0:
+                    total += max(cur, 1) * 1000; cur = 0; last = 4; j += 1; continue
+                if w == 'y' and last == 2 and j + 1 < len(toks) and toks[j + 1] in UN and _cls(toks[j + 1]) == 1:
+                    cur += UN[toks[j + 1]]; last = 1; j += 2; continue
+                if w in UN:
+                    c = _cls(w)
+                    if (last == 9) or (last == 4) or (last == 3 and c < 3):
+                        if w in ('un', 'una') and last == 9 and not (j + 1 < len(toks) and toks[j + 1] == 'mil'): cur = 1; last = 1; j += 1; break
+                        cur += UN[w]; last = c; j += 1; continue
+                break
+            if j > i: out.append((i, j, total + cur)); i = j
+            else: i += 1
+        else: i += 1
+    return out
+
+
+class NumBadge:
+    """Cifra que dice la voz: placa que entra con rebote y el número cuenta desde cero."""
+    world = False
+    def __init__(self, val, unit, t_in, x=W / 2, y=150, year=False, dur=1.6):
+        self.val, self.unit, self.t_in, self.x, self.y, self.year, self.dur = val, unit, t_in, x, y, year, dur
+        self.ut = text_tile(unit, 'mont', 30, '#ffffff', 3) if unit else None
+    def txt(self, p):
+        v = self.val if self.year else int(round(self.val * p))
+        s = str(v) if self.year else f'{v:,}'
+        return ('$' + s if self.unit == 'PESOS' else s) + (' %' if self.unit == '%' else '')
+    def draw(self, fr, lt, d):
+        t = lt - self.t_in
+        if t < 0 or t > self.dur: return
+        p = min(1, t / .55)
+        if t < .25: s = eob(t / .25); a = min(1, t / .08)
+        elif t > self.dur - .2: q = (self.dur - t) / .2; s = q; a = q
+        else: s = 1; a = 1
+        num = text_tile(self.txt(ease(p)), 'anton', 96, '#ffffff', 2, glow=6, glowcol='#a646ff', shadow=6)
+        w = num.shape[1] + 60; h = num.shape[0] + (44 if self.ut is not None else 26)
+        if self.ut is not None: w = max(w, self.ut.shape[1] + 60)
+        w, h = int(w * s), int(h * s)
+        if w < 8 or h < 8: return
+        x0, y0 = int(self.x - w / 2), int(self.y - h / 2)
+        ov = fr.copy(); cv2.rectangle(ov, (x0, y0), (x0 + w, y0 + h), (60, 18, 40) if not self.year else (255, 70, 166), -1, cv2.LINE_AA)
+        cv2.addWeighted(ov, .82 * a, fr, 1 - .82 * a, 0, dst=fr)
+        cv2.rectangle(fr, (x0, y0), (x0 + w, y0 + h), (48, 184, 255) if not self.year else (255, 255, 255), max(2, int(5 * s)), cv2.LINE_AA)
+        blend(fr, num, self.x - num.shape[1] * s / 2, y0 + 8 * s, a, s)
+        if self.ut is not None: blend(fr, self.ut, self.x - self.ut.shape[1] * s / 2, y0 + h - 40 * s, a, s)
