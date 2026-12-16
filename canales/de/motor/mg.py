@@ -106,6 +106,48 @@ def arrow(p0, p1, t_in, col='#F3D9A4', dur=.4, th=10, bend=-120):
                 cv2.line(img, (int(bx), int(by)), (int(hx), int(hy)), bgr(col), th, cv2.LINE_AA)
     return Fn(f, world=False)
 
+def brackets(cx, cy, w, h, t_in, col='#F3D9A4', dur=.3, th=8, L=70):
+    def f(img, lt, d):
+        if lt < t_in: return
+        p = ease((lt - t_in) / dur); g = int(40 * (1 - p)); ll = int(L * p)
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                x = int(cx + sx * (w / 2 + g)); y = int(cy + sy * (h / 2 + g))
+                for (a, b) in (((x, y), (x - sx * ll, y)), ((x, y), (x, y - sy * ll))):
+                    cv2.line(img, a, b, bgr('#000000'), th + 6, cv2.LINE_AA); cv2.line(img, a, b, bgr(col), th, cv2.LINE_AA)
+    fn = Fn(f, world=False); fn.sfx = [('marker', t_in)]; return fn
+def marker_bar(x0, x1, y, h, t_in, col='#E0622A', dur=.35):
+    def f(img, lt, d):
+        if lt < t_in: return
+        p = ease((lt - t_in) / dur); xe = int(x0 + (x1 - x0) * p)
+        if xe <= x0: return
+        roi = img[int(y - h / 2):int(y + h / 2), int(x0):xe]
+        if roi.size: cv2.addWeighted(roi, .55, np.full_like(roi, bgr(col)), .45, 0, dst=roi)
+    fn = Fn(f, world=False); fn.sfx = [('marker', t_in)]; return fn
+def pulse_rings(cx, cy, t_in=0.0, col='#D9A657', R=380):
+    def f(img, lt, d):
+        if lt < t_in: return
+        for k in range(3):
+            ph = ((lt - t_in) * .6 + k / 3) % 1.0; r = int(R * (.3 + .9 * ph) * S); a = (1 - ph) * .9
+            cv2.circle(img, (int(cx * S), int(cy * S)), r, tuple(int(c * a) for c in bgr(col)), max(2, int(5 * S)), cv2.LINE_AA)
+    fn = Fn(f, world=True); fn.sfx = [('ping', t_in)]; return fn
+def light_sweep(t_in=.3, period=3.2, col='#F3D9A4'):
+    """Barrido de luz diagonal por toda la pantalla (pantalla)."""
+    def f(img, lt, d):
+        ph = ((lt - t_in) % period) / .9
+        if lt < t_in or ph > 1: return
+        off = int((ph * 1.4 - .2) * 2 * W); b = _band()[:, max(0, 3 * W - W - off):][:, :W]
+        if b.shape[1] == W: cv2.addWeighted(img, 1, b, .35, 0, dst=img)
+    return Fn(f, world=False)
+def sparks(n=22, seed=0):
+    r = random.Random(seed)
+    P = [(r.uniform(0, W), r.uniform(0, H), r.uniform(0, 6.28), r.uniform(1.5, 3)) for _ in range(n)]
+    def f(img, lt, d):
+        for x, y, ph, sp in P:
+            a = max(0, math.sin(lt * sp + ph)) ** 6
+            if a > .05: add_sprite(img, SPR['s'], x, y, a)
+    return Fn(f, world=False)
+
 # ---------------------------------------------------------------- tipografía cinética
 STOP = set('''der die das den dem des ein eine einen einem einer eines und oder aber nicht auch noch schon nur so wie was wer wo
 ist sind war waren wird werden wurde hat haben hatte dass weil wenn dann denn doch mit von zu zum zur im in an am auf aus bei für über
@@ -122,7 +164,11 @@ def kinetic(sh, words, positions=((380, 400), (1540, 560), (380, 740)), size=130
     for i, w in enumerate(kw):
         txt = w['w'].strip('.,!?:;„“"…').upper()
         col = '#F3D9A4' if i == len(kw) - 1 else '#FFFFFF'
-        t = text_tile(txt, 'bebas', size, col, 0, glow=12, glowcol='#E0622A', shadow=10)
+        boxed = (int(sh.t0 * 10) % 2 == 1)
+        t = text_tile(txt, 'bebas', size, '#0E0B09' if boxed else col, 0, glow=0 if boxed else 12, glowcol='#E0622A', shadow=0 if boxed else 10)
+        if boxed:
+            h_, w_ = t.shape[:2]; box = np.zeros((h_ + 30, w_ + 50, 4), np.uint8); box[..., :3] = bgr('#F3D9A4' if i == len(kw) - 1 else '#E0622A'); box[..., 3] = 255
+            engine.blend(box, t, 25, 15); t = box
         if t.shape[1] > 600: t = cv2.resize(t, (600, int(t.shape[0] * 600 / t.shape[1])), interpolation=cv2.INTER_AREA)
         x, y = positions[i % len(positions)]
         out.append(Layer({'img': t, 'x': x - t.shape[1] / 2, 'y': y - t.shape[0] / 2}, w['s'] - sh.t0, 'slam', .16, world=False))
@@ -164,38 +210,50 @@ def _bbox_center(layer):
     return (t['x'] + w / 2) / S, (t['y'] + h / 2) / S, max(w, h) / S
 
 def apply(shots, words, hook_end=495.0):
+    last = {'hero': None, 'call': None, 'amb': None}
+    def pick(key, opts, k):
+        r = random.Random(k * 7 + len(key)); o = [x for x in opts if x != last[key]] or opts
+        c = r.choice(o); last[key] = c; return c
     for k, sh in enumerate(shots):
         kind = getattr(sh, 'kind', '')
         if kind == 'real': continue
         early = sh.t0 < hook_end
         dur = sh.t1 - sh.t0
-        # partículas
-        if kind in DARK: sh.screen.insert(0, particles(34 if early else 16, seed=k))
-        # rayos + brillo sobre objetos protagonistas
+        # ambiente: rota entre brasas doradas, destellos, barrido de luz
+        if kind in DARK:
+            amb = pick('amb', ['embers', 'sparks', 'sweep', 'embers2'], k)
+            if amb == 'embers': sh.screen.insert(0, particles(34, seed=k))
+            elif amb == 'embers2': sh.screen.insert(0, particles(18, seed=k, rise=90))
+            elif amb == 'sparks': sh.screen.insert(0, sparks(26, k))
+            else: sh.screen.insert(0, light_sweep(.4 + (k % 3) * .3))
         heroes = [L for L in sh.layers if isinstance(L, Layer) and getattr(L, 'svg', '') and L.tile is not None
                   and any(m in L.svg for m in ('#E8B83A', '#cfd8e6', 'Q90,-60 90,10', '#D52B1E'))]
         bars = [L for L in sh.layers if getattr(L, 'svg', '') and '#E8B83A' in L.svg and L.tile is not None]
-        for b in bars: sh.layers.append(sheen(b))
-        if early and kind in ('product', 'grid', 'black', 'stage') and heroes:
+        for b in bars: sh.layers.append(sheen(b, period=2.2 + (k % 4) * .4))
+        if kind in ('product', 'grid', 'black', 'stage') and heroes:
             cx, cy, sz = _bbox_center(heroes[0])
-            sh.layers.insert(0, rays(cx, cy, min(700, max(380, sz * .75)), t_in=heroes[0].t_in))
-        # mapa y líneas vivas
+            h = pick('hero', ['rays', 'rings', 'rays_fast', 'none'], k)
+            if h == 'rays': sh.layers.insert(0, rays(cx, cy, min(700, max(380, sz * .75)), t_in=heroes[0].t_in))
+            elif h == 'rays_fast': sh.layers.insert(0, rays(cx, cy, min(800, max(420, sz * .85)), col='#E0622A', t_in=heroes[0].t_in, speed=-16))
+            elif h == 'rings': sh.layers.insert(0, pulse_rings(cx, cy, heroes[0].t_in + .1, R=min(520, max(300, sz * .6))))
         if kind == 'map': sh.layers.append(map_life(sh))
         if kind == 'line' and hasattr(sh, 'linepts'): sh.layers.append(line_head(sh))
-        # trazos
         hud = sh.hud or {}
-        if kind == 'black' and 'counter' in hud: sh.screen.append(underline(560, 1360, int(hud['counter'][3] + 110), 1.4))
-        elif kind == 'black' and early and getattr(sh, 'big', None) and sh.big[0]:
+        if kind == 'black' and 'counter' in hud:
+            c = pick('call', ['under', 'brack', 'bar'], k); y = int(hud['counter'][3])
+            sh.screen.append(underline(560, 1360, y + 110, 1.4) if c == 'under' else brackets(960, y, 820, 200, 1.2) if c == 'brack' else marker_bar(520, 1400, y + 120, 26, 1.3))
+        elif kind == 'black' and getattr(sh, 'big', None) and sh.big[0]:
             big, size, by, hs = sh.big
-            from engine import text_tile as _tt
-            w_ = min(1700, _tt(big, 'bebas', size, '#FFFFFF').shape[1])
-            sh.screen.append(underline(int(960 - w_ / 2), int(960 + w_ / 2), int(by + size * .40), .55, col='#E0622A'))
-        if kind == 'iso' and early: sh.screen.append(draw_ellipse(1520, 540, 320, 270, min(dur - .6, 1.9), col='#CE3859'))
-        if kind == 'quote': sh.screen.append(underline(420, 1500, 745, .9, col='#D9A657', th=8))
-        if kind == 'headline': sh.screen.append(draw_ellipse(960, 480, 600, 150, 1.0, col='#CE3859', rot=-3))
-        if kind == 'chapter': sh.screen.append(underline(560, 1360, 655, .9, col='#E0622A'))
-        # tipografía cinética en primeros planos de la mascota
-        if kind == 'closeup' and (early or k % 2 == 0): sh.screen += kinetic(sh, words)
+            w_ = min(1700, text_tile(big, 'bebas', size, '#FFFFFF').shape[1])
+            c = pick('call', ['under', 'brack', 'bar'], k)
+            if c == 'under': sh.screen.append(underline(int(960 - w_ / 2), int(960 + w_ / 2), int(by + size * .40), .55, col='#E0622A'))
+            elif c == 'brack': sh.screen.append(brackets(960, by, w_, size * .75, .5))
+            else: sh.screen.append(marker_bar(int(960 - w_ / 2 - 20), int(960 + w_ / 2 + 20), int(by + size * .38), 22, .5))
+        if kind == 'iso': sh.screen.append(draw_ellipse(1520, 540, 320, 270, min(dur - .6, 1.9), col='#CE3859') if k % 2 else brackets(1520, 540, 560, 480, min(dur - .6, 1.7)))
+        if kind == 'quote': sh.screen.append(underline(420, 1500, 745, .9, col='#D9A657', th=8) if k % 2 else marker_bar(400, 1520, 742, 18, .9, col='#D9A657'))
+        if kind == 'headline': sh.screen.append(draw_ellipse(960, 480, 600, 150, 1.0, col='#CE3859', rot=-3) if k % 2 else brackets(960, 480, 1150, 260, .9, col='#CE3859'))
+        if kind == 'chapter': sh.screen.append(underline(560, 1360, 655, .9, col='#E0622A') if k % 2 else marker_bar(540, 1380, 650, 24, .9))
+        if kind == 'closeup': sh.screen += kinetic(sh, words)
     return shots
 
 # ---------------------------------------------------------------- transiciones + sacudida (post por cuadro)
@@ -210,7 +268,9 @@ def _band():
 def make_fx(shots, karma_times=()):
     cuts = []; imp = []
     for i, sh in enumerate(shots[1:], 1):
-        cuts.append((sh.t0, 'glitch' if any(abs(sh.t0 - kt) < .2 for kt in karma_times) else ['whip', 'zoom', 'gold', 'whip', 'flash', 'zoom'][i % 6],
+        pool = ['whip', 'zoom', 'gold', 'slide', 'flash', 'iris', 'shutter', 'spin', 'whipv']
+        rr = random.Random(i * 13); cand = [p for p in pool if not cuts or p not in [c[1] for c in cuts[-2:]]]
+        cuts.append((sh.t0, 'glitch' if any(abs(sh.t0 - kt) < .2 for kt in karma_times) else rr.choice(cand),
                      1 if i % 2 else -1, getattr(shots[i - 1], 'kind', '') == 'real', getattr(sh, 'kind', '') == 'real'))
         if getattr(sh, 'flash', False): imp.append(sh.t0)
         for L in list(sh.screen) + list(sh.layers):
@@ -247,6 +307,26 @@ def make_fx(shots, karma_times=()):
             if b.shape[1] == W: fr = cv2.add(fr, b)
         elif typ == 'flash':
             fr = cv2.addWeighted(fr, 1 - .75 * w, np.full_like(fr, 255), .75 * w, 0)
+        elif typ == 'whipv':
+            sh_ = sg * w * 200 * (1 if d < 0 else -1); M = np.float32([[1, 0, 0], [0, 1, sh_]]); fr = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+            k = int(w * 90) | 1
+            if k > 1: fr = cv2.blur(fr, (1, k))
+        elif typ == 'slide':
+            off = int(w * 300 * sg * (1 if d < 0 else -1)); M = np.float32([[1, 0, off], [0, 1, 0]])
+            fr = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_CONSTANT, borderValue=bgr('#0E0B09'))
+            x = W // 2 + off * 2; cv2.line(fr, (x, 0), (x, H), bgr('#D9A657'), 10, cv2.LINE_AA)
+        elif typ == 'iris':
+            r = int((1 - w) * 1150); mask = np.zeros((H, W), np.uint8); cv2.circle(mask, (W // 2, H // 2), max(r, 1), 255, -1, cv2.LINE_AA)
+            dark = np.full_like(fr, bgr('#0E0B09')); fr = np.where(mask[..., None] > 0, fr, dark)
+            cv2.circle(fr, (W // 2, H // 2), max(r, 1), bgr('#D9A657'), 8, cv2.LINE_AA)
+        elif typ == 'shutter':
+            n = 8; hh = H // n; cov = int(hh * w)
+            for b in range(n):
+                y0 = b * hh + (0 if b % 2 else hh - cov); fr[y0:y0 + cov] = bgr('#17181B')
+        elif typ == 'spin':
+            M = cv2.getRotationMatrix2D((W / 2, H / 2), sg * 9 * w * (1 if d < 0 else -1), 1 + .2 * w); fr = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+            k = int(w * 14) | 1
+            if k > 1: fr = cv2.blur(fr, (k, k))
         elif typ == 'glitch':
             dx = int(30 * w * (1 if rng.random() > .5 else -1)); b, g, r = cv2.split(fr)
             fr = cv2.merge([np.roll(b, dx, 1), g, np.roll(r, -dx, 1)])

@@ -1,13 +1,14 @@
-SELBST SCHULD · TOBLERONE (publica mié 16-dic-2026) · 19:22 · 1920x1080 · 30 fps
+SELBST SCHULD · TOBLERONE (publica mié 16-dic-2026) · 19:22 · 1920x1080 · 30 fps · ~15 Mbps
 
-1) En Filmora pon "Selbst Schuld - Toblerone - GUIA COMPLETA.mp4" en V1 a 00:00. Ya trae narración + efectos + música (-14 LUFS).
-2) Abre "lista_material_editor.csv" (también está como hoja en Drive: 01 MATERIAL EDITOR). Son 60 tomas reales (~34 % del video).
-   Cada una tiene nombre de archivo, inicio exacto, duración, frase alemana, qué debe verse, palabras de búsqueda y fuente con licencia.
-3) Cada toma va en V2 con el inicio y la duración exactos (tapa el recuadro "MATERIAL DEL EDITOR" de la guía).
+REPARTO: 65 % animación de Claude (gráficas, fondos, motion graphics) · 35 % material real del editor (63 tomas, 6:47).
+
+1) En Filmora pon "Selbst Schuld - Toblerone - ANIMACION COMPLETA (con huecos para el editor).mp4" en V1 a 00:00.
+   Ya trae narración + efectos + música (-14 LUFS).
+2) Los 63 recuadros "MATERIAL DEL EDITOR NN" son los huecos para tus tomas reales. Cada recuadro dice el número,
+   el nombre de archivo y qué debe verse. La lista completa: "lista_material_editor.csv" (y en Drive: "Lista de material del editor v2").
+3) Cada toma va en V2 con el inicio y la duración exactos del recuadro (ver "mapa_de_tiempos.csv").
 4) Encima, en V3, el overlay con transparencia del mismo número (carpeta 02, ProRes 4444) en el mismo inicio.
-5) Reglas: nada de noticieros, programas de TV, entrevistas de otros creadores ni comerciales de la marca. Solo grabación propia,
-   bancos con licencia, kit de prensa de Mondelez/Toblerone o dominio público. Fotos siempre con zoom o paneo lento.
+5) Reglas: nada de noticieros, programas de TV, entrevistas de otros creadores ni comerciales de la marca. Solo grabación
+   propia, bancos con licencia, kit de prensa de Mondelez/Toblerone o dominio público. Fotos siempre con zoom o paneo lento.
    Huecos de más de 5 s = montaje de 2–3 tomas de 2–4 s.
-6) Las animaciones también van sueltas (carpeta 01, A01…A50, nombradas con su segundo de inicio) por si hay que reemplazar un tramo.
-7) Audio por separado en la carpeta 03 si necesitas rehacer la mezcla.
-"mapa_de_tiempos.csv" = cada tramo del video (110 filas) con el texto alemán que se oye.
+6) Exporta en 1080p (o 4K si subes desde 4K), H.264 alta calidad, 15–20 Mbps, para que YouTube reciba la mejor calidad.

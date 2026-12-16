@@ -296,8 +296,11 @@ class Shot:
         dur = self.t1 - self.t0
         world = self.plate.copy()
         for L in self.layers: L.draw(world, lt, dur)
-        z0, z1, c0, c1 = cam or self.cam; p = ease(lt / max(dur, .01)) if camp is None else ease(camp)
-        z = lerp(z0, z1, p); cx = lerp(c0[0], c1[0], p) * world.shape[1]; cy = lerp(c0[1], c1[1], p) * world.shape[0]
+        if cam is None and getattr(self, 'campath', None):
+            z, cx, cy = campath_at(self.campath, lt / max(dur, .01)); cx *= world.shape[1]; cy *= world.shape[0]
+        else:
+            z0, z1, c0, c1 = cam or self.cam; p = ease(lt / max(dur, .01)) if camp is None else ease(camp)
+            z = lerp(z0, z1, p); cx = lerp(c0[0], c1[0], p) * world.shape[1]; cy = lerp(c0[1], c1[1], p) * world.shape[0]
         sw = world.shape[1] / z; sh = sw * 9 / 16
         if sh > world.shape[0] / z: sh = world.shape[0] / z; sw = sh * 16 / 9
         x0 = min(max(cx - sw / 2, 0), world.shape[1] - sw); y0 = min(max(cy - sh / 2, 0), world.shape[0] - sh)
@@ -320,7 +323,32 @@ class SubShot:
 
 PUNCH = [(1.22, 1.28, (.42, .52), (.44, .52)), (1.28, 1.22, (.58, .5), (.56, .5)), (1.15, 1.2, (.5, .42), (.5, .45)),
          (1.3, 1.36, (.5, .55), (.5, .55)), (1.18, 1.12, (.38, .5), (.42, .5)), (1.25, 1.3, (.62, .45), (.6, .47))]
+def campath_at(K, u):
+    """Catmull-Rom sobre fotogramas clave (z, cx, cy) repartidos en 0..1: movimiento continuo, sin saltos."""
+    n = len(K) - 1; u = min(max(u, 0.0), 1.0) * n; i = min(int(u), n - 1); t = u - i
+    P = [K[max(0, i - 1)], K[i], K[i + 1], K[min(n, i + 2)]]
+    t2, t3 = t * t, t * t * t
+    return tuple(.5 * (2 * P[1][j] + (-P[0][j] + P[2][j]) * t + (2 * P[0][j] - 5 * P[1][j] + 4 * P[2][j] - P[3][j]) * t2 + (-P[0][j] + 3 * P[1][j] - 3 * P[2][j] + P[3][j]) * t3) for j in range(3))
+
 def split_long(shots, maxd=4.6, target=3.5):
+    """Planos largos: en vez de cortes de zoom (se veían como saltos), un recorrido de cámara continuo y suave."""
+    import random as _r
+    out = []
+    for k, s in enumerate(shots):
+        d = s.t1 - s.t0
+        if d <= maxd or getattr(s, 'real', None) or getattr(s, 'nosplit', False):
+            out.append(s); continue
+        n = int(math.ceil(d / target)); rr = _r.Random(int(s.t0 * 100))
+        z0, z1, c0, c1 = s.cam
+        K = [(z0, c0[0], c0[1])]
+        for i in range(1, n + 1):
+            zz = 1.05 + rr.uniform(0, .06) if i % 2 else 1.0 + rr.uniform(.01, .04)
+            K.append((zz, .5 + rr.uniform(-.025, .025), .5 + rr.uniform(-.02, .02)))
+        s.campath = K
+        out.append(s)
+    return out
+
+def split_long_old(shots, maxd=4.6, target=3.5):
     out = []; k = 0
     for s in shots:
         d = s.t1 - s.t0

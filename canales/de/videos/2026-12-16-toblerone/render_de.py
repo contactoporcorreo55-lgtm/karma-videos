@@ -17,6 +17,8 @@ def blocks():
         f0, f1 = round(b[0].t0 * FPS), round(b[-1].t1 * FPS)
         if getattr(b[0], 'real', None):
             nr += 1; r = b[0].real; r['num'] = nr; r['fname'] = f'{nr:02d}_' + r['fname'].split('_', 1)[1]
+            import scenes_de as _sd
+            b[0].plate = _sd.real(b[0].t0, b[0].t1, nr, r['fname'], r['desc']).plate
             res.append(dict(kind='real', f0=f0, f1=f1, num=nr, fname=r['fname'], shot=b[0]))
         else:
             na += 1; res.append(dict(kind='anim', f0=f0, f1=f1, num=na, fname=f'A{na:02d}_{f0/FPS:07.2f}.mp4', shots=b))
@@ -43,5 +45,5 @@ if __name__ == '__main__':
         os.makedirs(os.path.dirname(out), exist_ok=True)
         if os.path.exists(out + '.done'): continue
         sh = split_long(b['shots'])
-        encode(sh, out, t_start=b['f0'] / FPS, t_end=b['f1'] / FPS, crf=20)
+        encode(sh, out, t_start=b['f0'] / FPS, t_end=b['f1'] / FPS, crf=18)
         open(out + '.done', 'w').write('ok'); print('done', b['fname'], flush=True)

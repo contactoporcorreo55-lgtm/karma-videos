@@ -190,8 +190,9 @@ def card_svg(x, y, w, h, kicker, big, label, col='#1F9E6E', bigcol=None):
 
 def stage(t0, t1, title='', sub='', left=None, right=None, expr='smug', mascot=True, extra=(), hud=None, n=2, flash=False, name=''):
     """Escenario con reflectores, mascota y tarjetas. left/right = (kicker, big, label, color, t_in)."""
-    lays = []
-    if mascot: lays.append(mascot_fn(960, 650, 150, expr, t_in=0))
+    lays = []; _st[0] += 1; v = _st[0]
+    mx = 960 if (left or right) else [960, 640, 1280][v % 3]
+    if mascot: lays.append(mascot_fn(mx, 650, 150, expr, t_in=0))
     for side, c in (('l', left), ('r', right)):
         if not c: continue
         x = 140 if side == 'l' else 1340
@@ -200,7 +201,9 @@ def stage(t0, t1, title='', sub='', left=None, right=None, expr='smug', mascot=T
     scr = []
     if title: scr.append(T(title, 'iblack', 96, GOLDT, 960, 150, .1, 'pop', glow=18, glowcol='#D9A657'))
     if sub: scr.append(T(sub, 'ib', 34, '#E8DCCD', 960, 228, .35, 'fade', spacing=6))
-    return _sh(t0, t1, PL(('stage', n), lambda: bg_stage(n)), lays, hud=hud, flash=flash, name=name, kind='stage', screen=scr)
+    n2 = [2, 3, 1, 2][v % 4] if n == 2 else n; tint = ['#0E0B09', '#140e1c', '#17181B', '#100b0a'][(v // 2) % 4]
+    return _sh(t0, t1, PL(('stage', n2, tint), lambda: bg_stage(n2, tint)), lays, hud=hud, flash=flash, name=name, kind='stage', screen=scr)
+_st = [0]
 
 def city(t0, t1, sign='SUPERMARKT', walk=(300, 1100), y=840, s=1.25, shirt=ORANGE, lower=None, corner=None, extra=(), arm='swing', flash=False, name=''):
     lays = [Walker(walk[0], walk[1], y, s, shirt, arm=arm)]
