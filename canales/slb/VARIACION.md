@@ -54,3 +54,10 @@ Lee `canales/slb/historial.md` (últimos 5 videos) y escribe la ficha del video 
 - Suscribirse en 3:54, 11:53 y 18:20.
 - Música: pulso oscuro en re menor, 88 bpm.
 - Transiciones en casi todos los cortes, rotando barrido, humo, zoom y falla digital.
+
+## Añadidos tras estudiar el video (15-dic-2026, detalle en `gabriel_signes_resumen.md`)
+- **Duración de planos con dispersión real:** nada de planos de la misma duración. Dentro de la media de 2–3 s, rango aproximado de 1.2 a 4.5 s y patrón distinto en cada video. Se revisa con el histograma del shotlist antes de renderizar.
+- **Movimiento de cámara rotado:** acercamiento, alejamiento, paneo, paralaje, mano suave y giro, con intensidad variable. Nunca el mismo movimiento en dos planos seguidos ni la misma plantilla de cámara en todo el video.
+- **Entrada completa variada:** cambian los primeros 30–60 s enteros (número de planos, orden y momento del primer título o capítulo), no solo el tipo de apertura.
+- **Efectos y música sintetizados con parámetros nuevos en cada video** (tonos, envolventes, reverberación), sin cambiar el juego de sonidos del canal.
+- Recordatorio: buenas vistas y buenos comentarios no protegen de la desmonetización. La ficha se hace siempre.
