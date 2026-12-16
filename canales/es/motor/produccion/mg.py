@@ -235,3 +235,134 @@ def words_fixed(words):
             res[-1] = (res[-1][0], e, res[-1][2] + sep + m.group(2) + m.group(3)); continue
         res.append((s, e, w))
     return res
+
+# ================= motion graphics estilo "gancho" (referencia del canal alemán, con identidad roja) =================
+from engine import Fn as _Fn, WW, WH
+import math as _m
+
+class Rays:
+    """Rayos de luz que giran detrás de un objeto (coordenadas del mundo 1920x1080, se escalan x1.1)."""
+    world = True
+    def __init__(self, cx, cy, t_in=.2, col=(90, 70, 255), n=18, amt=.42, r=1100, speed=7):
+        self.cx, self.cy, self.t_in, self.col, self.n, self.amt, self.r, self.speed = cx * 1.1, cy * 1.1, t_in, col, n, amt, r, speed
+    def draw(self, img, lt, dur):
+        if lt < self.t_in: return
+        a = ease((lt - self.t_in) / .5) * self.amt
+        q = 4; h, w = img.shape[0] // q, img.shape[1] // q
+        buf = np.zeros((h, w, 3), np.uint8)
+        cx, cy = self.cx / q, self.cy / q; ang0 = _m.radians(lt * self.speed)
+        for i in range(self.n):
+            t = ang0 + 2 * _m.pi * i / self.n; dt = _m.pi / self.n * .38
+            p = np.float32([[cx, cy], [cx + _m.cos(t - dt) * self.r / q, cy + _m.sin(t - dt) * self.r / q], [cx + _m.cos(t + dt) * self.r / q, cy + _m.sin(t + dt) * self.r / q]])
+            cv2.fillConvexPoly(buf, p.astype(np.int32), self.col, cv2.LINE_AA)
+        # caída radial: más fuerte cerca del centro
+        yy, xx = np.ogrid[:h, :w]; d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / (self.r / q)
+        fall = np.clip(1 - d, 0, 1).astype(np.float32) ** 1.6
+        buf = (buf.astype(np.float32) * fall[..., None]).astype(np.uint8)
+        buf = cv2.GaussianBlur(buf, (0, 0), 2.2)
+        big = cv2.resize(buf, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_LINEAR)
+        cv2.addWeighted(img, 1.0, big, a, 0, dst=img)
+
+class HandCircle:
+    """Círculo rojo dibujado a mano alrededor de un dato (coordenadas del mundo 1920x1080)."""
+    world = True
+    def __init__(self, cx, cy, rx, ry, t_in=1.2, dur=.5, col=(72, 52, 255), th=7, seed=0):
+        self.__dict__.update(locals())
+        r = np.random.default_rng(seed); self.wob = r.uniform(-1, 1, 4)
+    def draw(self, img, lt, d):
+        if lt < self.t_in: return
+        p = ease(min(1, (lt - self.t_in) / self.dur))
+        tot = 2 * _m.pi * 1.08 * p; n = max(2, int(120 * p))
+        a0 = -2.2
+        ts = np.linspace(a0, a0 + tot, n)
+        k = 1 + .05 * np.sin(ts * 2 + self.wob[0]) + .03 * np.sin(ts * 3 + self.wob[1]) + .04 * (ts - a0) / (2 * _m.pi)
+        xs = (self.cx + np.cos(ts) * self.rx * k) * 1.1; ys = (self.cy + np.sin(ts) * self.ry * k + 6 * np.sin(ts + self.wob[2])) * 1.1
+        pts = np.stack([xs, ys], 1) * 16
+        cv2.polylines(img, [pts.astype(np.int32)], False, self.col, int(self.th * 1.1), cv2.LINE_AA, shift=4)
+
+class FlyWord:
+    """Palabra grande que entra volando desde un lado con desenfoque de movimiento (pantalla)."""
+    world = False
+    def __init__(self, txt, t_in=.35, y=380, side='left', size=118):
+        self.txt, self.t_in, self.y, self.side = txt, t_in, y, side
+        self.tile = text_tile(txt, 'anton', size, '#fff1e0', 2, glow=8, glowcol='#ff3448', shadow=8)
+    def draw(self, fr, lt, d):
+        if lt < self.t_in: return
+        t = self.tile; w = t.shape[1]
+        p = min(1, (lt - self.t_in) / .38); e = eob(p)
+        x1 = 110 if self.side == 'left' else W - 110 - w
+        x0 = -w - 80 if self.side == 'left' else W + 80
+        x = x0 + (x1 - x0) * e
+        v = abs((x1 - x0) * (eob(min(1, p + .08)) - e))                  # px por fotograma aprox.
+        tt = t
+        if v > 3 and p < 1:
+            k = int(min(90, v * .9)) | 1; tt = cv2.blur(t, (k, 1))
+        blend(fr, tt, x, self.y, ease(p * 3))
+
+def exit_blur(fr, lt, d, t=.24):
+    """Salida con zoom y desenfoque en los últimos t segundos del plano."""
+    r = d - lt
+    if r > t or r < 0: return
+    q = 1 - r / t
+    s = 1 + .14 * ease(q)
+    M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, s)
+    z = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+    k = int(2 + 26 * q) | 1
+    z = cv2.GaussianBlur(z, (k, k), 0)
+    cv2.addWeighted(z, 1, np.zeros_like(z), 0, -40 * q, dst=fr)
+
+_FOG = []
+def _fog_tex():
+    if not _FOG:
+        rng = np.random.default_rng(5); acc = np.zeros((270, 480 * 2), np.float32)
+        for oc, amp in ((8, 1), (16, .5), (32, .25), (64, .12)):
+            nz = rng.random((270 // oc + 2, 960 // oc + 2)).astype(np.float32)
+            acc += cv2.resize(nz, (960, 270), interpolation=cv2.INTER_CUBIC) * amp
+        acc = (acc - acc.min()) / (acc.max() - acc.min())
+        _FOG.append(cv2.GaussianBlur(acc, (0, 0), 6))
+    return _FOG[0]
+
+def tr_fog(fr, lt):
+    """Humo que cubre el corte y se disipa (0.55 s)."""
+    if lt >= .55: return
+    a = 1 - ease(lt / .55)
+    tex = _fog_tex(); off = int(lt * 260)
+    m = tex[:, off:off + 480]
+    m = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)
+    m = np.clip((m * 1.5 - .1) * a * 1.25, 0, 1)
+    fog = np.full_like(fr, (58, 52, 60))
+    m3 = cv2.merge([m, m, m])
+    fr[:] = (fr.astype(np.float32) * (1 - m3) + fog.astype(np.float32) * m3).astype(np.uint8)
+
+class PinPulse:
+    world = True
+    def __init__(self, x, y, t_in=.6, col=(46, 203, 255)):
+        self.x, self.y, self.t_in, self.col = x * 1.1, y * 1.1, t_in, col
+    def draw(self, img, lt, d):
+        if lt < self.t_in: return
+        for k in range(2):
+            ph = ((lt - self.t_in) * .9 + k / 2) % 1
+            r = 40 + 80 * ph
+            ov = img.copy(); cv2.circle(ov, (int(self.x * 16), int(self.y * 16)), int(r * 16), self.col, 3, cv2.LINE_AA, shift=4)
+            cv2.addWeighted(ov, (1 - ph) * .7, img, 1 - (1 - ph) * .7, 0, dst=img)
+
+class Route:
+    """Ruta punteada que se dibuja entre puntos (mundo 1920x1080)."""
+    world = True
+    def __init__(self, pts, t_in=1.0, dur=1.2, col=(72, 52, 255)):
+        self.pts, self.t_in, self.dur, self.col = pts, t_in, dur, col
+    def draw(self, img, lt, d):
+        if lt < self.t_in: return
+        segs = len(self.pts) - 1
+        for i in range(segs):
+            p = min(1, max(0, (lt - self.t_in - i * self.dur / segs) / (self.dur / segs)))
+            if p <= 0: continue
+            (x0, y0), (x1, y1) = self.pts[i], self.pts[i + 1]
+            mx, my = (x0 + x1) / 2, min(y0, y1) - abs(x1 - x0) * .25
+            ts = np.linspace(0, ease(p), max(2, int(80 * p)))
+            xs = (1 - ts) ** 2 * x0 + 2 * (1 - ts) * ts * mx + ts ** 2 * x1; ys = (1 - ts) ** 2 * y0 + 2 * (1 - ts) * ts * my + ts ** 2 * y1
+            P = (np.stack([xs, ys], 1) * 1.1 * 16).astype(np.int32)
+            for j in range(0, len(P) - 1, 4): cv2.line(img, tuple(P[j]), tuple(P[min(j + 2, len(P) - 1)]), self.col, 5, cv2.LINE_AA, shift=4)
+            cv2.circle(img, tuple(P[-1]), 7 * 16, (224, 241, 255), -1, cv2.LINE_AA, shift=4)
+
+TRANS2 = [tr_whip, tr_fog, tr_zoom, tr_glitch, tr_fog, tr_zoom, tr_whip, tr_fog]

@@ -82,7 +82,7 @@ S = [
 # ======================= GANCHO 0:00–0:55 (máxima densidad) =======================
 (0.0, lambda a, b: usmap(a, b, hi=[('Texas', '#7a1022')], pins=[('texas', 'TEXAS', '#ffcb2e')], hud=H(lo=('TEXAS, EE. UU.', '16 DE NOVIEMBRE DE 2026'), co='LA BANCARROTA'), cam_=(1.0, 1.35, (.5, .5), (.45, .62)), flash=True)),
 ("Una empresa que opera", RM('kfc_exterior_eeuu_noche', 'mp4', 'Fachada de un KFC en Estados Unidos de noche, letrero encendido. Toma estable o acercándose, 5 s.', 'KFC restaurant exterior night USA', P + ' · ' + PROP, IMP, T('84', 520, 300), T('RESTAURANTES KFC', 700, 90))),
-("se declara en bancarrota", lambda a, b: scene(a, b, 'court', [EX(700, 'angry', s=1.35), G(1250, 'neutral', True, s=1.2)], [(BT(960, 600, 'BANCARROTA', 150, '#ff3448'), .25, 'stamp')], hud=H(co='NOVIEMBRE 2026'))),
+("se declara en bancarrota", lambda a, b: scene(a, b, 'court', [EX(430, 'angry', s=1.35), G(1490, 'neutral', True, s=1.2)], [(BT(960, 600, 'BANCARROTA', 150, '#ff3448'), .25, 'stamp')], hud=H(co='NOVIEMBRE 2026'))),
 ("Debe casi", lambda a, b: datacard(a, b, 'LA DEUDA', '$73 MDD', 'DÓLARES · CASI', 'FUENTE: DOCUMENTOS DEL TRIBUNAL, 2026', flash=False)),
 ("Dejó de pagarle", RM('kfc_cerrado_letrero', 'mp4', 'Un KFC cerrado: cortina abajo, letrero apagado o aviso de cierre en la puerta. Sin nombre de franquicia legible.', 'closed KFC restaurant; closed fast food restaurant sign', P + ' · ' + PROP, IMP, ST('CERRANDO', 1450, 250, t_in=.4), IC('x', 420, 300, t_in=.8))),
 ("Esa misma semana", lambda a, b: chinamap(a, b, dots=60, hud=H(c=('+5', 'KFC NUEVOS POR DÍA'), co='ESA MISMA SEMANA'))),
@@ -124,7 +124,7 @@ S = [
 ("Pero su verdadera genialidad", lambda a, b: mascot_scene(a, b, 'LA VERDADERA', 'GENIALIDAD', 'smug')),
 ("En los años 50", lambda a, b: usmap(a, b, pins=[('corbin', 'CORBIN', '#ffcb2e')], dots=40, dots_col='#ffcb2e', hud=H(c=('60+', 'AÑOS DE EDAD'), co='AÑOS 50'))),
 ("empezó a recorrer el país", lambda a, b: scene(a, b, 'highway', [WK(200, 900, s=1.3, shirt='#f4f0e8', extra=COL, t1=b - a)], [(car(1350, 880, 1.2, '#f4f0e8'), 0, 'fade')], hud=H(lo=('EN SU AUTO', 'OFRECIENDO SU RECETA')))),
-("Ellos vendían su pollo", lambda a, b: scene(a, b, 'counter', [COLONEL(620, 'smile', s=1.35), G(1000, 'smile', True, s=1.3, col='#6a4048'), G(1250, 'smile', True, s=1.3, col='#5a3a40')], [(bubble(1050, 360, '¡TRATO!', size=48), .5)], hud=H(c=('$', 'POR CADA PIEZA'), co='SU NOMBRE + SU RECETA'))),
+("Ellos vendían su pollo", lambda a, b: scene(a, b, 'counter', [COLONEL(620, 'smile', s=1.35), G(1000, 'smile', True, s=1.3, col='#6a4048'), G(1250, 'smile', True, s=1.3, col='#5a3a40')], [(bubble(1050, 360, '¡TRATO!', size=48), .5)], hud=H(lo=('$ POR CADA PIEZA', 'SU NOMBRE + SU RECETA')))),
 ("Así nació una de las primeras", lambda a, b: usmap(a, b, dots=180, dots_col='#ff3448', hud=H(co='FRANQUICIAS'), flash=False)),
 ("Y con ese crecimiento", RM('cubeta_carton_vintage', 'jpg', 'Foto antigua de la cubeta de cartón de KFC (años 60–70), o cubeta actual en mesa.', 'vintage KFC bucket 1960s', WM + ' · ' + KIT, IMP, T('LA CUBETA', 520, 260), CO('PARA LLEVAR Y COMPARTIR'))),
 ("Durante décadas, esa cubeta", lambda a, b: scene(a, b, 'home', [C(700, 'smile', s=1.3), G(1220, 'smile', True, s=1.2, col='#6a4048'), G(1400, 'smile', True, s=.95, col='#5a3a40')], [(thought(800, 280, '¿QUÉ VAMOS A CENAR HOY?', 40), .4)])),
@@ -388,19 +388,21 @@ def build():
     return shots
 
 def apply_mg(shots):
-    """Motion graphics: subtítulos cinéticos, transiciones animadas, números que cuentan y pulsos."""
+    """Motion graphics: transiciones animadas, números que cuentan y pulsos (sin subtítulos: el usuario no los quiere)."""
     import json as _j, mg
-    W_ = [(a, b, w) for sg in _j.load(open('words.json')) for a, b, w in sg['w']]
-    CH = mg.chunks([list(x) for x in mg.words_fixed(W_)])
     k = 0
     for sh in shots:
         real = getattr(sh, 'real', None); kind = getattr(sh, 'kind', '')
-        if not real and kind != 'title_card' and not (sh.hud or {}).get('title'):
-            sh.screen.append(mg.Subs(sh.t0, CH))
-        # transiciones: todas las del inicio (8 min) y una de cada tres después
-        if not real and (sh.t0 < 480 or k % 3 == 0):
-            fn = mg.TRANS[k % len(mg.TRANS)]
-            sh.screen.append(Fn(lambda fr, lt, d, fn=fn: fn(fr, lt), world=False))
+        # transiciones en casi todos los cortes (rotan para no repetir patrón)
+        if not real:
+            fn = mg.TRANS2[k % len(mg.TRANS2)]
+            tr = Fn(lambda fr, lt, d, fn=fn: fn(fr, lt), world=False); tr.trans = fn.__name__; sh.screen.append(tr)
+        # primer plano de la mascota/personaje: palabra que entra volando (en lugar del texto chico de esquina)
+        h0 = sh.hud or {}
+        if kind == 'closeup' and 'corner' in h0 and 'title' not in h0:
+            w = h0['corner'][0]; sz = int(min(104, 720 / (max(1, len(w)) * .44)))
+            sh.screen.append(mg.FlyWord(w, t_in=.3, y=330, side='left' if k % 2 == 0 else 'right', size=sz))
+            del h0['corner']
         k += 1
         # contadores del HUD que cuentan desde 0
         h = sh.hud or {}

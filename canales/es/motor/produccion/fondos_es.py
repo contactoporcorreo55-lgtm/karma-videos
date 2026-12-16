@@ -46,7 +46,7 @@ def bg_street(store=True, rent=False, bucket_sign=True):
         o += '<rect x="660" y="480" width="600" height="310" fill="#ffb0a0" opacity=".10"/><rect x="660" y="480" width="600" height="310" fill="#160609" opacity=".6"/>'
         o += sign(760, 310, 400, 84, 'POLLO FRITO', '#ffcb2e', 52, op=.9 if not rent else .45)
         if bucket_sign and not rent: o += bucket(1240, 400, .6)
-        if rent: o += '<g transform="rotate(-6 960 620)"><rect x="790" y="580" width="340" height="86" fill="#f6e7cf"/><text x="960" y="640" text-anchor="middle" font-family="YLT Display" font-size="56" fill="#c4142a">SE RENTA</text></g>'
+        if rent: o += '<g transform="rotate(-6 1180 470)"><rect x="1010" y="430" width="340" height="86" fill="#f6e7cf"/><text x="1180" y="490" text-anchor="middle" font-family="YLT Display" font-size="56" fill="#c4142a">SE RENTA</text></g>'
         else: o += ''.join(bucket(720 + i * 120, 760, .5) for i in range(5))
     o += street_lamps() + f'<g filter="url(#blur3)">{crowd()}</g>'
     o += '<path d="M0,990 L1920,990" stroke="#ffd2c8" stroke-opacity=".10" stroke-width="4" stroke-dasharray="80 60"/>' + parts(60)
@@ -105,7 +105,7 @@ def bg_kitchen():
 def bg_court():
     o = '<rect width="1920" height="1080" fill="url(#wall)"/><rect x="0" y="720" width="1920" height="360" fill="url(#floor)"/>'
     o += '<rect x="360" y="420" width="1200" height="260" rx="10" fill="#3a2a1e"/><rect x="340" y="400" width="1240" height="30" rx="8" fill="#4a3626"/>'
-    o += sign(700, 160, 520, 150, 'BANCARROTA', '#ff3448', 70)
+    o += sign(700, 160, 520, 150, 'TRIBUNAL', '#ff3448', 70)
     o += lamp(560, 0, 80) + lamp(1360, 0, 80)
     return o + parts(40, .35)
 

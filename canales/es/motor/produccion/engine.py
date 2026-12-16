@@ -81,10 +81,8 @@ def texture(name):
         TEX[name] = cv2.resize(cv2.imread(p), (WW, WH), interpolation=cv2.INTER_CUBIC)
     return TEX[name]
 
-def blend(dst, tile, x, y, a=1.0):
-    if tile is None or a <= 0.003: return
+def _blend_int(dst, tile, x, y, a=1.0):
     h, w = tile.shape[:2]
-    x, y = int(round(x)), int(round(y))
     x0, y0 = max(x, 0), max(y, 0); x1, y1 = min(x + w, dst.shape[1]), min(y + h, dst.shape[0])
     if x1 <= x0 or y1 <= y0: return
     t = tile[y0 - y:y1 - y, x0 - x:x1 - x]
@@ -97,7 +95,30 @@ def blend(dst, tile, x, y, a=1.0):
     if d.shape[2] == 4:
         d[..., :3] = (t[..., :3].astype(np.float32) * al + d[..., :3].astype(np.float32) * (1 - al)).astype(np.uint8)
         d[..., 3] = np.maximum(d[..., 3], (al[..., 0] * 255).astype(np.uint8)); return
-    d[:] = (t[..., :3].astype(np.float32) * al + d.astype(np.float32) * (1 - al)).astype(np.uint8)
+    d[:] = (t[..., :3].astype(np.float32) * al + d.astype(np.float32) * (1 - al) + .5).astype(np.uint8)
+
+def blend(dst, tile, x, y, a=1.0, s=1.0):
+    """Mezcla con posición y escala en subpíxel (sin saltos de 1 px ni tamaños redondeados)."""
+    if tile is None or a <= 0.003: return
+    if tile.shape[2] == 3 and abs(s - 1) < 1e-3:
+        return _blend_int(dst, tile, int(round(x)), int(round(y)), a)
+    h, w = tile.shape[:2]
+    fx, fy = x - math.floor(x), y - math.floor(y)
+    if abs(s - 1) < 1e-3 and fx < .02 and fy < .02:
+        return _blend_int(dst, tile, int(math.floor(x)), int(math.floor(y)), a)
+    if abs(s - 1) < 1e-3 and fx > .98 and fy > .98:
+        return _blend_int(dst, tile, int(math.floor(x)) + 1, int(math.floor(y)) + 1, a)
+    bx, by = int(math.floor(x)), int(math.floor(y))
+    bw, bh = int(math.ceil(w * s + fx)) + 1, int(math.ceil(h * s + fy)) + 1
+    # recortar a la parte visible para no transformar de más
+    vx0, vy0 = max(bx, 0), max(by, 0); vx1, vy1 = min(bx + bw, dst.shape[1]), min(by + bh, dst.shape[0])
+    if vx1 <= vx0 or vy1 <= vy0: return
+    M = np.float32([[s, 0, x - vx0], [0, s, y - vy0]])
+    if tile.shape[2] == 3:
+        tile = cv2.cvtColor(tile, cv2.COLOR_BGR2BGRA)
+    t = cv2.warpAffine(tile, M, (vx1 - vx0, vy1 - vy0), flags=cv2.INTER_LINEAR if s >= .999 else cv2.INTER_AREA if s < .7 else cv2.INTER_LINEAR,
+                       borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    _blend_int(dst, t, vx0, vy0, a)
 
 def ease(a):
     a = max(0.0, min(1.0, a)); return a * a * (3 - 2 * a)
@@ -109,19 +130,22 @@ def lerp(a, b, t): return a + (b - a) * t
 # ---------- texto (PIL -> BGRA) ----------
 _tc = {}
 def hexrgb(h): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-def text_tile(txt, fname, size, color=TXT, spacing=0, glow=0, glowcol=None, var=None, stroke=0, strokecol='#000000', shadow=0):
-    key = (txt, fname, size, color, spacing, glow, glowcol, var, stroke, shadow)
+def text_tile(txt, fname, size, color=TXT, spacing=0, glow=0, glowcol=None, var=None, stroke=0, strokecol='#000000', shadow=0, tab=False, crop=True):
+    key = (txt, fname, size, color, spacing, glow, glowcol, var, stroke, shadow, tab, crop)
     if key in _tc: return _tc[key]
     f = font(fname, size, var)
     d = ImageDraw.Draw(Image.new('RGBA', (4, 4)))
     ws = [d.textlength(ch, font=f) for ch in txt]
+    dwid = max(d.textlength(c, font=f) for c in '0123456789')
+    offs = [(dwid - w) / 2 if (tab and ch.isdigit()) else 0 for ch, w in zip(txt, ws)]
+    if tab: ws = [dwid if ch.isdigit() else w for ch, w in zip(txt, ws)]
     tw = int(sum(ws) + spacing * max(0, len(txt) - 1)) + 2 * (glow * 3 + stroke + 20 + shadow)
     asc, desc = f.getmetrics(); th = asc + desc + 2 * (glow * 3 + stroke + 20 + shadow)
     pad = glow * 3 + stroke + 20
     im = Image.new('RGBA', (tw, th), (0, 0, 0, 0)); dr = ImageDraw.Draw(im); x = pad
     col = hexrgb(color) + (255,)
-    for ch, w in zip(txt, ws):
-        dr.text((x, pad), ch, font=f, fill=col, stroke_width=stroke, stroke_fill=hexrgb(strokecol) + (255,)); x += w + spacing
+    for ch, w, o in zip(txt, ws, offs):
+        dr.text((x + o, pad), ch, font=f, fill=col, stroke_width=stroke, stroke_fill=hexrgb(strokecol) + (255,)); x += w + spacing
     if shadow:
         sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.putalpha(im.getchannel('A').filter(ImageFilter.GaussianBlur(shadow)).point(lambda v: int(v * .8)))
         base = Image.new('RGBA', im.size, (0, 0, 0, 0)); base.alpha_composite(sh, (0, shadow // 2)); base.alpha_composite(im); im = base
@@ -129,11 +153,24 @@ def text_tile(txt, fname, size, color=TXT, spacing=0, glow=0, glowcol=None, var=
         g = Image.new('RGBA', im.size, hexrgb(glowcol or color) + (0,))
         g.putalpha(im.getchannel('A').filter(ImageFilter.GaussianBlur(glow)).point(lambda v: min(255, int(v * 1.7))))
         base = Image.new('RGBA', im.size, (0, 0, 0, 0)); base.alpha_composite(g); base.alpha_composite(g); base.alpha_composite(im); im = base
-    bb = im.getbbox() or (0, 0, 1, 1)
-    im = im.crop(bb)
+    if crop:
+        bb = im.getbbox() or (0, 0, 1, 1)
+        im = im.crop(bb)
     arr = cv2.cvtColor(np.array(im), cv2.COLOR_RGBA2BGRA)
     _tc[key] = arr
     return arr
+
+_rb = {}
+def roll_tile(txt, final, *a, **k):
+    """Cifra que cuenta: dígitos de ancho fijo y alineada a la derecha de la cifra final, para que no tiemble.
+    Devuelve (tile, dx, dy, wc, hc): colocar el tile en (X+dx, Y+dy) donde (X, Y) es la esquina de la cifra final recortada (wc x hc)."""
+    tf = text_tile(final, *a, tab=True, crop=False, **k); t = text_tile(txt, *a, tab=True, crop=False, **k)
+    kk = (final,) + a + tuple(sorted(k.items()))
+    if kk not in _rb:
+        ys, xs = np.nonzero(tf[..., 3] > 0)
+        _rb[kk] = (xs.min(), ys.min(), xs.max() + 1 - xs.min(), ys.max() + 1 - ys.min()) if len(xs) else (0, 0, 1, 1)
+    bx, by, wc, hc = _rb[kk]
+    return t, (tf.shape[1] - t.shape[1]) - bx, -by, wc, hc
 
 # ---------- HUD (estilo HUMANO 2.0, verde) ----------
 def hud_counter_tiles(big, cap):
@@ -143,13 +180,14 @@ def hud_lower_tiles(title, sub):
     return (text_tile(title, 'sgb', 50, '#fff1e0', 4), text_tile(sub, 'mono', 20, '#e3c6bf', 4))
 def hud_corner_tile(t): return text_tile(t, 'mono', 22, '#ffcb2e', 5)
 
+_BAR = np.dstack([np.full((95, 5, 3), (72, 52, 255), np.uint8), np.full((95, 5), 255, np.uint8)])
 def draw_hud(fr, hud, lt):
     """hud: dict com chaves opcionais counter=(big,cap,t0,cy|None), lower=(title,sub,t0), corner=(txt,t0), title=(txt,t0)"""
     if not hud: return
     if 'lower' in hud:
         ti, su = hud_lower_tiles(hud['lower'][0], hud['lower'][1]); a = ease((lt - hud['lower'][2]) / 0.4); dx = (1 - a) * -40
         if a > 0:
-            cv2.rectangle(fr, (int(70 + dx), 905), (int(75 + dx), 1000), (72, 52, 255, 255)[:fr.shape[2]], -1) if a > .5 else None
+            blend(fr, _BAR, 70 + dx, 905, min(1, a * 1.6))
             blend(fr, ti, 92 + dx, 912, a); blend(fr, su, 94 + dx, 912 + ti.shape[0] + 10, a * .9)
     if 'corner' in hud:
         t = hud_corner_tile(hud['corner'][0]); a = ease((lt - hud['corner'][1]) / 0.4)
@@ -157,14 +195,16 @@ def draw_hud(fr, hud, lt):
     for key in ('counter', 'counter2'):
         if key in hud:
             c = hud[key]; big = c[0]
+            final = c[0](1e6) if callable(c[0]) else big
             if callable(big): big = big(lt)
-            bt, ct = hud_counter_tiles(big, c[1]); a = ease((lt - c[2]) / 0.3); cy = c[3] if len(c) > 3 and c[3] else 150
+            ct = text_tile(c[1], 'sgb', 28, '#f6e6e0', 7); a = ease((lt - c[2]) / 0.3); cy = c[3] if len(c) > 3 and c[3] else 150
             pop = eob((lt - c[2]) / 0.35)
             if a > 0:
                 s = 0.8 + 0.2 * pop
-                b2 = cv2.resize(bt, None, fx=s, fy=s, interpolation=cv2.INTER_LINEAR) if abs(s - 1) > .01 else bt
-                blend(fr, b2, 960 - b2.shape[1] / 2, cy - b2.shape[0] / 2, a)
-                blend(fr, ct, 960 - ct.shape[1] / 2, cy + bt.shape[0] / 2 + 8, a)
+                t, dx, dy, wc, hc = roll_tile(big, final, 'anton', 120, '#ff3448', 2, glow=4, glowcol='#8a0c1c')
+                X, Y = 960 - wc * s / 2, cy - hc * s / 2
+                blend(fr, t, X + dx * s, Y + dy * s, a, s)
+                blend(fr, ct, 960 - ct.shape[1] / 2, cy + hc / 2 + 8, a)
     if 'title' in hud:
         a = ease((lt - hud['title'][1]) / 0.45)
         if a > 0:
@@ -172,9 +212,9 @@ def draw_hud(fr, hud, lt):
             lines = hud['title'][0].split('\n')
             tiles = [text_tile(l, 'anton', 150, '#fff1e0', 2, glow=8, glowcol='#ff3448', shadow=10) for l in lines]
             tot = sum(t.shape[0] for t in tiles) + 10 * (len(tiles) - 1); y = 540 - tot / 2
-            for t in tiles:
-                s = 0.94 + 0.06 * a; t2 = cv2.resize(t, None, fx=s, fy=s)
-                blend(fr, t2, 960 - t2.shape[1] / 2, y, a); y += t.shape[0] + 10
+            pp = (lt - hud['title'][1]) / 0.6
+            for i, t in enumerate(tiles):
+                focus_draw(fr, t, 960 - t.shape[1] / 2, y, pp - .12 * i, 1.0, underline=(i == len(tiles) - 1)); y += t.shape[0] + 10
 
 # ---------- sprites de personagens ----------
 def person_sprite(**kw):
@@ -192,7 +232,7 @@ class Walker:
         self.__dict__.update(locals()); self.cache = {}
     def tile(self, ph_idx):
         if ph_idx not in self.cache:
-            ph = 2 * math.pi * ph_idx / 16
+            ph = 2 * math.pi * ph_idx / 64
             sp = person_sprite(s=self.s, shirt=self.shirt, phase=ph, arm=self.arm, face=self.face, flip=self.flip, extra=self.extra, dim=self.dim)
             if self.blur: sp['img'] = cv2.GaussianBlur(sp['img'], (0, 0), self.blur)
             self.cache[ph_idx] = sp
@@ -202,7 +242,7 @@ class Walker:
         p = max(0, min(1, (lt - self.t0) / max(.01, t1 - self.t0)))
         x = lerp(self.x0, self.x1, p)
         moving = self.t0 <= lt <= t1 and self.x0 != self.x1
-        idx = int((lt * self.speed * 16)) % 16 if moving else 0
+        idx = int(round(lt * self.speed * 64)) % 64 if moving else 0
         sp = self.tile(idx) if moving else self.tile_static()
         cv2.ellipse(img, (int(x * 1.1), int(self.y * 1.1 + 4)), (int(55 * self.s), int(9 * self.s)), 0, 0, 360, (6, 4, 10), -1) if not self.dim else None
         blend(img, sp['img'], x * 1.1 + sp['ox'], self.y * 1.1 + sp['oy'])
@@ -237,6 +277,27 @@ class Stander:
         blend(img, sp['img'], self.x * 1.1 + sp['ox'], self.y * 1.1 + sp['oy'] + bob, a)
 
 # ---------- camada estática animada (pop/fade/up/wipe) ----------
+_fz = {}
+_UL = None
+def focus_draw(img, im, x, y, p, a=1.0, underline=True, ulcol=(72, 52, 255)):
+    """Titular que entra desenfocado -> nítido con halo, ligera escala 1.08->1 y subrayado que se dibuja desde el centro."""
+    k = id(im)
+    if k not in _fz:
+        pad = 40; big = cv2.copyMakeBorder(im, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
+        _fz[k] = (cv2.GaussianBlur(big, (0, 0), 14), pad, im)
+    bl, pad, _ = _fz[k]
+    e = ease(p); s = 1.08 - .08 * e; h, w = im.shape[:2]
+    a0 = a * ease(p * 2.5)
+    cx, cy = x + w / 2, y + h / 2
+    blend(img, bl, cx - bl.shape[1] * s / 2, cy - bl.shape[0] * s / 2, a0 * (1 - .65 * e), s)       # halo (se queda al 35 %)
+    blend(img, im, cx - w * s / 2, cy - h * s / 2, a0 * e, s)
+    if underline and p > .45:
+        u = ease((p - .45) / .55); uw = w * .82 * u
+        if uw > 2:
+            bar = np.zeros((14, int(uw) + 2, 4), np.uint8); bar[4:10, :, :3] = ulcol; bar[4:10, :, 3] = 255
+            gl = cv2.GaussianBlur(bar, (0, 0), 3); gl[..., 3] = (gl[..., 3] * .8).astype(np.uint8)
+            blend(img, gl, cx - uw / 2, y + h + 6, a); blend(img, bar, cx - uw / 2, y + h + 6, a)
+
 class Layer:
     def __init__(self, tile, t_in=0.0, anim='fade', dur=0.35, world=True, t_out=None, drift=(0, 0)):
         self.tile = tile; self.t_in = t_in; self.anim = anim; self.dur = dur; self.world = world; self.t_out = t_out; self.drift = drift
@@ -248,18 +309,24 @@ class Layer:
         a = ease(p)
         if self.t_out is not None and lt > self.t_out: a *= 1 - ease((lt - self.t_out) / .25)
         x += self.drift[0] * lt; y += self.drift[1] * lt
-        if self.anim == 'pop' or self.anim == 'stamp':
-            s = (0.6 + 0.4 * eob(p)) if self.anim == 'pop' else (1.35 - 0.35 * ease(p * 1.4))
-            if abs(s - 1) > .005:
-                h, w = im.shape[:2]; im2 = cv2.resize(im, (max(1, int(w * s)), max(1, int(h * s))), interpolation=cv2.INTER_LINEAR)
-                blend(img, im2, x + w / 2 - im2.shape[1] / 2, y + h / 2 - im2.shape[0] / 2, a); return
+        if self.anim == 'popbob' and p >= 1: y += 7 * math.sin((lt - self.t_in - self.dur) * 2.4)
+        if self.anim in ('pop', 'stamp', 'popbob'):
+            s = (0.6 + 0.4 * eob(p)) if self.anim != 'stamp' else (1.35 - 0.35 * ease(p * 1.4))
+            if abs(s - 1) > .002:
+                h, w = im.shape[:2]
+                blend(img, im, x + w / 2 * (1 - s), y + h / 2 * (1 - s), a, s); return
+        elif self.anim in ('focus', 'focusn'):
+            focus_draw(img, im, x, y, p, a if self.t_out is not None and lt > self.t_out else 1.0, underline=self.anim == 'focus'); return
         elif self.anim == 'up':
             y += (1 - ease(p)) * 50
         elif self.anim == 'left':
             x -= (1 - ease(p)) * 80
         elif self.anim == 'wipe':
-            w = im.shape[1]; cw = max(1, int(w * ease(p)))
-            blend(img, im[:, :cw], x, y, 1.0 if p > 0 else 0); return
+            w = im.shape[1]; e = ease(p); cw = int(w * e)
+            if cw >= w: blend(img, im, x, y); return
+            part = im[:, :cw + 1].copy()
+            if cw >= 1: part[:, -1, 3] = (part[:, -1, 3].astype(np.float32) * (w * e - cw)).astype(np.uint8)   # borde suave subpíxel
+            blend(img, part, x, y, 1.0 if p > 0 else 0); return
         blend(img, im, x, y, a)
 
 class Fn:
@@ -274,13 +341,13 @@ VIG = np.clip(1 - 0.40 * np.clip(_d - 0.45, 0, None) ** 1.6, 0, 1).astype(np.flo
 VIG3 = cv2.merge([VIG, VIG, VIG])
 _rg = np.random.default_rng(1)
 GRAIN = []
-for _ in range(4):
-    g = _rg.normal(0, 3.2, (H, W)).astype(np.float32)
+for _ in range(8):
+    g = _rg.normal(0, 2.2, (H, W)).astype(np.float32)
     g = cv2.merge([g, g, g])
     GRAIN.append((np.clip(g, 0, None).astype(np.uint8), np.clip(-g, 0, None).astype(np.uint8)))
 def post(fr, i):
     fr = cv2.multiply(fr.astype(np.float32), VIG3).astype(np.uint8)
-    gp, gn = GRAIN[i % 4]
+    gp, gn = GRAIN[i % 8]
     fr = cv2.add(fr, gp); fr = cv2.subtract(fr, gn)
     return fr
 
@@ -292,7 +359,7 @@ class Shot:
         dur = self.t1 - self.t0
         world = self.plate.copy()
         for L in self.layers: L.draw(world, lt, dur)
-        z0, z1, c0, c1 = cam or self.cam; p = ease(lt / max(dur, .01)) if camp is None else ease(camp)
+        z0, z1, c0, c1 = cam or self.cam; p = ease(lt / max(dur, .01)) if camp is None else camp
         z = lerp(z0, z1, p); cx = lerp(c0[0], c1[0], p) * world.shape[1]; cy = lerp(c0[1], c1[1], p) * world.shape[0]
         sw = world.shape[1] / z; sh = sw * 9 / 16
         if sh > world.shape[0] / z: sh = world.shape[0] / z; sw = sh * 16 / 9
@@ -307,15 +374,20 @@ class Shot:
         return post(fr, fi)
 
 class SubShot:
-    def __init__(self, parent, t0, t1, cam):
-        self.parent, self.t0, self.t1, self.cam = parent, t0, t1, cam
+    """Tramo de un plano largo. Los tramos 'abiertos' continúan el movimiento de cámara del plano completo
+    (sin reinicios ni saltos); los acercamientos (punch-in) se mueven a velocidad constante."""
+    def __init__(self, parent, t0, t1, cam, cont=False):
+        self.parent, self.t0, self.t1, self.cam, self.cont = parent, t0, t1, cam, cont
         self.name = parent.name; self.sfx = []; self.flash = False
     def frame(self, lt, fi):
         off = self.t0 - self.parent.t0
+        if self.cont:
+            full = self.parent.t1_full - self.parent.t0
+            return self.parent.frame(lt + off, fi, cam=self.parent.cam, camp=ease((lt + off) / full), flash=self.flash)
         return self.parent.frame(lt + off, fi, cam=self.cam, camp=lt / max(.01, self.t1 - self.t0), flash=False)
 
-PUNCH = [(1.22, 1.28, (.42, .52), (.44, .52)), (1.28, 1.22, (.58, .5), (.56, .5)), (1.15, 1.2, (.5, .42), (.5, .45)),
-         (1.3, 1.36, (.5, .55), (.5, .55)), (1.18, 1.12, (.38, .5), (.42, .5)), (1.25, 1.3, (.62, .45), (.6, .47))]
+PUNCH = [(1.22, 1.27, (.42, .52), (.44, .52)), (1.27, 1.22, (.58, .5), (.56, .5)), (1.16, 1.2, (.5, .42), (.5, .45)),
+         (1.3, 1.34, (.5, .55), (.5, .55)), (1.2, 1.15, (.38, .5), (.41, .5)), (1.25, 1.29, (.62, .45), (.6, .47))]
 def split_long(shots, maxd=4.6, target=3.5):
     out = []; k = 0
     for s in shots:
@@ -326,11 +398,11 @@ def split_long(shots, maxd=4.6, target=3.5):
         s.t1_full = s.t1
         for i in range(n):
             a, b = s.t0 + i * step, s.t0 + (i + 1) * step
-            if i == 0:
-                first = SubShot(s, a, b, s.cam); first.flash = s.flash; first.frame = (lambda ss=s, A=a, B=b: (lambda lt, fi: ss.frame(lt, fi, camp=lt / (B - A) * 0.6)))()
-                out.append(first)
+            if i % 2 == 0:
+                sub = SubShot(s, a, b, s.cam, cont=True); sub.flash = s.flash and i == 0
             else:
-                out.append(SubShot(s, a, b, PUNCH[k % len(PUNCH)] if i % 2 == 1 else s.cam)); k += 1
+                sub = SubShot(s, a, b, PUNCH[k % len(PUNCH)]); k += 1
+            out.append(sub)
     return out
 
 def encode(shots, out, fps=FPS, t_start=None, t_end=None, crf=21):

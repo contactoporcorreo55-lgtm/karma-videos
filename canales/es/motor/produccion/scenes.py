@@ -89,10 +89,10 @@ def closeup(t0, t1, bg='counter', expr='focus', shirt=GREEN, neural=False, hud=N
     def f(img, lt, dur):
         bl = (lt % 2.7) < 0.12
         g = min(1.0, max(0, (lt - 0.2) / 1.4)) if neural else 0
-        gi = int(g * 12)
-        key = (bl, gi, round(look * min(1, lt / 1.0), 1))
+        gi = int(g * 36)
+        key = (bl, gi, round(look * ease(min(1, lt / 1.0)) * 40) / 40)
         if key not in cache:
-            body = bust(960, 600, 290, shirt, expr, blink=bl, look=key[2]) + (neural_svg(neu, gi / 12, 3.2, 6) if neural and gi else '')
+            body = bust(960, 600, 290, shirt, expr, blink=bl, look=key[2]) + (neural_svg(neu, gi / 36, 3.2, 6) if neural and gi else '')
             cache[key] = svg_layer(body)
         t = cache[key]; bob = 4 * math.sin(lt * 2)
         blend(img, t['img'], t['x'], t['y'] + bob)
@@ -105,14 +105,15 @@ def closeup(t0, t1, bg='counter', expr='focus', shirt=GREEN, neural=False, hud=N
 def paper(t0, t1, kicker, title, items=(), flash=True, name=''):
     body = (f'<text x="960" y="250" text-anchor="middle" font-family="YLT Display" font-size="96" fill="#141414">{kicker}</text>')
     plate = plate_tex('papel')
-    lays = [L(body, 0.1, 'stamp', .3),
+    lays = [L(body, 0.1, 'focus', .6),
             L(f'<text x="960" y="380" text-anchor="middle" font-family="YLT Display" font-size="110" fill="#c4142a">{title}</text>', .55, 'up', .4)]
     for s, ti in items: lays.append(L(s, ti, 'pop'))
     return Shot(t0, t1, plate, lays, cam=(1.0, 1.07, (.5, .48), (.5, .5)), flash=flash, name=name)
 
 def film(t0, t1, big, sub='', tl='', tr='', flash=True, name=''):
     plate = plate_tex('filme')
-    lays = [_rollnum(big, 960, 650, 400 if len(big) <= 8 else 300, '#fff1e0', .15)]
+    import mg as _mg
+    lays = [_mg.Rays(960, 560, t_in=.1, amt=.22, col=(120, 150, 255), r=900), _rollnum(big, 960, 650, 400 if len(big) <= 8 else 300, '#fff1e0', .15)]
     if sub: lays.append(L(f'<text x="960" y="800" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="44" letter-spacing="10" fill="#e3c6bf">{sub}</text>', .6, 'up'))
     if tl: lays.append(L(f'<text x="150" y="140" font-family="Barlow Condensed" font-weight="700" font-size="34" letter-spacing="3" fill="#fff1e0">▶ {tl}</text>', 0, 'fade'))
     if tr: lays.append(L(f'<text x="1770" y="140" text-anchor="end" font-family="Barlow Condensed" font-weight="700" font-size="34" letter-spacing="3" fill="#fff1e0">{tr}</text>', 0, 'fade'))
@@ -120,7 +121,8 @@ def film(t0, t1, big, sub='', tl='', tr='', flash=True, name=''):
         if int(lt * 30) % 37 < 2:
             y = int((lt * 977) % 1100); img[y:y + 6] = np.roll(img[y:y + 6], 30, axis=1)
     lays.append(Fn(glitch))
-    return Shot(t0, t1, plate, lays, cam=(1.0, 1.05, (.5, .5), (.5, .5)), flash=flash, name=name)
+    sh = Shot(t0, t1, plate, lays, cam=(1.0, 1.05, (.5, .5), (.5, .5)), flash=flash, name=name)
+    ex = Fn(lambda fr, lt, d: _mg.exit_blur(fr, lt, d), world=False); ex.exitb = True; sh.screen.append(ex); return sh
 
 ICONS = {
     'bar': '<path d="M54 20 H190 q8 22 26 18 q14 20 24 26 V256 q0 14 -14 14 H54 q-14 0 -14 -14 V34 q0 -14 14 -14 z"/><path d="M40 70h200M40 120h200M40 170h200M40 220h200M106 20v250M174 20v250"/>',
@@ -137,7 +139,7 @@ ICONS = {
 def neon(t0, t1, icon, l1, l2, col2=MENTA, flash=False, name=''):
     plate = plate_tex('mapa', dark=.6)
     ic = f'<g transform="translate(260,250) scale(2)" fill="none" stroke="#ff3448" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">{ICONS[icon]}</g>'
-    lays = [L(ic, .05, 'wipe', .7),
+    lays = [__import__('mg').Rays(540, 530, t_in=.1, amt=.3, r=650), L(ic, .05, 'wipe', .7),
             L(f'<text x="900" y="430" font-family="YLT Display" font-size="{min(104, int(960/(max(1,len(l1))*0.47)))}" fill="#fff1e0">{l1}</text>', .35, 'up', .4),
             L(f'<text x="900" y="580" font-family="YLT Display" font-size="{min(104, int(960/(max(1,len(l2))*0.47)))}" fill="{col2}">{l2}</text>', .9, 'up', .4)]
     return Shot(t0, t1, plate, lays, cam=(1.0, 1.06, (.5, .5), (.52, .5)), flash=flash, name=name)
@@ -146,25 +148,31 @@ def _rollnum(big, x, ybase, size, col, t_in, dur=.9):
     """Número grande que cuenta desde 0 (motion graphics) y luego queda fijo; texto sin cifra entra con golpe."""
     import mg as _mg
     has = bool(_mg.NUM_RE.match(big)) and not re.search(r'\d{2}/\d{2}', big) and not big.startswith('AÑOS')
+    kw = dict(glow=4, glowcol='#6a0a16' if col != '#fff1e0' else '#ff3448')
     def f(img, lt, d):
         if lt < t_in: return
         p = min(1.0, (lt - t_in) / dur)
-        txt = _mg.roll_text(big, p) if has else big
-        t = text_tile(txt, 'anton', int(size * 1.1), col, 2, glow=4, glowcol='#6a0a16' if col != '#fff1e0' else '#ff3448')
-        s = 1.0 if has else (1.35 - .35 * ease(min(1, (lt - t_in) / .3)))
-        if abs(s - 1) > .01: t = cv2.resize(t, None, fx=s, fy=s)
         a = ease(min(1, (lt - t_in) / .15))
-        blend(img, t, x * 1.1 - t.shape[1] / 2, ybase * 1.1 - t.shape[0] * .82, a)
-    return Fn(f)
+        if has:
+            t, dx, dy, wc, hc = roll_tile(_mg.roll_text(big, p), big, 'anton', int(size * 1.1), col, 2, **kw)
+            X, Y = x * 1.1 - wc / 2, ybase * 1.1 - hc * .82
+            blend(img, t, X + dx, Y + dy, a)
+        else:
+            t = text_tile(big, 'anton', int(size * 1.1), col, 2, **kw)
+            s = 1.35 - .35 * ease(min(1, (lt - t_in) / .3))
+            blend(img, t, x * 1.1 - t.shape[1] * s / 2, ybase * 1.1 - t.shape[0] * .82 - t.shape[0] * (s - 1) / 2, a, s)
+    fn = Fn(f); fn.roll = (t_in, dur, has); return fn
 
 def datacard(t0, t1, kicker, big, label, source, bigcol=CORAL, flash=False, name=''):
     plate = plate_tex('mapa')
     panel = (f'<rect x="560" y="210" width="800" height="640" rx="26" fill="#14070acc" stroke="#ff3448" stroke-width="3" filter="url(#glow)"/>')
     lays = [L(panel, 0, 'fade', .3),
             L(f'<g><rect x="{960-len(kicker)*11-30}" y="250" width="{len(kicker)*22+60}" height="56" rx="14" fill="#1c080c" stroke="#ff3448" stroke-width="3"/><text x="960" y="289" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="26" letter-spacing="3" fill="#fff1e0">{kicker}</text></g>', .1, 'pop'),
+            __import__('mg').Rays(960, 500, t_in=.3, amt=.32, r=700),
             _rollnum(big, 960, 560, 220 if len(big) <= 6 else 160, bigcol, .35),
-            L(f'<text x="960" y="650" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="38" letter-spacing="2" fill="#fff1e0">{label}</text>', .7, 'up'),
-            L(f'<g><rect x="660" y="700" width="600" height="80" rx="14" fill="#3c0a12aa" stroke="#ff3448" stroke-width="3"/><text x="960" y="752" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="26" letter-spacing="1" fill="#ffd9dc">{source}</text></g>', 1.0, 'up')]
+            __import__('mg').HandCircle(960, 500, min(380, 60 + len(big) * 42), 120, t_in=1.45, seed=len(big)),
+            L(f'<text x="960" y="650" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="{min(38, int((730 / max(1, len(label)) - 2) / .6))}" letter-spacing="2" fill="#fff1e0">{label}</text>', .7, 'up'),
+            L(f'<g><rect x="{960-max(300,len(source)*8.6+34)}" y="700" width="{2*max(300,len(source)*8.6+34)}" height="80" rx="14" fill="#3c0a12aa" stroke="#ff3448" stroke-width="3"/><text x="960" y="752" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="26" letter-spacing="1" fill="#ffd9dc">{source}</text></g>', 1.0, 'up')]
     return Shot(t0, t1, plate, lays, cam=(1.0, 1.05, (.5, .5), (.5, .5)), flash=flash, name=name)
 
 def bars(t0, t1, title, data, source='', unit='', flash=False, name='', grow=1.2):
@@ -190,7 +198,10 @@ def bars(t0, t1, title, data, source='', unit='', flash=False, name='', grow=1.2
             cv2.fillPoly(img, [np.int32([[x, yb - hh], [x + d, yb - hh - d * .6], [x + w + d, yb - hh - d * .6], [x + w, yb - hh]])], top, lineType=cv2.LINE_AA)
             k = (lab, 'l'); kv = (vtxt, 'v')
             if k not in tiles: tiles[k] = text_tile(lab, 'sgb', 36, '#ffcb2e')
-            if kv not in tiles: tiles[kv] = text_tile(vtxt, 'anton', 70, '#fff1e0')
+            if kv not in tiles:
+                sz = 70
+                while sz > 30 and text_tile(vtxt, 'anton', sz, '#fff1e0').shape[1] > gap * 1.1 * .88: sz -= 4
+                tiles[kv] = text_tile(vtxt, 'anton', sz, '#fff1e0')
             lt_, vt_ = tiles[k], tiles[kv]
             blend(img, lt_, x + w / 2 - lt_.shape[1] / 2, yb + 18)
             if p > .6: blend(img, vt_, x + w / 2 - vt_.shape[1] / 2 + d / 2, yb - hh - d - vt_.shape[0] - 6, ease((p - .6) / .4))
@@ -231,15 +242,17 @@ def stage_cards(t0, t1, left, right, title='', kicker='', flash=False, name='', 
     plate = bgplate('stage')
     def card(x, d, ti):
         lab, big, small, c = d; bc = '#1CB5A6' if c == 'g' else '#ff3448'
+        fb = min(118, int(410 / (max(1, len(big)) * .47))); fs = min(24, int((420 / max(1, len(small)) - 2) / .6)); fl = min(28, int((420 / max(1, len(lab)) - 3) / .6))
         fill = '#06231fcc' if c == 'g' else '#2a0c10cc'
         return L(f'<g><rect x="{x}" y="300" width="460" height="330" rx="22" fill="{fill}" stroke="{bc}" stroke-width="3" filter="url(#glow2)"/>'
-                 f'<text x="{x+230}" y="370" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="28" letter-spacing="3" fill="{bc}">{lab}</text>'
-                 f'<text x="{x+230}" y="510" text-anchor="middle" font-family="YLT Display" font-size="118" fill="#fff1e0">{big}</text>'
-                 f'<text x="{x+230}" y="580" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="24" letter-spacing="2" fill="#e3c6bf">{small}</text></g>', ti, 'pop')
+                 f'<text x="{x+230}" y="370" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="{fl}" letter-spacing="3" fill="{bc}">{lab}</text>'
+                 f'<text x="{x+230}" y="{470 + fb * .34:.0f}" text-anchor="middle" font-family="YLT Display" font-size="{fb}" fill="#fff1e0">{big}</text>'
+                 f'<text x="{x+230}" y="580" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="{fs}" letter-spacing="2" fill="#e3c6bf">{small}</text></g>', ti, 'pop')
     lays = []
-    if title: lays.append(L(f'<text x="960" y="170" text-anchor="middle" font-family="YLT Display" font-size="92" fill="#fff1e0" filter="url(#glow2)">{title}</text>', 0, 'stamp'))
+    if title: lays.append(L(f'<text x="960" y="170" text-anchor="middle" font-family="YLT Display" font-size="92" fill="#fff1e0" filter="url(#glow2)">{title}</text>', 0, 'focus', .6))
     if kicker: lays.append(L(f'<text x="960" y="240" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="26" letter-spacing="6" fill="#e3c6bf">{kicker}</text>', .3, 'fade'))
-    lays += [card(150, left, .4), card(1310, right, 1.0)]
+    import mg as _mg
+    lays += [card(150, left, .4), card(1310, right, 1.0), _mg.HandCircle(1540, 465, 290, 205, t_in=1.7, seed=int(t0))]
     if mascot is not False:
         lays.append(Stander(960, 960, 1.6, GREEN, face=mascot or 'sly', arm='down'))
     sh = Shot(t0, t1, plate, lays, cam=(1.0, 1.04, (.5, .5), (.5, .5)), flash=flash, name=name)
@@ -247,7 +260,9 @@ def stage_cards(t0, t1, left, right, title='', kicker='', flash=False, name='', 
     return sh
 
 def title_card(t0, t1, text, bg='street_plain', flash=False, name=''):
-    return Shot(t0, t1, bgplate(bg, blur=20), [], cam=(1.04, 1.0, (.5, .5), (.5, .5)), hud={'title': (text, 0.05)}, flash=flash, name=name)
+    import mg as _mg
+    sh = Shot(t0, t1, bgplate(bg, blur=20), [], cam=(1.04, 1.0, (.5, .5), (.5, .5)), hud={'title': (text, 0.05)}, flash=flash, name=name)
+    ex = Fn(lambda fr, lt, d: _mg.exit_blur(fr, lt, d), world=False); ex.exitb = True; sh.screen.append(ex); return sh
 
 def real_slot(t0, t1, num, fname, desc, overlay=None, name=''):
     """Marcador do material do editor + overlay de texto (que também sai como MOV com alfa)."""
@@ -269,9 +284,9 @@ def real_slot(t0, t1, num, fname, desc, overlay=None, name=''):
     return sh
 
 # ------------------------------------------------------------------ overlays (screen space) para material real
-def ov_text(txt, y=540, size=190, col='#fff1e0', t_in=.1, anim='stamp', font_='anton', glow=0, shadow=14):
+def ov_text(txt, y=540, size=190, col='#fff1e0', t_in=.1, anim='focus', font_='anton', glow=0, shadow=14):
     t = text_tile(txt, font_, size, col, 2, glow=glow, shadow=shadow)
-    return Layer({'img': t, 'x': 960 - t.shape[1] / 2, 'y': y - t.shape[0] / 2}, t_in, anim, .35, world=False)
+    return Layer({'img': t, 'x': 960 - t.shape[1] / 2, 'y': y - t.shape[0] / 2}, t_in, anim, .55 if anim.startswith('focus') else .35, world=False)
 def ov_sticker(txt, x, y, bg=LIMA, col='#141414', t_in=.6, rot=-6, size=58):
     t = text_tile(txt, 'pm', size, col)
     h, w = t.shape[:2]; pad = 22
@@ -355,7 +370,7 @@ def board(t0, t1, bg='papel', title='', kicker='', slots=(), texts=(), stickers=
     else: plate = bgplate(bg)
     ink = '#141414' if bg == 'papel' else '#fff1e0'
     lays = []
-    if title: lays.append(L(f'<text x="960" y="{170 if kicker else 190}" text-anchor="middle" font-family="YLT Display" font-size="96" fill="{ink}">{title}</text>', .05, 'stamp', .3))
+    if title: lays.append(L(f'<text x="960" y="{170 if kicker else 190}" text-anchor="middle" font-family="YLT Display" font-size="96" fill="{ink}">{title}</text>', .05, 'focus', .6))
     if kicker: lays.append(L(f'<text x="960" y="245" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="30" letter-spacing="6" fill="{"#c4142a" if bg=="papel" else "#ffb3ba"}">{kicker}</text>', .3, 'fade'))
     for (x, y, w, h, fname, ti) in slots:
         sh = ('rgba(0,0,0,.25)')
@@ -405,9 +420,10 @@ def usmap(t0, t1, hi=(), pins=(), dots=0, dots_col='#ff3448', flash=False, name=
             for (x, y) in pts[:n]: cv2.circle(img, (int(x * 1.1), int(y * 1.1)), 5, c, -1, cv2.LINE_AA)
         lays.append(Fn(f))
     P_ = MAPS['us_pins']
-    for k, lab, col in pins:
+    for i, (k, lab, col) in enumerate(pins):
         x, y = P_[k] if isinstance(k, str) else k
-        lays.append(_pin(x, y, lab, col))
+        lays.append(_pin(x, y, lab, col, t=.6 + .5 * i, dx=120 if i % 2 == 0 else -120, dy=-120 if i % 2 == 0 else 120))
+        import mg as _mg; lays.append(_mg.PinPulse(x, y, .6 + .5 * i))
     return Shot(t0, t1, plate, lays, cam=cam_ or (1.0, 1.1, (.5, .5), (.52, .52)), flash=flash, name=name, hud=hud)
 
 def chinamap(t0, t1, label='CHINA', dots=0, flash=False, name='', hud=None):
@@ -434,12 +450,13 @@ def mexmap(t0, t1, pins=(), flash=False, name='', hud=None):
     lays = [L(nb, 0, 'fade'), L(f'<path d="{MAPS["mexico"]}" fill="#3a0f18" stroke="#ff3448" stroke-width="4" filter="url(#glow2)"/>', .1, 'fade', .5)]
     for k, lab, col in pins:
         x, y = MAPS['mx_pins'][k]; lays.append(_pin(x, y, lab, col, dx=140 if x < 1100 else -140))
+        import mg as _mg; lays.append(_mg.PinPulse(x, y))
     return Shot(t0, t1, plate, lays, cam=(1.0, 1.15, (.5, .5), (.5, .45)), flash=flash, name=name, hud=hud)
 
 def prmap(t0, t1, flash=False, name='', hud=None, closed=True):
     plate = plate_tex('mapa', dark=.6)
     lays = [L(f'<path d="{MAPS["puertorico"]}" fill="#3a0f18" stroke="#ff3448" stroke-width="5" filter="url(#glow2)"/>', 0, 'fade', .5),
-            L('<text x="960" y="250" text-anchor="middle" font-family="YLT Display" font-size="110" fill="#fff1e0">PUERTO RICO</text>', .2, 'stamp')]
+            L('<text x="960" y="250" text-anchor="middle" font-family="YLT Display" font-size="110" fill="#fff1e0">PUERTO RICO</text>', .2, 'focus', .6)]
     if closed:
         lays.append(L('<g transform="rotate(-8 960 860)"><rect x="680" y="800" width="560" height="120" fill="#ff3448"/><text x="960" y="885" text-anchor="middle" font-family="YLT Display" font-size="86" fill="#fff1e0">CERRADO</text></g>', .9, 'stamp'))
     return Shot(t0, t1, plate, lays, cam=(1.0, 1.08, (.5, .5), (.5, .5)), flash=flash, name=name, hud=hud)
@@ -449,18 +466,24 @@ def worldmap(t0, t1, hi=(), pins=(), flash=False, name='', hud=None):
     hs = dict(hi)
     body = ''.join(f'<path d="{c["d"]}" fill="{hs.get(c["n"], "#2a0f14")}" stroke="#4a1622" stroke-width="1"/>' for c in MAPS['world'] if c['d'])
     lays = [L(body, 0, 'fade', .4)]
-    for k, lab, col in pins:
-        x, y = MAPS['world_pins'][k]; lays.append(_pin(x, y, lab, col, dx=100 if x < 1200 else -100, dy=-90, size=40))
+    import mg as _mg
+    pts = []
+    for i, (k, lab, col) in enumerate(pins):
+        x, y = MAPS['world_pins'][k]; pts.append((x, y))
+        lays.append(_pin(x, y, lab, col, t=.5 + .45 * i, dx=100 if x < 1200 else -100, dy=-90, size=40)); lays.append(_mg.PinPulse(x, y, .5 + .45 * i))
+    if len(pts) > 1: lays.append(_mg.Route(pts, t_in=.6 + .45 * len(pts), dur=1.1))
     return Shot(t0, t1, plate, lays, cam=(1.0, 1.06, (.5, .5), (.5, .5)), flash=flash, name=name, hud=hud)
 
 def mascot_scene(t0, t1, title='', kicker='', expr='smug', left=None, right=None, flash=False, name=''):
     """Escenario con la mascota Tocó (flecha) que rebota; tarjetas opcionales."""
     sh = stage_cards(t0, t1, left, right, title, kicker, flash=flash, name=name, mascot=False) if left else Shot(t0, t1, bgplate('stage'), [], cam=(1.0, 1.05, (.5, .5), (.5, .5)), flash=flash, name=name)
     if not left and title:
-        sh.layers.append(L(f'<text x="960" y="200" text-anchor="middle" font-family="YLT Display" font-size="110" fill="#fff1e0" filter="url(#glow2)">{title}</text>', 0, 'stamp'))
+        sh.layers.append(L(f'<text x="960" y="200" text-anchor="middle" font-family="YLT Display" font-size="110" fill="#fff1e0" filter="url(#glow2)">{title}</text>', 0, 'focus', .6))
         if kicker: sh.layers.append(L(f'<text x="960" y="265" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="28" letter-spacing="5" fill="#e3c6bf">{kicker}</text>', .3, 'fade'))
+    import mg as _mg
+    sh.layers.append(_mg.Rays(960, 700, t_in=.15, amt=.3))
     mas = svg_layer(arrow_mascot(860, 760, 1.15, expr))
-    sh.layers.append(Layer(mas, .25, 'pop', .45, drift=(0, 0)))
+    sh.layers.append(Layer(mas, .25, 'popbob', .45, drift=(0, 0)))
     sh.kind = 'mascot'
     return sh
 KIND_ES['mascot'] = 'Escenario con la mascota Tocó'
