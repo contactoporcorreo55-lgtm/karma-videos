@@ -372,7 +372,7 @@ class Shot:
         draw_hud(fr, self.hud, lt)
         if self.flash and flash and lt < 0.2:
             a = 1 - lt / 0.2; cv2.addWeighted(np.full_like(fr, 255), a * .85, fr, 1 - a * .85, 0, dst=fr)
-        return post(fr, fi)
+        return (getattr(self, 'postfn', None) or post)(fr, fi)
 
 class SubShot:
     """Tramo de un plano largo. Los tramos 'abiertos' continúan el movimiento de cámara del plano completo
