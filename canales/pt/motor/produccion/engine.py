@@ -425,6 +425,25 @@ class SubShot:
 PUNCH = [(1.10, 1.14, (.48, .51), (.49, .51)), (1.14, 1.10, (.52, .5), (.51, .5)), (1.08, 1.12, (.5, .47), (.5, .48)),
          (1.12, 1.16, (.5, .52), (.5, .52)), (1.10, 1.06, (.47, .5), (.48, .5)), (1.12, 1.15, (.53, .48), (.52, .49))]
 
+DENSE_UNTIL = 0.0
+def split_long(shots, maxd=4.6, target=3.5):
+    out = []; k = 0
+    for s in shots:
+        d = s.t1 - s.t0
+        md, tg = (3.3, 2.5) if s.t0 < DENSE_UNTIL else (maxd, target)
+        if d <= md or getattr(s, 'real', None) or getattr(s, 'nosplit', False):
+            out.append(s); continue
+        n = int(math.ceil(d / tg)); step = d / n
+        s.t1_full = s.t1; prev = None
+        for i in range(n):
+            a, b = s.t0 + i * step, s.t0 + (i + 1) * step
+            if i == 0:
+                sub = SubShot(s, a, b, s.cam, None, 0.6); sub.flash = s.flash
+            else:
+                sub = SubShot(s, a, b, PUNCH[k % len(PUNCH)] if i % 2 == 1 else s.cam, prev, 1.0); k += 1
+            prev = sub.endstate(); out.append(sub)
+    return out
+
 def encode(shots, out, fps=FPS, t_start=None, t_end=None, crf=21):
     t_start = shots[0].t0 if t_start is None else t_start
     t_end = shots[-1].t1 if t_end is None else t_end
