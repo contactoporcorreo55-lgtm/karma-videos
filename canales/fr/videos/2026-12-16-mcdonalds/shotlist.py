@@ -83,6 +83,7 @@ def RM(num, fname, desc, buscar, ref, prio='imprescindible', ov=lambda: []):
 # ---------- piezas reutilizables
 def T(txt, y=540, size=200, col='#ffffff', t_in=.1, anim='stamp', glow=0):
     # texto cinético palabra por palabra (motion graphics) sobre las tomas del editor
+    import re as _r; txt = _r.sub(r'(\d) (\d)', '\\1\u00a0\\2', txt)
     n = len(txt.split(' '))
     return KText(txt, y, size, col, t_in, .08, glow=glow, shadow=14, hl=((n - 1,) if (n > 1 and col == '#ffffff') else ()), style='pop' if n == 1 else 'up')
 def add(f, *layers):
@@ -150,7 +151,7 @@ US14 = ['Colorado', 'Montana', 'Nebraska', 'Utah', 'Wyoming', 'Idaho', 'Iowa', '
 
 SHOTS = [
 # ================= GANCHO (0:00–~1:30) — apertura: mapa del mundo que se enciende
-("Quatre novembre deux mille vingt-six", add(lambda a, b: worldmap(a, b, hl=[('840', '#4f7dff', .4, 'ÉTATS-UNIS · Nº 1', 'usa', (-160, -170)), ('250', '#ff3d7f', 1.2, 'FRANCE · Nº 2', 'france', (40, -170))], label='', flash=True), lambda: KText('4 NOVEMBRE 2026', 150, 150, '#ffffff', .1, .12, hl=(2,), underline=True, glow=4), lambda: TagIn('RÉSULTATS McDONALD\'S'), lambda: Burst(*MAPS['world_pts']['france'], FRAMB, 1.2, 140), lambda: Burst(*MAPS['world_pts']['usa'], AZUL, .4, 140), lambda: Particles(30, 'dot', HIELO))),
+("Quatre novembre deux mille vingt-six", add(lambda a, b: worldmap(a, b, hl=[('840', '#4f7dff', .4, 'ÉTATS-UNIS · Nº 1', 'usa', (-160, -170)), ('250', '#ff3d7f', 1.2, 'FRANCE · Nº 2', 'france', (40, -170))], label='', flash=True), lambda: KText('4 NOVEMBRE 2026', 960, 150, '#ffffff', .1, .12, hl=(2,), underline=True, glow=4), lambda: TagIn('RÉSULTATS McDONALD\'S'), lambda: Burst(*MAPS['world_pts']['france'], FRAMB, 1.2, 140), lambda: Burst(*MAPS['world_pts']['usa'], AZUL, .4, 140), lambda: Particles(30, 'dot', HIELO))),
 ("Dans la liste des pays qui reculent", RM('01', '01_mcdo_facade_nuit.mp4', 'Fachada de un McDonald\'s en Francia de noche, letrero encendido, gente pasando. Toma lenta o paneo.', 'McDonald\'s façade nuit France, restaurant McDo enseigne lumineuse', 'Grabar uno mismo / Pexels-Pixabay (licencia libre) / kit de prensa McDonald\'s France', ov=lambda: [T('▼ RECUL', 520, 230, FRAMB, glow=8), ST('2ᵉ FOIS D\'AFFILÉE', 1480, 260, bg=FRAMB, col='#ffffff')])),
 ("La France. Son deuxième marché", add(lambda a, b: frmap(a, b, pins=[('paris', 'PARIS', '#ff3d7f', .3)], zoom=(1.0, 1.15)), lambda: KText('SON 2ᵉ MARCHÉ AU MONDE', 170, 120, '#ffffff', .15, .1, hl=(1,), box=True), lambda: Burst(*MAPS['fr_cities']['paris'], FRAMB, .4, 120))),
 ("Le pire, c'est que six mois plus tôt", add(walk('street_price', 260, 760), lambda: TagIn('SIX MOIS PLUS TÔT · MAI 2026', .1, FRAMB), lambda: Particles(16, '€', LIMON, .3, speed=90, size=44), lambda: KText('IL BAISSE SES PRIX', 230, 110, '#ffffff', .6, .1, hl=(3,), box=True))),

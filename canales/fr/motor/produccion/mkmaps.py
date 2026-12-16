@@ -31,8 +31,15 @@ def path(polys, P, clip=None):
     for poly in polys:
         for r in poly:
             if clip and not any(clip[0] <= lo <= clip[2] and clip[1] <= la <= clip[3] for lo, la in r): continue
-            pts = [P(lo, la) for lo, la in r]
-            d += 'M' + 'L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + 'Z'
+            # cortar el anillo donde cruza el antimeridiano (evita líneas horizontales de lado a lado)
+            segs = [[r[0]]]
+            for a_, b_ in zip(r, r[1:]):
+                if abs(b_[0] - a_[0]) > 180: segs.append([])
+                segs[-1].append(b_)
+            for sg in segs:
+                if len(sg) < 2: continue
+                pts = [P(lo, la) for lo, la in sg]
+                d += 'M' + 'L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + ('Z' if len(segs) == 1 else '')
     return d
 W = json.load(open('world-atlas-2.0.2/package/countries-50m.json'))
 C = decode(W, 'countries')
