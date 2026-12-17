@@ -45,3 +45,17 @@ Antes de construir cada video, leer las últimas 5 fichas. Ningún punto se repi
   - línea de restaurantes;
   - mapas de EE. UU., China, México, Puerto Rico y el mundo;
   - pizarra de película con número gigante.
+
+## 2026-12-18 · McDonald's (18:44)
+Ficha de variación (distinta a KFC):
+1. Apertura: escena 2D en plena acción (director frente a inversionistas, burbuja "no espero más clientes") — KFC abrió con mapa.
+2. Proporción: ~38.5 % real (117 tomas, siempre a pantalla completa) / ~61.5 % animación — KFC 34 %.
+3. Bloques: gancho denso 0:00–0:45 (cambio cada 1.5–2 s) → precios → la promesa 1948 → el dueño (bienes raíces) → el ticket → dejó de ir → E. coli → 2025 → 2026 → la computadora → México → cierre.
+4. Comentarios en 7:01 (37 %) — KFC 8:43 (47 %). Suscríbete en 2:35, 10:03 y 18:36 — KFC 3:54, 11:53, 18:20.
+5. Capítulos: 1948 en película, el dueño en papel, el ticket en título, la computadora en título oscuro, México en mapa.
+6. Transiciones: orden zoom → glitch → barrido → humo (KFC: barrido → humo → zoom → glitch).
+7. Música: pulso oscuro en fa menor, 96 bpm (KFC: re menor, 88 bpm).
+8. Gráficas: ticket que se imprime (nuevo, protagonista), dona 95 % y 2/3, círculo vicioso, barras de inflación y satisfacción, líneas de acciones/tráfico, mapas EE. UU./México/Latinoamérica.
+9. Motion graphic protagonista: ticket impreso + círculo a mano (KFC: rayos + transiciones).
+Novedades v2 (pedido del usuario y del editor): escenas llenas con biblioteca de 53 íconos tipo sticker (iconos.py) + íconos automáticos por palabra clave; sin recuadros para rellenar; textos de las tomas reales en UN solo archivo con alfa (webm VP9 + respaldo .mov en 5 partes).
+Narración: se recortaron 4 fallas de la voz (0:23, 0:31, 0:45, 12:19 aprox. del audio original).

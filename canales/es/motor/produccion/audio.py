@@ -104,7 +104,15 @@ for s in subs:
         continue
     t0 = s.t0
     if getattr(s, 'real', None):
-        add(max(0, t0 - .2), whoosh(.4, 300, 3500, .12)); continue
+        add(max(0, t0 - .2), whoosh(.4, 300, 3500, .12))
+        for L in s.screen:
+            if isinstance(L, Layer) and L.tile is not None:
+                if L.anim in ('focus', 'focusn'): add(t0 + L.t_in, shimmer(.09))
+                elif L.anim in ('pop', 'popbob'): add(t0 + L.t_in, pop(rng.choice([660, 740, 880]), .09))
+        continue
+    if getattr(s, 'kind', '') == 'ticket':
+        n_ = sum(1 for _ in range(6))
+        for q in range(int(18 * 1.2)): add(t0 + .2 + q * .055, tick(.05, 1800 + (q % 3) * 400))
     if getattr(s, 'flash', False): add(max(0, t0 - .3), whoosh(.55, 200, 3000, .3)); add(t0, impact(.4))
     for L in list(s.layers) + list(s.screen):
         tr = getattr(L, 'trans', None)
@@ -131,7 +139,8 @@ for s in subs:
         elif isinstance(L, Layer) and L.tile is not None:
             t = t0 + L.t_in; px = (L.tile['x'] / (2112 if L.world else 1920)) * 2 - 1
             if L.anim == 'stamp': add(t + .08, impact(.32)); add(t + .08, pop(180, .2, px))
-            elif L.anim in ('pop', 'popbob'): add(t, pop(rng.choice([587, 659, 784, 880]), .13, px * .7))
+            elif L.anim == 'pop': add(t, pop(rng.choice([587, 659, 784, 880]), .12, px * .7))
+            elif L.anim == 'popbob': add(t, pop(rng.choice([784, 880, 988, 1046]), .075, px * .7))
             elif L.anim == 'focus': add(t, shimmer(.12))
             elif L.anim == 'wipe': add(t, whoosh(.5, 1500, 7000, .08, -.5, .5))
             elif L.anim == 'up': add(t, whoosh(.22, 2000, 8000, .035, px, px))
@@ -147,9 +156,9 @@ for s in subs:
 add(DUR - 3.2, sting(.42))
 
 # ---------------- música: pulso oscuro 88 bpm, re menor (Dm - Bb - Gm - A) ----------------
-bpm = 88; beat = 60 / bpm; bar = beat * 4
+bpm = 96; beat = 60 / bpm; bar = beat * 4
 N = len(trk); tt = np.arange(N) / SR
-roots = [73.42, 58.27, 49.0, 55.0]; chords = [(293.7, 349.2, 440), (233.1, 293.7, 349.2), (196, 233.1, 293.7), (220, 277.2, 329.6)]
+roots = [87.31, 69.30, 58.27, 65.41]; chords = [(349.2, 415.3, 523.3), (277.2, 349.2, 415.3), (233.1, 277.2, 349.2), (261.6, 329.6, 392.0)]
 mus = np.zeros((N, 2), np.float32)
 nb = int(np.ceil(DUR / bar)) + 1
 for b in range(nb):

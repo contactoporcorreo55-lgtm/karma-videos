@@ -126,7 +126,10 @@ def arrow_mascot(x, y, s=1, expr='smug'):
     pts = [(-260, -70), (-180, -20), (-120, -60), (-40, 10), (20, -30), (90, 40)]
     d = 'M' + ' L'.join(f'{px},{py}' for px, py in pts)
     eyes = {'smug': '<path d="M105,52 l16,-4 M134,46 l14,2" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="114" cy="64" r="7" fill="#fff"/><circle cx="142" cy="60" r="7" fill="#fff"/><path d="M112,88 Q128,98 146,84" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>',
-            'shock': '<circle cx="114" cy="62" r="9" fill="#fff"/><circle cx="144" cy="58" r="9" fill="#fff"/><ellipse cx="130" cy="90" rx="8" ry="11" fill="#fff"/>'}[expr]
+            'shock': '<circle cx="114" cy="62" r="9" fill="#fff"/><circle cx="144" cy="58" r="9" fill="#fff"/><ellipse cx="130" cy="90" rx="8" ry="11" fill="#fff"/>',
+            'angry': '<path d="M102,46 l20,10 M150,44 l-18,10" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="116" cy="64" r="7" fill="#fff"/><circle cx="140" cy="62" r="7" fill="#fff"/><path d="M114,92 Q130,82 146,92" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>',
+            'sly': '<path d="M104,58 h20 M134,54 h18" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M112,86 Q132,96 150,80" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>',
+            'neutral': '<circle cx="116" cy="62" r="7" fill="#fff"/><circle cx="142" cy="60" r="7" fill="#fff"/><path d="M116,90 H146" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'}.get(expr) or ''
     return (f'<g transform="translate({x},{y}) scale({s})" filter="url(#glow)">'
             f'<path d="{d}" stroke="#2a0008" stroke-width="56" fill="none" stroke-linejoin="miter" stroke-linecap="round"/>'
             f'<path d="{d}" stroke="{ROJO}" stroke-width="42" fill="none" stroke-linejoin="miter" stroke-linecap="round"/>'

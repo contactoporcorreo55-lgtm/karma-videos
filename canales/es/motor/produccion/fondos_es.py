@@ -2,8 +2,14 @@
 from engine import *
 R2 = random.Random(31)
 
+STORE_SIGN = 'POLLO FRITO'; PRODUCT = 'bucket'
+def burger_svg(x, y, s=1, op=1):
+    return (f'<g transform="translate({x},{y}) scale({s})" opacity="{op}"><path d="M-70,-60 Q-70,-130 0,-130 Q70,-130 70,-60Z" fill="#E9A23B" stroke="#141414" stroke-width="5"/>'
+            '<path d="M-74,-56 H74 L70,-42 H-70Z" fill="#5BC44F"/><path d="M-72,-42 H72 L66,-30 H-66Z" fill="#FFC21A"/><rect x="-72" y="-32" width="144" height="22" rx="10" fill="#6B3420"/>'
+            '<path d="M-70,-8 H70 Q70,0 56,0 H-56 Q-70,0 -70,-8Z" fill="#E9A23B" stroke="#141414" stroke-width="5"/></g>')
 def bucket(x, y, s=1, op=1):
     """Cubeta de pollo genérica (rayas rojas y blancas, sin logo)."""
+    if PRODUCT == 'burger': return burger_svg(x, y, s, op)
     o = f'<g transform="translate({x},{y}) scale({s})" opacity="{op}"><path d="M-60,-120 L60,-120 L45,0 L-45,0Z" fill="#fff1e0"/>'
     for i in range(5):
         xa = -60 + i * 24; xb = -45 + i * 18
@@ -44,7 +50,7 @@ def bg_street(store=True, rent=False, bucket_sign=True):
     if store:
         o += '<rect x="620" y="430" width="680" height="360" fill="#1c0a0e"/><rect x="600" y="410" width="720" height="46" fill="#120407"/>'
         o += '<rect x="660" y="480" width="600" height="310" fill="#ffb0a0" opacity=".10"/><rect x="660" y="480" width="600" height="310" fill="#160609" opacity=".6"/>'
-        o += sign(760, 310, 400, 84, 'POLLO FRITO', '#ffcb2e', 52, op=.9 if not rent else .45)
+        o += sign(760, 310, 400, 84, STORE_SIGN, '#ffcb2e', 52, op=.9 if not rent else .45)
         if bucket_sign and not rent: o += bucket(1240, 400, .6)
         if rent: o += '<g transform="rotate(-6 1180 470)"><rect x="1010" y="430" width="340" height="86" fill="#f6e7cf"/><text x="1180" y="490" text-anchor="middle" font-family="YLT Display" font-size="56" fill="#c4142a">SE RENTA</text></g>'
         else: o += ''.join(bucket(720 + i * 120, 760, .5) for i in range(5))
