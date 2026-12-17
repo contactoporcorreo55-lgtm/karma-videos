@@ -60,7 +60,7 @@ Edición de referencia (Nordsee, 20:18): apertura con tomas reales + precio en t
 - 4. Duración de planos: media de 4,0 s en los primeros 8 min (Toblerone: 5,2 s), con cámara continua.
 - 5. Capítulos: Fehler 1 = cuadrícula azul, Fehler 2 = fondo negro, Fehler 3 = papel crema (rotado respecto a Toblerone), Karma = negro.
 - 6. Transiciones: mismas del canal; nuevo: palabras clave (chips) que entran con la voz en planos de animación y en los huecos reales.
-- 7. Comentarios: 7:24 (38 %, botón sobre toma real) y 18:07 · Suscribirse: 9:06 (47 %) y 18:22.
+- 7. Comentarios: 7:28 (39 %, botón sobre toma real) y 18:07 · Suscribirse: 9:07 (47 %) y 18:22.
 - 8. Música: piano en Si menor a 92 BPM, con pulso desde el segundo 0 (Toblerone: La menor, 84 BPM).
 - 9. Gráficas: mapa mundial nuevo (welt.json: UK, USA, AUS, SVN, POL, AUT, Kentucky), botellas y latas animadas, comparación de cafeína (barras + tazas), bloques 3D (límite infantil), contadores, línea de caída, citas y titulares.
 - Entrega: UNA pista de overlays (QuickTime Animation con alfa, 19:20) en lugar de archivos sueltos; instrucciones por hueco (tomas, movimiento, extras, sonido); SRT con marcadores para Filmora.
