@@ -1,15 +1,18 @@
 # Kit v2 de Ils l'ont cherché (desde Dacia): marco de marca permanente, autos ilustrados, fondos de fábrica/concesionario/
 # gasolinera/puerto, mapa de Europa y capas densas para que ningún plano quede vacío.
 from scenes import *
-import mg
-from mg import KText, Counter, Burst, Wipe, Sweep, DrawLine, Arc, Particles, Strike, TagIn, Rays, Stamp, Shake, Scribble, Countdown, LightLeak, Hero
+import mg, math
+from mg import eout, KText, Counter, Burst, Wipe, Sweep, DrawLine, Arc, Particles, Strike, TagIn, Rays, Stamp, Shake, Scribble, Countdown, LightLeak, Hero
 
 # ======================= marco de marca (en TODOS los planos, también encima de las tomas del editor)
 CHAPTERS = ['HISTOIRE', 'ERREUR 1', 'ERREUR 2', 'ERREUR 3', 'KARMA', 'VERDICT']
 class BrandFrame:
-    """Logo del canal arriba a la derecha + barra de capítulos arriba a la izquierda con el capítulo actual encendido."""
+    """Marca permanente (v3): logo con punto frambuesa que late (arriba a la derecha), barra de capítulos (arriba a la
+    izquierda), barra de progreso de marca abajo con marcas de capítulo y, encima de las tomas del editor, esquinas de marca."""
     _cache = {}
-    def __init__(self, chap=0, show_bar=True): self.chap, self.show_bar = chap, show_bar
+    TOTAL = 1.0; CHAP_T = []
+    def __init__(self, chap=0, show_bar=True, t0=0.0, real=False):
+        self.chap, self.show_bar, self.t0, self.real = chap, show_bar, t0, real
     def _tiles(self):
         k = 'brand'
         if k not in self._cache:
@@ -18,19 +21,63 @@ class BrandFrame:
             self._cache[k] = (logo, labs)
         return self._cache[k]
     def draw(self, img, lt, d):
+        A = (255,) if img.shape[2] == 4 else ()
         logo, labs = self._tiles(); a = ease(lt / .3) if lt < .3 else 1.0
-        x = W - 60 - logo.shape[1]
-        cv2.circle(img, (x - 18, 52), 8, (127, 61, 255)[:3] + ((255,) if img.shape[2] == 4 else ()), -1, cv2.LINE_AA)
+        x = W - 60 - logo.shape[1]; g = self.t0 + lt
+        r = 8 + 2.5 * max(0.0, math.sin(g * 2 * math.pi / 1.6)) ** 4
+        cv2.circle(img, (x - 18, 52), int(round(r)), (127, 61, 255) + A, -1, cv2.LINE_AA)
         blend(img, logo, x, 40, .9 * a)
+        # barra de progreso de marca (azul eléctrico con cabeza frambuesa) + marcas de capítulo
+        y = H - 7; p = min(1.0, max(0.0, g / self.TOTAL)); xe = int(W * p)
+        ov = img.copy(); cv2.rectangle(ov, (0, y), (W, H), (60, 30, 20) + A, -1)
+        cv2.addWeighted(ov, .45, img, .55, 0, dst=img)
+        cv2.rectangle(img, (0, y), (xe, H), (255, 125, 79) + A, -1)
+        for ct in self.CHAP_T:
+            cx = int(W * ct / self.TOTAL); cv2.rectangle(img, (cx - 1, y - 3), (cx + 1, H), (77, 225, 255) + A, -1)
+        cv2.circle(img, (xe, y + 3), 6, (127, 61, 255) + A, -1, cv2.LINE_AA)
+        if self.real:   # esquinas de marca sobre las tomas del editor
+            q = eout(min(1.0, lt / .35)); L = int(70 * q); m = 26; c = (255, 125, 79) + A
+            for (cx, cy, sx, sy) in ((m, 96, 1, 1), (W - m, 96, -1, 1), (m, H - m - 10, 1, -1), (W - m, H - m - 10, -1, -1)):
+                cv2.line(img, (cx, cy), (cx + sx * L, cy), c, 5, cv2.LINE_AA); cv2.line(img, (cx, cy), (cx, cy + sy * L), c, 5, cv2.LINE_AA)
         if not self.show_bar: return
         x0 = 60
         for i, (on, off) in enumerate(labs):
             t = on if i == self.chap else off; w = t.shape[1] + 24
             col = (255, 125, 79) if i == self.chap else (60, 30, 20)
             if i < self.chap: col = (140, 70, 50)
-            ov = img.copy(); cv2.rectangle(ov, (x0, 34), (x0 + w, 34 + t.shape[0] + 14), col[:3] + ((255,) if img.shape[2] == 4 else ()), -1)
+            ov = img.copy(); cv2.rectangle(ov, (x0, 34), (x0 + w, 34 + t.shape[0] + 14), col + A, -1)
             cv2.addWeighted(ov, (.95 if i == self.chap else .55) * a, img, 1 - (.95 if i == self.chap else .55) * a, 0, dst=img)
             blend(img, t, x0 + 12, 41, a * (1 if i <= self.chap else .6)); x0 += w + 6
+
+class Stinger:
+    """Transición de marca (0,75 s): barrido diagonal azul eléctrico + franja frambuesa, golpe del logo y del nombre del
+    capítulo, y salida en barrido. Va al inicio de cada capítulo y de los llamados a suscribirse."""
+    _c = {}
+    def __init__(self, label='', dur=.75): self.label, self.dur = label, dur; self.t_in = 0
+    def draw(self, img, lt, d):
+        if lt >= self.dur: return
+        A = (255,) if img.shape[2] == 4 else ()
+        p = lt / self.dur
+        k = (self.label,)
+        if k not in self._c:
+            self._c[k] = (text_tile("ILS L'ONT CHERCHÉ", 'anton', 120, '#ffffff', 0), text_tile(self.label, 'sgb', 40, '#ffe14d', 4) if self.label else None)
+        logo, lab = self._c[k]
+        cin = eout(min(1, p / .35)); cout = ease(max(0, (p - .7) / .3))
+        sk = 400
+        def poly(f0, f1, col):
+            xa = -sk + (W + 2 * sk) * f0; xb = -sk + (W + 2 * sk) * f1
+            pts = np.array([[xa, 0], [xb, 0], [xb - sk, H], [xa - sk, H]], np.int32)
+            cv2.fillPoly(img, [pts], col + A, cv2.LINE_AA)
+        if cin > cout:
+            poly(cout, cin, (255, 125, 79))
+            poly(cin, min(cin + .07, 1.2) if cin < 1 else cin, (127, 61, 255))
+            if cout > 0: poly(max(-.2, cout - .07), cout, (127, 61, 255))
+        if .25 < p < .8:
+            s = 1.0 + .12 * (1 - eout(min(1, (p - .25) / .2)))
+            t = cv2.resize(logo, None, fx=s, fy=s, interpolation=cv2.INTER_LINEAR)
+            blend(img, t, (W - t.shape[1]) / 2, (H - t.shape[0]) / 2 - 30)
+            cv2.circle(img, (int((W + t.shape[1]) / 2 + 22), int(H / 2 + 8)), 13, (127, 61, 255) + A, -1, cv2.LINE_AA)
+            if lab is not None: blend(img, lab, (W - lab.shape[1]) / 2, H / 2 + 70)
 
 # ======================= autos ilustrados (genéricos, sin logos)
 def car(x, y, s=1.0, kind='hatch', col='#4f7dff', flip=False, ev=False, tag=''):
@@ -86,7 +133,6 @@ def bg_usine(stopped=False):
 def bg_concession(empty=False):
     o = '<rect width="1920" height="1080" fill="url(#wall)"/><rect x="0" y="700" width="1920" height="380" fill="url(#floor)"/>'
     o += '<rect x="80" y="120" width="1760" height="520" rx="10" fill="#0c1440" opacity=".55"/>' + ''.join(f'<path d="M{x},120 V640" stroke="#05060f" stroke-width="8"/>' for x in range(360, 1840, 280))
-    o += '<rect x="640" y="60" width="640" height="70" rx="12" fill="#070a1c" stroke="#4f7dff" stroke-width="4"/><text x="960" y="110" text-anchor="middle" font-family="Sora" font-weight="800" font-size="34" fill="#8fb0ff" letter-spacing="10">CONCESSION</text>'
     if not empty:
         o += car(560, 860, 1.0, 'hatch', '#4f7dff') + car(1360, 860, 1.0, 'suv', '#7b5cff', flip=True)
     o += ''.join(lamp(x, 0, 70) for x in (560, 1360))

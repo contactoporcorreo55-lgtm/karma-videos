@@ -9,6 +9,7 @@ import anchors
 from anchors import find, END
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'motor', 'produccion'))
 from fr_helpers import *
+from kit_fr import BrandFrame, Stinger, CHAPTERS
 
 PX = 'Pexels / Pixabay / Mixkit (licencia libre, sin logos de TV)'
 GR = 'Grabar uno mismo'
@@ -39,7 +40,7 @@ def montage(title, items, bg='noir'):
         n = len(items); dur = t1 - t0; step = min(.9, max(.35, (dur - .8) / n)); scr = [KText(title, 150, 100, '#ffffff', .05, .1, glow=5)]
         lays = []
         for i, (svg, lab) in enumerate(items):
-            x = 960 + (i - (n - 1) / 2) * min(380, 1600 / n); ti = .35 + i * step
+            x = 960 + (i - (n - 1) / 2) * min(560, 1640 / n); ti = .35 + i * step
             lays.append(Hero(svg(x) if callable(svg) else svg, ti)); scr += [KText(lab, 860, 40, LIMON, ti + .1, .04, font='sgb', x=x, shadow=6), Burst(x, 560, AZUL, ti, 120)]
         sh = Shot(t0, t1, plate_tex(bg) if bg in ('noir', 'papel', 'grille', 'mapa') else bgplate(bg), [Rays(960, 600, AZUL, 0, alpha=.14, world=True)] + lays, cam=(1.0, 1.05, (.5, .5), (.5, .5)), name='montage'); sh.kind = 'board'; sh.nosplit = True
         sh.screen += scr
@@ -90,7 +91,7 @@ SHOTS = [
 ("En juin deux mille quatre, la Logan est présentée à la presse", R('06', '06_logan_2004_presentation.jpg', 'Foto de prensa de la Dacia Logan original (2004), de preferencia la presentación o el modelo de esa época.', 'Dacia Logan 2004 présentation presse, Dacia Logan first generation', PR + ' / ' + WK,
     lambda: [LW('DACIA LOGAN', 'JUIN 2004 · TECHNOCENTRE RENAULT'), ST('« LA VOITURE À 5 000 € »', 1300, 250, bg=LIMON)], 'Rótulo «DACIA LOGAN · JUIN 2004» + sticker «LA VOITURE À 5 000 €».', 'Ken Burns de izquierda a derecha.')),
 ("Tout le monde l'appelle déjà la voiture à cinq mille euros", BIGC('sedan', AZUL, 'DACIA LOGAN', '5 000 €', 'TOUT LE MONDE L\'APPELLE DÉJÀ COMME ÇA', '« LA VOITURE À 5 000 € »')),
-("Elle est pensée pour la Roumanie, la Russie, le Maroc", montage('PENSÉE POUR…', [(lambda x: car(x, 640, .72, 'sedan', AZUL, tag='ROUMANIE'), ''), (lambda x: car(x, 640, .72, 'sedan', VIOLETA, tag='RUSSIE'), ''), (lambda x: car(x, 640, .72, 'sedan', CIAN, tag='MAROC'), '')], bg='noir')),
+("Elle est pensée pour la Roumanie, la Russie, le Maroc", montage('PENSÉE POUR…', [(lambda x: car(x, 640, 1.0, 'sedan', AZUL, tag='ROUMANIE'), ''), (lambda x: car(x, 640, 1.0, 'sedan', VIOLETA, tag='RUSSIE'), ''), (lambda x: car(x, 640, 1.0, 'sedan', CIAN, tag='MAROC'), '')], bg='noir')),
 ("Et déjà, un premier détail aurait dû alerter", BIGC('sedan', AZUL, 'LOGAN · ROUMANIE', '6 280 €', 'SELON MOTOR1 · PAS 5 000 €', 'LE PREMIER DÉTAIL')),
 ('En Roumanie, la Logan démarre', R('43', '43_logan_roumanie_rue.jpg', 'Dacia Logan de primera generación en una calle de Rumania o Marruecos (taxi o particular), foto o video.', 'Dacia Logan Roumanie rue, Dacia Logan taxi Maroc', WK + ' / ' + PX, lambda: [T('6 280 € EN ROUMANIE', 540, 140, LIMON, glow=6), ST('SELON MOTOR1', 1460, 250, bg=AZUL, col='#ffffff')], '«6 280 € EN ROUMANIE» + sticker de fuente.', '')),
 ("Ce n'est pas grave", bignum('260 000', 'LOGAN VENDUES ENTRE 2004 ET 2006', col=VERDE, extra=[lambda: TagIn('DEUX FOIS MOINS CHÈRE', .1, VERDE)])),
@@ -100,7 +101,7 @@ SHOTS = [
     lambda: [T('NEUVE = PRIX D\'OCCASION', 540, 130), ST('GARANTIE', 1460, 250, bg=VERDE, col='#04050d')], '«NEUVE = PRIX D\'OCCASION» + sticker «GARANTIE».')),
 ("Les journalistes ricanent", stamp_paper('« UNE VOITURE SANS CHARME »', car(760, 640, 1.2, 'sedan', '#8fb0ff'), 'PERSONNE N\'Y CROIT', 'Plastique dur, voiture roumaine…')),
 ('avec un tableau de bord en plastique dur', R('45', '45_tableau_bord_plastique.mp4', 'Primer plano de un tablero simple de plástico duro de auto económico (Logan antiguo si es posible).', 'tableau de bord Dacia Logan plastique, cheap car dashboard close up', GR + ' / ' + PX, lambda: [T('PLASTIQUE DUR', 540, 220), IC('x', 1640, 260, .4)], '«PLASTIQUE DUR» + ícono ✕.', '')),
-("Et pourtant, la France craque", montage('LA FRANCE CRAQUE', [(lambda x: car(x, 640, .6, 'hatch', AZUL), 'LE JEUNE'), (lambda x: car(x, 640, .6, 'sedan', VERDE), 'LE RETRAITÉ'), (lambda x: car(x, 640, .6, 'suv', VIOLETA), 'LA FAMILLE'), (lambda x: car(x, 640, .6, 'sedan', '#dce6ff'), 'LE VTC')], bg='noir')),
+("Et pourtant, la France craque", montage('LA FRANCE CRAQUE', [(lambda x: car(x, 640, .8, 'hatch', AZUL), 'LE JEUNE'), (lambda x: car(x, 640, .8, 'sedan', VERDE), 'LE RETRAITÉ'), (lambda x: car(x, 640, .8, 'suv', VIOLETA), 'LA FAMILLE'), (lambda x: car(x, 640, .8, 'sedan', '#dce6ff'), 'LE VTC')], bg='noir')),
 ('Le retraité qui refuse', R('85', '85_retraite_concession.mp4', 'Hombre o pareja jubilada mirando un auto en un concesionario (stock, de lado o de espaldas).', 'retraité achète voiture concession, senior couple car dealership', PX, lambda: [T('LE RETRAITÉ', 540, 200), ST('PAS DE BARATIN', 1440, 250, bg=LIMON)], '«LE RETRAITÉ» + sticker PAS DE BARATIN.', '')),
 ("La famille qui a besoin d'un grand coffre", R('66', '66_famille_coffre_voiture.mp4', 'Familia cargando la cajuela de un auto (vacaciones, compras), stock.', 'famille charge coffre voiture vacances', PX, lambda: [T('UN GRAND COFFRE', 400, 150), T('PAS UN LOGO', 640, 150, LIMON, t_in=.8, glow=6)], '«UN GRAND COFFRE» + «PAS UN LOGO».', '')),
 ("Le chauffeur VTC. L'artisan", R('46', '46_chauffeur_vtc_artisan.mp4', 'Chofer VTC al volante (de espaldas) y/o furgoneta de artesano; dos cortes de 2 s.', 'chauffeur VTC voiture, artisan camionnette travail', PX, lambda: [ST('LE VTC', 480, 260, bg=AZUL, col='#ffffff', t_in=.1), ST('L\'ARTISAN', 1440, 260, bg=AZUL, col='#ffffff', t_in=.9)], "Stickers LE VTC y L'ARTISAN.", '')),
@@ -154,13 +155,13 @@ SHOTS = [
 ("Et en France, son prix d'appel est d'environ onze mille neuf cents euros", BIGC('suv', VERDE, 'DUSTER · 2010', '≈ 11 900 €', 'LE PRIX D\'UNE PETITE CITADINE', 'LE PRIX D\'APPEL')),
 ("Les marques établies vendaient leurs SUV deux fois plus cher", VS(('suv', 'DUSTER', '≈ 11 900 €'), ('suv', 'LES AUTRES SUV', 'x2'), 'DEUX FOIS PLUS CHER', lcol=VERDE, rcol=FRAMB)),
 ('Dacia venait de leur faire exactement ce que les Chinois', R('75', '75_duster_tout_terrain.mp4', 'Dacia Duster en camino de tierra / campo (prensa o stock).', 'Dacia Duster tout terrain chemin', PR + ' / ' + PX, lambda: [T('CE QUE LES CHINOIS', 400, 140), T('VONT LUI FAIRE', 640, 160, FRAMB, t_in=.8, glow=6)], '«CE QUE LES CHINOIS / VONT LUI FAIRE».', '')),
-("Pendant quinze ans, Dacia n'a eu presque aucun rival", add(mascot_stage('15 ANS SEULE', 'AUCUN RIVAL SUR LES PETITS PRIX', 'smug', svg=[(crown().replace('<path', '<path transform="translate(960,1440) scale(4.2)"'), .5, 'pop')]), lambda: Rays(960, 560, LIMON, 0, alpha=.2))),
+("Pendant quinze ans, Dacia n'a eu presque aucun rival", add(mascot_stage('15 ANS SEULE', 'AUCUN RIVAL SUR LES PETITS PRIX', 'smug'), lambda: Rays(960, 560, LIMON, 0, alpha=.2), lambda: Stamp('AUCUN RIVAL', 1480, 760, LIMON, .6, -8, 70), lambda: Counter('15 ans', 440, 760, 110, LIMON, .3, .8))),
 ("Les constructeurs européens n'arrivaient pas à descendre aussi bas", R('50', '50_autoroute_europe_voitures.mp4', 'Tráfico en autopista europea (autos variados), plano aéreo.', 'autoroute Europe trafic vue aérienne', PX, lambda: [T('PERSONNE AUSSI BAS', 540, 180), ST('DACIA SEULE', 1460, 250, bg=LIMON, t_in=.8)], '«PERSONNE AUSSI BAS» + sticker DACIA SEULE.', '')),
 ("Et puis les Chinois sont arrivés", add(lambda a, b: worldmap(a, b, hl=[('156', '#ff3d7f', .2, 'CHINE', 'germany', (900, 200)), ('250', '#4f7dff', .6, '', '')], flash=True), lambda: Countdown(3, .2), lambda: KText('LES CHINOIS ARRIVENT', 980, 110, '#ffffff', .8, .1, hl=(1,), box=True), lambda: Shake(.75, .25, 12))),
 ("D'abord MG, une ancienne marque britannique", R('18', '18_mg_concession.mp4', 'Auto MG (MG4, ZS o HS) en un concesionario o en la calle en Europa.', 'MG Motor concession Europe, MG4 MG ZS rue', PX + ' / ' + GR,
     lambda: [LW('MG', 'ANCIENNE MARQUE BRITANNIQUE · GROUPE SAIC'), ST('179 000 EN EUROPE', 1420, 250, bg=FRAMB, col='#ffffff', t_in=.8)], 'Rótulo «MG · GROUPE SAIC» + sticker «179 000 EN EUROPE».')),
 ("Au premier semestre deux mille vingt-six, MG livre", bignum('179 000', 'VOITURES MG LIVRÉES EN EUROPE · 1ᵉʳ SEMESTRE 2026', col=FRAMB)),
-("Puis BYD. Puis Omoda, du groupe Chery. Puis Leapmotor", montage('ET PUIS…', [(lambda x: car(x, 640, .72, 'suv', FRAMB, tag='BYD'), ''), (lambda x: car(x, 640, .72, 'suv', VIOLETA, tag='OMODA'), ''), (lambda x: car(x, 640, .72, 'hatch', CIAN, ev=True, tag='LEAPMOTOR'), '')], bg='noir')),
+("Puis BYD. Puis Omoda, du groupe Chery. Puis Leapmotor", montage('ET PUIS…', [(lambda x: car(x, 640, 1.0, 'suv', FRAMB, tag='BYD'), ''), (lambda x: car(x, 640, 1.0, 'suv', VIOLETA, tag='OMODA'), ''), (lambda x: car(x, 640, 1.0, 'hatch', CIAN, ev=True, tag='LEAPMOTOR'), '')], bg='noir')),
 ("Des noms que personne ne savait prononcer", R('19', '19_byd_leapmotor_rue.mp4', 'Autos BYD / Leapmotor / Omoda circulando en una ciudad europea o en exhibición (2-3 cortes).', 'BYD Atto Seal rue Europe, Leapmotor T03 Europe, Omoda 5 Europe', PX + ' / ' + GR,
     lambda: [T('FAIRE À DACIA', 400, 150), T('CE QUE DACIA FAISAIT AUX AUTRES', 640, 90, LIMON, t_in=.8)], '«FAIRE À DACIA» + «CE QUE DACIA FAISAIT AUX AUTRES».', 'Cortes rápidos de 1 s entre marcas.')),
 ("Regardez les prix relevés par Auto Infos", lambda a, b: bars(a, b, 'PRIX DES SUV HYBRIDES · SELON AUTO INFOS', [('DUSTER', 26.9, '#4f7dff', '26 900 €'), ('MG EHS', 28.49, '#7b5cff', '28 490 €'), ('OMODA 5', 28.99, '#ff3d7f', '28 990 €'), ('SEALION 5', 30.99, '#ffe14d', '30 990 €')], source='Source : Auto Infos')),
@@ -213,7 +214,7 @@ SHOTS = [
 ('Dans un marché qui, lui, ne recule que', add(cards(('DACIA', '−17,8 %', '1ᵉʳ TRIMESTRE', 'r'), ('LE MARCHÉ', '−2,1 %', '1ᵉʳ TRIMESTRE', 'b'), title='8 FOIS PIRE', mascot='shock'))),
 ("La direction trouve des explications", R('26', '26_olivier_mornet_photo.jpg', 'Foto oficial de prensa de Olivier Mornet (director de Dacia France).', 'Olivier Mornet Dacia France photo', PR,
     lambda: [LW('OLIVIER MORNET', 'PATRON DE DACIA FRANCE · À CARADISIAC')], 'Rótulo con nombre, cargo y fuente.')),
-("qu'une tempête dans le détroit de Gibraltar", add(sc('port'), lambda: TagIn('DÉTROIT DE GIBRALTAR', .1, AZUL), lambda: KText('UNE TEMPÊTE', 230, 120, '#ffffff', .3, .1, hl=(1,), box=True), lambda: Counter('10 jours', 1560, 420, 110, LIMON, .8, .7))),
+("qu'une tempête dans le détroit de Gibraltar", add(sc('port'), lambda: TagIn('DÉTROIT DE GIBRALTAR', .1, AZUL), lambda: KText('UNE TEMPÊTE', 230, 120, '#ffffff', .3, .1, hl=(1,), box=True), lambda: Counter('10 J', 1560, 420, 110, LIMON, .8, .7))),
 ("Il y a aussi le passage aux nouvelles normes antipollution", stamp_paper('« CONJONCTUREL »', '<g transform="translate(760,620)"><rect x="-260" y="-200" width="520" height="400" fill="#fbfaf5" stroke="#0c1440" stroke-width="6"/>' + LG(0, -60, 'TEMPÊTE', 90, '#0c1440') + LG(0, 60, 'NORMES', 90, '#0c1440') + '</g>', 'RIEN DE GRAVE ?')),
 ("Mais au printemps, la tempête est passée", R('91', '91_concession_vide_vendeur.mp4', 'Concesionario vacío, vendedor solo esperando detrás del escritorio (stock, sin rostro claro).', 'concession vide vendeur seul, empty car dealership salesman', PX, lambda: [KText('LES VENTES NE REVIENNENT PAS', 280, 100, '#ffffff', .4, .08, hl=(3,), box=True), ST('PRINTEMPS 2026', 1460, 860, bg=LIMON)], '«LES VENTES NE REVIENNENT PAS» + sticker PRINTEMPS 2026.')),
 ("Parce qu'une tempête peut retarder un bateau", R('27', '27_cargo_voitures_port.mp4', 'Barco portacoches (car carrier) en un puerto o en el mar (stock).', 'navire porte-voitures port, car carrier ship port', PX,
@@ -257,7 +258,7 @@ SHOTS = [
 ("Et en octobre, les chaînes s'arrêtent deux jours", R('33', '33_usine_vide_nuit.mp4', 'Nave de fábrica de autos vacía / luces apagándose / línea quieta (stock).', 'usine automobile vide arrêt, empty car factory', PX,
     lambda: [T('9 ET 12 OCTOBRE', 400, 140), T('À L\'ARRÊT', 640, 200, FRAMB, t_in=.7, glow=8)], '«9 ET 12 OCTOBRE» + «À L\'ARRÊT».')),
 ("Les deux SUV les plus chers de la marque", VS(('suv', 'DUSTER', 'PLUS DE COMMANDES'), ('suv', 'BIGSTER', 'PLUS DE COMMANDES'), 'LES PLUS CHERS', lcol=VIOLETA, rcol=FRAMB)),
-("Pendant ce temps, Renault réclame à l'usine une réduction", bignum('−20 / −30 %', 'DE COÛTS DE PRODUCTION DEMANDÉS PAR RENAULT', col=FRAMB)),
+("Pendant ce temps, Renault réclame à l'usine une réduction", bignum('−30 %', 'JUSQU\'À 20-30 % DE COÛTS EN MOINS · EXIGÉ PAR RENAULT', col=FRAMB)),
 ("Le projet d'agrandir l'usine à quatre cent mille voitures par an est abandonné", stamp_paper('400 000 VOITURES / AN', '<g transform="translate(760,620)">' + LG(0, 60, 'PROJET', 220, '#0c1440') + '</g>', 'ABANDONNÉ')),
 ("Et le futur break familial de Dacia ne sera pas fabriqué en Roumanie", EUM(hl=[('642', '#4f7dff', .1), ('792', '#ff3d7f', .6)], pins=[('bursa', 'TURQUIE', '#ff3d7f', .8)], routes=[('mioveni', 'bursa', '#ff3d7f', 1.0)], label='LE BREAK PART EN TURQUIE')),
 ("Regardez l'ironie", add(VS(('sedan', 'HIER', 'TROP CHER AILLEURS'), ('sedan', 'AUJOURD\'HUI', 'LA ROUMANIE TROP CHÈRE'), 'L\'IRONIE', lcol=VERDE, rcol=FRAMB))),
@@ -301,7 +302,7 @@ SHOTS = [
 ("Pendant vingt ans, quand un Français avait un petit budget", add(sc('concession'), lambda: KText('IL ALLAIT CHEZ DACIA', 280, 110, '#ffffff', .2, .1, hl=(3,), box=True), lambda: TagIn('PENDANT 20 ANS', .1, AZUL))),
 ('Il allait chez Dacia', R('81', '81_client_dacia_cles.mp4', 'Persona recibiendo llaves de un auto en un concesionario (stock).', 'remise des clés voiture concession', PX, lambda: [T('IL ALLAIT CHEZ DACIA', 540, 140), ST('SANS RÉFLÉCHIR', 1440, 250, bg=AZUL, col='#ffffff')], '«IL ALLAIT CHEZ DACIA» + sticker.', '')),
 ("Aujourd'hui, il compare", R('62', '62_vitrines_concessions_comparer.mp4', 'Persona caminando entre varios concesionarios en una zona comercial, mirando (de espaldas).', 'zone commerciale concessions automobiles, homme regarde voitures', PX + ' / ' + GR, lambda: [T('AUJOURD\'HUI, IL COMPARE', 540, 140), ST('TÉLÉPHONE', 1460, 250, bg=AZUL, col='#ffffff', t_in=.8)], "«AUJOURD'HUI, IL COMPARE» + sticker.", '')),
-("Il découvre qu'à quelques centaines d'euros près", montage('À QUELQUES CENTAINES D\'EUROS', [(lambda x: car(x, 640, .72, 'mini', FRAMB, ev=True), 'CHINOISE'), (lambda x: car(x, 640, .72, 'hatch', '#dce6ff'), 'PEUGEOT'), (lambda x: car(x, 640, .72, 'mini', AZUL, ev=True), 'RENAULT')])),
+("Il découvre qu'à quelques centaines d'euros près", montage('À QUELQUES CENTAINES D\'EUROS', [(lambda x: car(x, 640, 1.0, 'mini', FRAMB, ev=True), 'CHINOISE'), (lambda x: car(x, 640, 1.0, 'hatch', '#dce6ff'), 'PEUGEOT'), (lambda x: car(x, 640, 1.0, 'mini', AZUL, ev=True), 'RENAULT')])),
 ("Et une marque qui perd ce réflexe ne le retrouve presque jamais", stamp_paper('LE RÉFLEXE', '<g transform="translate(760,620)">' + LG(0, 60, 'DACIA ?', 220, '#0c1440') + '</g>', 'PERDU')),
 ("Dacia vous avait promis l'essentiel au meilleur prix", VS(('hatch', 'PROMIS', 'L\'ESSENTIEL'), ('suv', 'VENDU', 'SUV À 30 000 €'), 'LA PROMESSE', lcol=VERDE, rcol=FRAMB)),
 ("Elle vous avait promis de ne jamais faire payer le logo", stamp_paper('« PAS DE LOGO À PAYER »', '<g transform="translate(760,620)">' + LG(0, 60, 'LOGO · FINITIONS · CIBLE', 110, '#0c1440') + '</g>', 'TOUT CHANGÉ')),
@@ -328,9 +329,10 @@ SHOTS = [
 ("Presque le double", add(bignum('x2', 'LE PRIX MOYEN D\'UNE DACIA · 2010 → 2026', col=FRAMB, scrib=True), lambda: Shake(.9, .3, 12))),
 ("Dacia avait promis une voiture neuve pour le prix d'une occasion", R('40', '40_sandero_route_finale.mp4', 'Dacia alejándose por una carretera al atardecer, toma final (stock o grabado).', 'Dacia route coucher de soleil, voiture s\'éloigne route', GR + ' / ' + PX,
     lambda: [T('LE PRIX D\'UNE CHINOISE', 540, 150), ST('AUJOURD\'HUI', 1460, 250, bg=FRAMB, col='#ffffff')], '«LE PRIX D\'UNE CHINOISE» + sticker «AUJOURD\'HUI».')),
-("Parce qu'aucune marque n'est trop grande", ttl('ILS L\'ONT CHERCHÉ', 'concession_vide', flash=False)),
+("Parce qu'aucune marque n'est trop grande", add(ttl('ILS L\'ONT CHERCHÉ', 'concession_vide', flash=False), lambda: Rays(960, 540, FRAMB, .3, alpha=.22), lambda: Particles(30, 'dot', LIMON, .2, speed=-70), lambda: btn('sub', 2.5), lambda: TagIn('LA SEMAINE PROCHAINE : UN PAQUET DE CHIPS', 3.0, FRAMB))),
 ]
 
+CTA_AT = ["Si vous trouvez, vous aussi", "Si cette histoire vous parle", "Et si vous voulez savoir sur qui tombe"]
 def build():
     anchors._last[0] = 0
     starts = [find(a)[0] for a, _ in SHOTS]
@@ -338,22 +340,26 @@ def build():
     anchors._last[0] = 0
     for a, c in CHAP_AT: chap_idx[find(a)[0]] = c
     anchors._last[0] = 0
+    END_T = END + 3.5
+    BrandFrame.TOTAL = END_T; BrandFrame.CHAP_T = sorted(t for t, c in chap_idx.items() if c > 0)
     out = []; cur = 0
     for i, (a, f) in enumerate(SHOTS):
         t0 = 0.0 if i == 0 else max(0.0, starts[i] - 0.08)
-        t1 = (starts[i + 1] - 0.08) if i + 1 < len(SHOTS) else END + 3.5
+        t1 = (starts[i + 1] - 0.08) if i + 1 < len(SHOTS) else END_T
+        new_chap = False
         for st, c in chap_idx.items():
-            if abs(starts[i] - st) < .05: cur = c
+            if abs(starts[i] - st) < .05: cur = c; new_chap = c > 0
         sh = f(t0, t1); sh.anchor = a
-        if not getattr(sh, 'real', None):
-            if t0 < 480:
-                if i % 2 == 0: sh.screen.append(Particles(18, 'dot', HIELO if i % 4 else LIMON, .0, seed=i, speed=40))
-                if i % 3 == 0: sh.screen.append(Sweep(.15, .8, strength=.22))
-            else:
-                if i % 3 == 0: sh.screen.append(Particles(14, 'dot', HIELO, .0, seed=i, speed=35))
-                if i % 3 == 1: sh.screen.append(Sweep(.2, .8, strength=.2))
+        real = bool(getattr(sh, 'real', None))
+        if not real:
+            if i % 2 == 0: sh.screen.append(Particles(18, 'dot', HIELO if i % 4 else LIMON, .0, seed=i, speed=40))
+            else: sh.screen.append(Sweep(.2, .8, strength=.2))
             if getattr(sh, 'flash', False): sh.screen.append(Wipe())
-        sh.screen.append(BrandFrame(cur))   # marca permanente: también va en la pista de overlays encima de las tomas
+        else:
+            sh.screen.insert(0, Particles(14, 'dot', HIELO if i % 2 else LIMON, .0, seed=i, speed=35, area=(0, 120, 1920, 1000)))
+        if new_chap: sh.screen.append(Stinger(CHAPTERS[cur])); sh.stinger = True
+        elif any(a.startswith(c) for c in CTA_AT): sh.screen.append(Stinger('ABONNEZ-VOUS')); sh.stinger = True
+        sh.screen.append(BrandFrame(cur, t0=t0, real=real))   # marca permanente: también va en la pista de overlays encima de las tomas
         out.append(sh)
     return out
 

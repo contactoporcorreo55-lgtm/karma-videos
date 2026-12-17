@@ -83,6 +83,9 @@ def make(out_dir='out'):
                 for wi in range(len(L.txt.split(' '))): add(s.t0 + L.t_in + wi * L.stagger, typeclick(.11))
             elif cn == 'Burst': add(s.t0 + L.t_in, bubble(.1)); add(s.t0 + L.t_in, boom(.12))
             elif cn == 'Wipe': add(s.t0, whoosh(.5, 300, 6000, .24))
+            elif cn == 'Stinger':
+                add(s.t0 + .45, whoosh(.4, 600, 6000, .2))
+                if L.label == 'ABONNEZ-VOUS': add(max(0, s.t0 - .6), riser(.6, .09)); add(s.t0 + .2, boom(.3)); add(s.t0 + .22, glass(.1))
             elif cn == 'DrawLine': add(s.t0 + L.t_in, whoosh(L.dur + .1, 2000, 8000, .06))
             elif cn == 'TagIn': add(s.t0 + L.t_in, whoosh(.3, 1500, 7000, .08))
             elif cn == '_L' or cn == 'Layer' and getattr(L, 'anim', '') == 'pop' and not getattr(L, 'world', True): add(s.t0 + getattr(L, 't_in', 0), bubble(.09))

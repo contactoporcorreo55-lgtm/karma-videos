@@ -111,7 +111,7 @@ def mascot_stage(title='', kicker='', expr='smug', svg=(), screen=(), flash=Fals
         lays = [Fn(mascot_fn(expr))]
         mgl = []
         if title: mgl.append(KText(title, 205, 170, '#ffffff', .05, .1, glow=6, style='pop', hl=((len(title.split(' ')) - 1,) if len(title.split(' ')) > 1 else ())))
-        if kicker: lays.append(L(svgtxt(960, 330, kicker, 30, '#8fb0ff', ls=8), .5, 'fade'))
+        if kicker: mgl.append(KText(kicker, 372, 32, '#aabeff', .45, .05, font='sgb', shadow=6))
         for s, ti, an in svg: lays.append(L(s, ti, an))
         sh = Shot(t0, t1, bgplate('stage'), lays, cam=(1.0, 1.07, (.5, .5), (.5, .47)), flash=flash, name='stage'); sh.kind = 'stage_cards'; sh.nosplit = True
         sh.screen += mgl + [Sweep(.25, .8)]

@@ -5,7 +5,7 @@ t=time.time(); shots=build()
 os.makedirs('/home/claude/dacia/contact', exist_ok=True)
 ths=[]
 for i,s in enumerate(shots):
-    lt=min((s.t1-s.t0)*0.75, 4.0)
+    lt=min((s.t1-s.t0)*float(os.environ.get("FR","0.75")), 4.0)
     fr=s.frame(lt,0)
     th=cv2.resize(fr,(384,216),interpolation=cv2.INTER_AREA)
     cv2.putText(th,f'{i} {s.t0:.0f}s',(6,18),cv2.FONT_HERSHEY_SIMPLEX,.5,(0,255,255),1)
