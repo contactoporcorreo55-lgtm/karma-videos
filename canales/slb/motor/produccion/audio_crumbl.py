@@ -103,6 +103,7 @@ def add(t, sig):
 shots = build(); subs = getattr(_S, 'split', split_long)(shots)
 import dinamica as DY
 import piezas_crumbl as PZ
+import marca_crumbl as MC
 for s in subs:
     if isinstance(s, SubShot):
         tn = getattr(s, 'trans', None)
@@ -149,6 +150,9 @@ for s in subs:
                     add(t0 + tt, tick(.07, 2600 + 80 * k)); k += 1
                 add(t0 + ti + dur, cash(.12))
             else: add(t0 + ti, impact(.3))
+        if isinstance(L, MC.ChapterCard):
+            add(max(0, t0 - .15), whoosh(.45, 200, 5000, .3, -.9, .9)); add(t0 + .3, impact(.36)); add(t0 + .45, shimmer(.12))
+            add(t0 + MC.ChapterCard.DUR - .32, whoosh(.35, 400, 6000, .2, .9, -.9))
         if isinstance(L, PZ.Flow):
             for q in range(int(min(s.t1 - t0 - L.t_in, 3.0) / (L.per / L.n))): add(t0 + L.t_in + q * L.per / L.n + .05, pop(rng.choice([1568, 1760, 2093]), .05, .4))
         elif isinstance(L, PZ.Rise): add(t0 + L.ta, whoosh(L.tb - L.ta, 300, 3000, .14, 0, 0))

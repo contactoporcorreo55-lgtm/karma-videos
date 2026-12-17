@@ -338,7 +338,7 @@ def panel_us(t0, t1, seq=(), dots=0, title='', closed=(), cam=None, dots_t=.3, d
         c = tuple(int(v) for v in hexrgb(dots_col)[::-1])
         def f(img, lt, d, pts=pts):
             n = int(len(pts) * min(1, max(0, (lt - dots_t) / 1.4)))
-            for (x, y) in pts[:n]: cv2.circle(img, (int(x * 1.1 * 16), int(y * 1.1 * 16)), 6 * 16, c, -1, cv2.LINE_AA, shift=4)
+            for (x, y) in pts[:n]: cv2.circle(img, (int(x * 1.1 * 16), int(y * 1.1 * 16)), (6 if len(pts) > 40 else 11) * 16, c, -1, cv2.LINE_AA, shift=4)
         sh.layers.append(Fn(f))
     return sh
 

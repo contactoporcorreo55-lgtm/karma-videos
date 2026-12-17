@@ -162,6 +162,9 @@ B = []
 def at(phrase, fn, dt=-.12):
     B.append((max(0.0, T(phrase) + dt) if B else 0.0, fn))
 
+from tiempos_crumbl import TT as _TT
+TIENDAS_DT = round(_TT('En dos mil veintiuno, más de trescientas veinte', 250) - _TT('En dos mil diecinueve, Crámbol tenía', 250), 2)
+PAGO_DT = round(_TT('En dos mil veintitrés, veinticuatro millones', 480) - _TT('En dos mil veintidós, la empresa de franquicias', 480), 2)
 # — GANCHO —
 at('Imagina que juntas veinte millones', lambda a, b: bills(panel_icon(a, b, money_bag(960, 470, 1.8), 'IMAGINA', '$20,000,000', 'PESOS', numcol='#7ff0d8')))
 at('Todos tus ahorros, más un préstamo', I([(money_bag(560, 600, 1.5), .05, 'popbob'), ('<text x="960" y="640" text-anchor="middle" font-family="SLB Display" font-size="200" fill="#1e1a2e">+</text>', .3, 'pop'),
@@ -174,7 +177,7 @@ at('Y unos años después', lambda a, b: (lambda sh: (sh.layers.append(Rise(f'<g
     escena(a, b, 'calle', [P(1300, 1.95, 975, keys=((0, dict(expr='worried', look=(-.6, -.4))), (1.6, dict(expr='sad'))), view='left', **DUENA)], props=((store(700, 850, 1.05, sign_off=True), 0, 'fade'),), name='baja_letrero')))
 at('Eso está pasando ahora mismo', LD('AHORA MISMO', 'shock', kicker='DICIEMBRE 2026'))
 at('Esta semana, en Móngomeri', US((('Alabama', .1),), title='MONTGOMERY, ALABAMA', cam=(1.6, 1.75, (.62, .64), (.63, .66))))
-at('cerró la última tienda de Crámbol', E('calle', [Actor(1150, 975, 1.9, walk=(1150, 2050, .4, 3.4), keys=((0, dict(expr='sad', arm_l='hold', arm_r='hold')),), prop='<rect x="-40" y="-190" width="80" height="56" rx="6" fill="#ff9cc2"/>', view='right', **EMPL[0])],
+at('cerró la última tienda de Crámbol', E('calle', [Actor(1150, 975, 1.9, walk=(1150, 1720, .4, 3.4), keys=((0, dict(expr='sad', arm_l='hold', arm_r='hold')),), prop='<rect x="-40" y="-190" width="80" height="56" rx="6" fill="#ff9cc2"/>', view='right', **EMPL[0])],
                                           props=((store(700, 850, 1.05, closed=True, lit=False), 0, 'fade'),), name='ultima'))
 at('La otra había cerrado en octubre', I([(store(560, 900, .85, closed=True, lit=False), .05, 'up'), (calendar(1360, 520, 'OCTUBRE', '2026', 1.1, '#d61f7f'), .4, 'popbob')], head='LA OTRA, EN OCTUBRE', name='otra'))
 at('Y no fue la única', US(dots=160, title='NO FUE LA ÚNICA', dots_t=.1))
@@ -272,15 +275,14 @@ at('vas a ver exactamente cuánto dinero subió', lambda a, b: grid_shot(a, b, [
 at('Y vas a ver qué le pasaba', I([(fine_ticket(700, 560, '$$$', 'POR CERRAR'), .05, 'pop'), (qmark_big(1350, 700, 1.4), .5, 'pop')], name='que_pasaba'))
 at('Durante un tiempo, a nadie le importó', with_btn(E('calle', line_ppl(260, 6), props=((store(1600, 850, .9), 0, 'fade'),), over=[Confetti(.2)], name='a_nadie'), 'sub', .6))
 at('Porque había para todos', I([(money_bag(460 + i * 330, 620, 1.0), .05 + i * .2, 'popbob') for i in range(4)], head='HABÍA PARA TODOS', name='para_todos'))
-at('En dos mil diecinueve, Crámbol tenía cincuenta y cinco', PB('TIENDAS DE CRUMBL', [('2019', .08, '55', '#a646ff', .1)], 'FUENTE: DOCUMENTOS DE FRANQUICIA'))
-at('En dos mil veintiuno, más de trescientas veinte', PB('TIENDAS DE CRUMBL', [('2019', .08, '55', '#a646ff', .05), ('2021', .46, '320', '#a646ff', .3)], 'FUENTE: DOCUMENTOS DE FRANQUICIA'))
+at('En dos mil diecinueve, Crámbol tenía cincuenta y cinco', PB('TIENDAS DE CRUMBL', [('2019', .08, '55', '#a646ff', .2), ('2021', .46, '320', '#a646ff', TIENDAS_DT)], 'FUENTE: DOCUMENTOS DE FRANQUICIA'))
 at('Y en dos mil veintidós abrió casi una tienda por día', US(dots=220, title='2022 · CASI UNA TIENDA POR DÍA', dots_t=.1))
 at('hasta rondar las setecientas', PB('TIENDAS DE CRUMBL', [('2019', .08, '55', '#a646ff', .05), ('2021', .46, '320', '#a646ff', .1), ('2022', 1.0, '~700', '#2ce5c3', .5)], 'FUENTE: DOCUMENTOS DE FRANQUICIA'))
 at('Según sus documentos oficiales, ese año cada tienda', PN('2022 · PROMEDIO POR TIENDA', '$1.84 M', 'DÓLARES EN VENTAS AL AÑO', '', 'FUENTE: DOCUMENTO DE FRANQUICIA'))
 at('Y le dejaba a su dueño cerca de trescientos mil', PN('GANANCIA DEL DUEÑO', '$300,000', 'DÓLARES AL AÑO', '', 'FUENTE: DOCUMENTO DE FRANQUICIA', numcol='#7ff0d8'))
 at('Con esos números, cualquiera firma', E('oficina', [P(700, 2.0, 975, keys=((0, dict(expr='happy', arm_r='front')),), view='right', **JASON), P(1220, 2.0, 975, keys=((0, dict(expr='happy', arm_l='front')),), view='left', **DUENO)],
                                          props=((doc_card(860, 520, 200, 160, 'FIRMA', (), rot=4, head=ROSA_D), .4, 'pop'),), name='firma'))
-at('Y firmaron cientos', I([(contract_doc(300 + i * 140, 200 + (i % 2) * 30, 420, 560, 'FRANQUICIA', (), rot=-8 + i * 3), .05 + i * .12, 'up') for i in range(7)], extra=[Checks([(450 + i * 170, 860) for i in range(7)], .8, .15, r=36)], name='cientos'))
+at('Y firmaron cientos', I([(contract_doc(330 + i * 190, 270, 360, 470, '', (), rot=-6 + i * 2), .05 + i * .12, 'up') for i in range(6)], extra=[Checks([(510 + i * 190, 820) for i in range(6)], .8, .15, r=36)], head='FIRMARON CIENTOS', name='cientos'))
 at('Pero cuando abres una tienda al día', I([(store_row(1000, 4, .62), .05, 'fade'), (head_txt('UNA TIENDA AL DÍA', 170, 100), .1, 'focus')], name='al_dia'))
 at('De verdad hay clientes para tantas cajas', E('calle', [P(1000, 1.85, 975, keys=((0, dict(expr='think')),), **FAN[2])], props=((store(420, 850, .7), 0, 'fade'), (store(1500, 850, .7), .1, 'fade'), (qmark_big(1000, 500, 1.0), .5, 'pop')), name='hay_clientes'))
 at('La respuesta llegó en dos mil veintitrés', I([(calendar(960, 560, 'LA RESPUESTA', '2023', 1.4, '#d61f7f'), .05, 'up')], name='2023'))
@@ -340,8 +342,7 @@ at('Ahí aparecen sus estados financieros auditados', G([(f'<rect x="460" y="300
                                                           (stamp3('AUDITADO', 1300, 860, -8, size=80, col='#2ca58d'), .7, 'stamp')], head='ESTADOS FINANCIEROS', name='auditados'))
 at('Y según Réstorant Bísnes y varios analistas', PAPER((('Lo que dicen los documentos', 640, 330, 70, .1),), ((pill(640, 400, 'FUENTE: RESTAURANT BUSINESS Y ANALISTAS', '#5b2bb5', size=22), .5, 'pop'),),
                                                          (Polaroid('oficina', person3(760, 1000, 2.2, expr='think', **EJEC) + person3(1160, 1000, 2.2, expr='focus' if False else 'shock', **DUENO), 1330, 560, 620, 4, .3),), 'analistas'))
-at('En dos mil veintidós, la empresa de franquicias le pagaba cero', PB('PAGO A LA MATRIZ · “SERVICIOS DE ADMINISTRACIÓN”', [('2022', .01, '$0', '#a646ff', .1)], 'FUENTE: DOCUMENTOS DE FRANQUICIA'))
-at('En dos mil veintitrés, veinticuatro millones', PB('PAGO A LA MATRIZ · “SERVICIOS DE ADMINISTRACIÓN”', [('2022', .01, '$0', '#a646ff', .05), ('2023', .4, '$24 M', '#a646ff', .2)], 'FUENTE: DOCUMENTOS DE FRANQUICIA'))
+at('En dos mil veintidós, la empresa de franquicias le pagaba cero', PB('PAGO A LA MATRIZ · “SERVICIOS DE ADMINISTRACIÓN”', [('2022', .01, '$0', '#a646ff', .2), ('2023', .4, '$24 M', '#a646ff', PAGO_DT)], 'FUENTE: DOCUMENTOS DE FRANQUICIA'))
 at('En dos mil veinticuatro, treinta millones', PB('PAGO A LA MATRIZ · “SERVICIOS DE ADMINISTRACIÓN”', [('2022', .01, '$0', '#a646ff', .05), ('2023', .4, '$24 M', '#a646ff', .1), ('2024', .5, '$30 M', '#a646ff', .3)], 'FUENTE: DOCUMENTOS DE FRANQUICIA'))
 at('Y en dos mil veinticinco, sesenta millones', PB('PAGO A LA MATRIZ · “SERVICIOS DE ADMINISTRACIÓN”', [('2022', .01, '$0', '#a646ff', .05), ('2023', .4, '$24 M', '#a646ff', .1), ('2024', .5, '$30 M', '#a646ff', .15), ('2025', 1.0, '$60 M', '#ff2d95', .4)], 'FUENTE: DOCUMENTOS DE FRANQUICIA'))
 at('Más de ciento quince millones en tres años', PN('2023 – 2025', '+$115 M', 'DÓLARES EN TRES AÑOS', '', 'FUENTE: DOCUMENTOS DE FRANQUICIA', numcol='#ffd27a'))
@@ -379,7 +380,7 @@ at('Crámbol puede cobrar esas multas directo', I([(phone(960, 560, 1.15, bank_a
 at('Y si un franquiciado quiere cerrar', E('calle', [P(1300, 1.95, 975, keys=((0, dict(expr='think', look=(-.6, -.3))),), view='left', **DUENO)], props=((store(700, 850, 1.0, lit=False), 0, 'fade'),), name='quiere_cerrar'))
 at('Si cierra sin quitar rápido los letreros', I([(fine_ticket(640, 560, '$10,000', 'LETREROS'), .05, 'stamp'), (calendar(1360, 560, 'CADA DÍA', '+$500', .9, '#d61f7f'), .6, 'popbob')], name='letreros'))
 at('Y si cierra sin autorización', PN('CIERRE SIN AUTORIZACIÓN', '3 AÑOS', 'DE REGALÍAS POR PAGAR', '', 'FUENTE: RESTAURANT BUSINESS'))
-at('el comité que aprueba los cierres', E('oficina', [P(620 + i * 340, 1.9, 975, keys=((0, dict(expr='smug' if i != 1 else 'neutral', arm_l='cross', arm_r='cross')),), **EJEC) for i in range(3)], props=((stamp3('NINGUNO APROBADO', 960, 230, -4, size=80), .8, 'stamp'),), name='comite'))
+at('el comité que aprueba los cierres', E('oficina', [P(620 + i * 340, 1.9, 975, keys=((0, dict(expr='smug' if i != 1 else 'neutral', arm_l='cross', arm_r='cross')),), **EJEC) for i in range(3)], props=((stamp3('NINGUNO APROBADO', 960, 330, -4, size=72), .8, 'stamp'),), name='comite'))
 at('Ahora te quiero preguntar algo a ti', with_btn(LY('wink', title='TE PREGUNTO'), 'comment', .5))
 at('Si tuvieras un millón de dólares', I([(money_bag(560, 620, 1.4), .05, 'popbob'), (store(1300, 960, .75), .3, 'up'), (qmark_big(960, 620, 1.2), .6, 'pop')], head='¿LA ABRIRÍAS HOY?', name='abririas'))
 at('O prefieres seguir siendo el que hace la fila', E('calle', line_ppl(260, 6), props=((store(1600, 850, .9), 0, 'fade'),), screen=[TAG('¿O PREFIERES', 'HACER LA FILA?')], name='prefieres'))
@@ -449,11 +450,11 @@ at('Qué pasa con la fila cuando ya todos', E('calle', [P(1250, 1.85, 975, keys=
 at('Mientras tanto, en Estados Unidos, la sacudida', I([(hq(960, 1000, 1.0), .05, 'up')], extra=[Shake(crack(960, 560, .9), .4, 5, 9)], head='LA SACUDIDA', name='sacudida'))
 at('En mayo de este año, los dos primos', E('oficina', [P(760, 2.0, 975, keys=((0, dict(expr='sad')),), view='right', **JASON), P(1160, 2.0, 975, keys=((0, dict(expr='sad')),), view='left', **SAWYER)],
                                               screen=[TAG('MAYO 2026', 'DEJAN EL DÍA A DÍA')], name='primos_salen'))
-at('Después vinieron los despidos en la sede', E('oficina', [Actor(700 + i * 300, 975, 1.85, walk=(700 + i * 300, 2100, 1.6 + i * .3, 4.6 + i * .3), keys=((0, dict(expr='sad', arm_l='hold', arm_r='hold')),), prop='<rect x="-40" y="-190" width="80" height="56" rx="6" fill="#c9a77a"/>', view='right', **EMPL[i % 3]) for i in range(3)], name='despidos'))
+at('Después vinieron los despidos en la sede', E('oficina', [Actor(700 + i * 300, 975, 1.85, walk=(700 + i * 300, 1250 + i * 230, 1.0 + i * .3, 3.6 + i * .3), keys=((0, dict(expr='sad', arm_l='hold', arm_r='hold')),), prop='<rect x="-40" y="-190" width="80" height="56" rx="6" fill="#c9a77a"/>', view='right', **EMPL[i % 3]) for i in range(3)], name='despidos'))
 at('despidieron a casi todo el equipo', PN('EQUIPO DE APOYO A FRANQUICIADOS', '2', 'PERSONAS QUEDARON', '', 'FUENTE: RESTAURANT BUSINESS'))
 at('Y después, Magáuan hizo algo', PP('oficina', keys=((0, dict(expr='sad', look=(0, .3))),), name='mcgowan', **JASON))
 at('dijo que era su culpa', PQ('JASON MCGOWAN · ANTE SUS FRANQUICIADOS', 'ASUMIÓ LA CULPA', 'SEGÚN RESTAURANT BUSINESS'))
-at('Y en Línkedin escribió', I([(post_card(960, 520, 'Como líder, debí', 'anticiparlo antes.', 'Jason · en LinkedIn', 900, 1.1), .05, 'up')], name='linkedin'))
+at('Y en Línkedin escribió', I([(person3(420, 1000, 2.3, expr='sad', **JASON), .05, 'up'), (post_card(1140, 560, 'Como líder, debí', 'anticiparlo antes.', 'Jason · en LinkedIn', 760, 1.35), .3, 'up')], head='SU MENSAJE', name='linkedin'))
 at('Admitirlo tiene mérito', I([(bigcheck(960, 560, 160), .05, 'pop')], head='TIENE MÉRITO', name='merito'))
 at('Pero una disculpa no paga la renta', I([(doc_card(620, 200, 680, 680, 'RENTA DEL LOCAL', (('Mes', 'Diciembre'), ('Estado', 'Pendiente'))), .05, 'up'), (stamp3('NO SE PAGA SOLA', 960, 700, -8, size=80), .6, 'stamp')], name='renta2'))
 at('Para octubre, al menos cincuenta y siete', PN('A OCTUBRE DE 2026', '57', 'TIENDAS CERRADAS EN EL AÑO', '', 'FUENTE: RESTAURANT BUSINESS'))
@@ -480,7 +481,7 @@ at('Pero los números no dicen eso', I([(contract_doc(660, 200, 600, 680, 'LOS N
 at('Crámbol todavía tiene cerca de mil tiendas', US(dots=200, title='TODAVÍA: CERCA DE 1,000 TIENDAS', dots_t=.05))
 at('sus ventas totales superaron los mil trescientos', PN('2025 · VENTAS TOTALES', '$1,300 M', 'DÓLARES', '', 'FUENTE: TECHNOMIC', numcol='#7ff0d8'))
 at('más de cuatro veces lo que vendió la siguiente', PB('VENTAS 2025 · CADENAS DE GALLETAS', [('CRUMBL', 1.0, '4X', '#a646ff', .1), ('LA SIGUIENTE', .24, '1X', '#5b5f6e', .6)], 'FUENTE: TECHNOMIC'))
-at('A finales de ese año tenía más de doscientos contratos', I([(contract_doc(300 + i * 160, 220 + (i % 2) * 30, 420, 520, 'POR ABRIR', (), rot=-8 + i * 3), .05 + i * .1, 'up') for i in range(6)] + [(tag_price(1450, 860, '+200'), .8, 'stamp')], name='200'))
+at('A finales de ese año tenía más de doscientos contratos', I([(contract_doc(330 + i * 190, 270, 360, 470, '', (), rot=-6 + i * 2), .05 + i * .1, 'up') for i in range(6)] + [(tag_price(1480, 860, '+200'), .8, 'stamp')], head='CONTRATOS POR ABRIR', name='200'))
 at('la empresa se valuó en casi dos mil millones', PN('VALUACIÓN 2025 · DEUDA INCLUIDA', '~$2,000 M', 'DÓLARES', '', 'FUENTE: BLOOMBERG'))
 at('Incluso ahora, está probando un nuevo concepto', lambda a, b: (lambda sh: (sh.layers.append(LS(cake(1350, 760, .9), 1.0, 'popbob')), sh)[1])(panel_us(a, b, (('Ohio', .2),), title='OHIO · PASTELES', cam=(1.5, 1.6, (.6, .42), (.62, .43)))))
 at('Crámbol no está muerta', I([(store(960, 1000, 1.2), .05, 'fade'), (bigcheck(1500, 360, 90), .5, 'stamp')], head='NO ESTÁ MUERTA', name='no_muerta'))
@@ -489,7 +490,7 @@ at('Se le murió la ilusión', I([(store(960, 1000, 1.1, lit=False), .05, 'fade'
 at('Se le murió la confianza de cientos', E('calle', [P(400 + i * 280, 1.8, 975, keys=((0, dict(expr=('sad', 'angry', 'worried', 'sad', 'angry')[i], arm_l='cross', arm_r='cross')),), **(DUENA if i % 2 else DUENO)) for i in range(5)], screen=[TAG('CIENTOS DE DUEÑOS', 'SIN CONFIANZA')], name='confianza'))
 at('y hoy ni siquiera pueden ver', I([(contract_doc(640, 200, 640, 640, 'GANANCIA PROMEDIO', (('2022', '$300 MIL'), ('2026', '———'))), .05, 'up')], extra=[mg.HandCircle(1150, 400, 220, 60, t_in=.6, seed=9, col=(149, 45, 255))], name='ni_siquiera'))
 at('Y se le murió la novedad gratis', I([(phone_vid(760, 560, 1.0, pink_box(0, -40, .2), '0'), .05, 'up'), (stamp3('SIN NOVEDAD', 1360, 560, -8, size=90), .6, 'stamp')], name='novedad_gratis'))
-at('y los dos primos que lo empezaron todo', E('calle', [Actor(700, 975, 1.95, walk=(700, 2100, .3, 4.0), keys=((0, dict(expr='sad')),), view='right', **JASON), Actor(980, 975, 1.95, walk=(980, 2300, .4, 4.2), keys=((0, dict(expr='sad')),), view='right', **SAWYER)],
+at('y los dos primos que lo empezaron todo', E('calle', [Actor(700, 975, 1.95, walk=(700, 1350, .3, 3.6), keys=((0, dict(expr='sad')),), view='right', **JASON), Actor(980, 975, 1.95, walk=(980, 1650, .4, 3.8), keys=((0, dict(expr='sad')),), view='right', **SAWYER)],
                                                 props=((store(500, 850, .8, lit=False), 0, 'fade'),), name='se_van'))
 at('Ese es el karma de Crámbol', LD('EL KARMA', 'smug', kicker='SE LO BUSCÓ'))
 at('Lo construyó semana por semana', I([(menu_board(760, 560, .9), .05, 'up'), (calendar(1500, 560, 'SEMANA', '∞', .9, ROSA_D), .4, 'popbob')], name='semana_x_semana'))
@@ -499,7 +500,7 @@ at('y con cada dólar que subía a la central', lambda a, b: grid_shot(a, b, [(s
 at('Durante años, la caja rosa fue un buen negocio', I([(pink_box(960, 640, .8), .05, 'popbob'), (bigcheck(1520, 340, 80), .5, 'pop')], head='UN BUEN NEGOCIO', name='buen_negocio'))
 at('quedó claro quién estaba protegido', PC('CUANDO DEJÓ DE SERLO', ('LA CENTRAL', '✓', 'PROTEGIDA'), ('LAS TIENDAS', '✗', 'PAGARON LA CUENTA')))
 at('La central siguió cobrando', lambda a, b: grid_shot(a, b, [(hq(1350, 980, .95), .05, 'up'), (marker('SIGUIÓ COBRANDO', 700, 220, 90, '#2ca58d'), .2, 'wipe')], [Flow([(300, 800), (800, 650), (1220, 540)], n=8, period=1.4, t_in=.2)], name='siguio'))
-at('fueron los que apagaron la luz', E('bodega', [Actor(900, 975, 2.0, walk=(900, 2100, .8, 4.0), keys=((0, dict(expr='sad')),), view='right', **DUENA)], name='apagan_luz'))
+at('fueron los que apagaron la luz', E('bodega', [Actor(900, 975, 2.0, walk=(900, 1600, .8, 3.8), keys=((0, dict(expr='sad')),), view='right', **DUENA)], name='apagan_luz'))
 at('Esto fue Se Lo Buscaron', LD('SE LO BUSCARON', 'smug', kicker='ESTO FUE'))
 at('Si esta historia te dejó pensando', with_btn(I([(pink_box(760, 540, .5), .05, 'pop'), (lupe(1400, 540, .8, 'wink', ang=-12), .4, 'popbob')], head='UNA MARCA CADA SEMANA', name='suscribete'), 'sub', .3))
 at('ninguna empresa cae por casualidad', LD('NINGUNA CAE POR CASUALIDAD', 'focus', kicker='RECUERDA'))
@@ -507,7 +508,34 @@ at('Todas, de una forma u otra', endcard_dark)
 
 S = sorted(B, key=lambda b: b[0])
 S = [b for i, b in enumerate(S) if i + 1 == len(S) or S[i + 1][0] - b[0] > .3]
-from dinamica import split_fast as split
+import dinamica as _DN
+PUNCH_INS = [(1.04, 1.08, (.5, .52), (.5, .5)), (1.08, 1.05, (.48, .5), (.52, .5)), (1.06, 1.1, (.5, .5), (.5, .53)), (1.03, 1.08, (.52, .5), (.49, .51))]
+PUNCH_ESC = [(1.12, 1.17, (.44, .55), (.46, .55)), (1.18, 1.14, (.58, .52), (.56, .53)), (1.08, 1.12, (.5, .5), (.5, .52)),
+             (1.2, 1.24, (.5, .58), (.5, .57)), (1.15, 1.1, (.4, .53), (.42, .53)), (1.18, 1.22, (.6, .5), (.58, .51))]
+def split(shots, maxd=2.9, target=2.15):
+    """Como dinamica.split_fast, pero con reencuadres suaves que nunca cortan títulos ni objetos."""
+    import math
+    from engine import ease
+    out = []; k = 0; j = 0
+    for s_ in shots:
+        d = s_.t1 - s_.t0
+        if d <= maxd or getattr(s_, 'nosplit', False):
+            out.append(s_); continue
+        n = int(math.ceil(d / target)); step = d / n; s_.t1_full = s_.t1
+        kind = getattr(s_, 'kind', '')
+        cams = _DN.PUNCH_PANEL if kind == 'panel' else PUNCH_INS if kind in ('papel', 'inserto') else PUNCH_ESC
+        z0, z1, c0, c1 = s_.cam; p = ease(step / d)
+        prev = (z0 + (z1 - z0) * p, (c0[0] + (c1[0] - c0[0]) * p, c0[1] + (c1[1] - c0[1]) * p))
+        for i in range(n):
+            a, b = s_.t0 + i * step, s_.t0 + (i + 1) * step
+            if i == 0: sub = _DN.SubT(s_, a, b, s_.cam, cont=True); sub.flash = s_.flash
+            else:
+                cam = cams[k % len(cams)]; k += 1; j += 1
+                tr = _DN.SUB_TR[j % len(_DN.SUB_TR)] if j % 4 == 0 else None
+                sub = _DN.SubT(s_, a, b, cam, tr=tr, prev=prev); sub.trans = tr.__name__ if tr else 'move'
+                prev = (cam[1], cam[3])
+            out.append(sub)
+    return out
 
 class _Dummy:
     def __init__(self, t0, t1, kind, name):
@@ -533,6 +561,17 @@ def build():
     from dinamica import dinamizar
     from tiempos_crumbl import ST, TS
     ns, nk = dinamizar(shots, list(zip(TS, ST)))
+    import marca_crumbl as MC
+    from tiempos_crumbl import TT
+    starts = []; tf = 0.0
+    for n, (ph, tit) in enumerate(MC.CAPS, 1):
+        tf = TT(ph, tf); starts.append((tf - .12, n, tit))
+    # el capítulo empieza en el plano anclado a esa frase
+    st2 = []
+    for t, n, tit in starts:
+        sh0 = min((x for x in shots), key=lambda x: abs(x.t0 - t)); st2.append((sh0.t0, n, tit))
+    MC.brand(shots, st2)
+    MC.declutter(shots)
     print('dinamismo: stickers', ns, 'palabras', nk)
     return shots
 
