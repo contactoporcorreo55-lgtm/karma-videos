@@ -80,10 +80,12 @@ class Counter:
         if m:
             num = m.group(1).replace(' ', '').replace(' ', ''); self.dec = len(num.split(',')[1]) if ',' in num else 0
             self.val = float(num.replace(',', '.')); self.pre = txt[:m.start()]; self.suf = txt[m.end():]
+            if m.group(1)[-1:].isspace(): self.suf = ' ' + self.suf  # conserva el espacio antes de la unidad ('8 OCTOBRE', '178 M $')
     def text(self, lt):
         if not self.ok: return self.txt
         p = eout((lt - self.t_in) / self.dur)
         v = self.frm + (self.val - self.frm) * p
+        if self.dec == 0 and 1800 <= self.val <= 2100 and float(self.frm) >= 1000: return self.pre + str(int(round(v))) + self.suf  # años: sin separador
         return self.pre + _fmt(v, self.dec) + self.suf
     def draw(self, img, lt, dur):
         if lt < self.t_in: return

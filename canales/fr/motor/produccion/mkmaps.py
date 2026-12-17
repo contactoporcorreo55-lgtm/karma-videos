@@ -63,13 +63,13 @@ S = decode(U, 'states')
 UB = (-125, 24.3, -66.9, 49.5)
 PU = proj_fit(UB, (160, 160, 1600, 820), 38)
 out['us'] = {v[0]: path(v[1], PU, clip=UB) for k, v in S.items() if v[0] not in ('Alaska', 'Hawaii', 'Puerto Rico', 'Guam', 'American Samoa', 'United States Virgin Islands', 'Commonwealth of the Northern Mariana Islands')}
-out['us_pts'] = {k: [round(x, 1) for x in PU(*c)] for k, c in {'chicago': (-87.63, 41.88), 'fresno': (-119.79, 36.74), 'connecticut': (-72.7, 41.6), 'sanbernardino': (-117.29, 34.11), 'illinois': (-89.2, 40.0)}.items()}
+out['us_pts'] = {k: [round(x, 1) for x in PU(*c)] for k, c in {'chicago': (-87.63, 41.88), 'fresno': (-119.79, 36.74), 'connecticut': (-72.7, 41.6), 'sanbernardino': (-117.29, 34.11), 'illinois': (-89.2, 40.0), 'anaheim': (-117.91, 33.84), 'sandiego': (-117.16, 32.72), 'plano': (-96.70, 33.02), 'purchase': (-73.71, 41.04), 'santaclara': (-121.97, 37.40)}.items()}
 # Europa (Rumania, Rusia occidental, Francia, Turquía, Marruecos)
 EB = (-12, 33, 42, 60)
 PE = proj_fit(EB, (40, 60, 1840, 960), 47)
 EUIDS = ['250', '642', '643', '276', '724', '380', '826', '056', '528', '756', '040', '616', '203', '348', '100', '792', '504', '012', '788', '620', '372', '208', '752', '578', '246', '703', '705', '191', '070', '688', '499', '807', '008', '300', '196', '498', '804', '112', '440', '428', '233', '442', '470', '268', '051', '031', '434', '818', '368', '760', '422', '400', '376']
 out['eu'] = {i: path(C[i][1], PE, clip=EB) for i in EUIDS if i in C}
-out['eu_pts'] = {k: [round(v, 1) for v in PE(*c)] for k, c in {'mioveni': (24.94, 44.95), 'bucarest': (26.1, 44.43), 'moscou': (37.62, 55.75), 'paris': (2.35, 48.86), 'versailles': (2.13, 48.80),
+out['eu_pts'] = {k: [round(v, 1) for v in PE(*c)] for k, c in {'amsterdam': (4.90, 52.37), 'bruxelles': (4.35, 50.85), 'rome': (12.50, 41.90), 'madrid': (-3.70, 40.42), 'mioveni': (24.94, 44.95), 'bucarest': (26.1, 44.43), 'moscou': (37.62, 55.75), 'paris': (2.35, 48.86), 'versailles': (2.13, 48.80),
     'tanger': (-5.81, 35.76), 'bursa': (29.06, 40.18), 'gibraltar': (-5.35, 36.14), 'berlin': (13.4, 52.5), 'londres': (-0.12, 51.5)}.items()}
 out['fr_cities']['versailles'] = [round(v, 1) for v in P(2.13, 48.80)]
 json.dump(out, open('maps.json', 'w'))
