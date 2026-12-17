@@ -71,3 +71,11 @@ Antes de construir cada video, leer las últimas 5 fichas. Ningún punto se repi
   - Escenas llenas: etiqueta del capítulo arriba a la derecha y palabras clave (cifras y nombres) que aparecen justo cuando las dice la narración.
   - Mapa con columna "CÓMO EDITARLO" por toma: n.º de tomas y corte, movimiento, sonido. La guía SRT trae esas instrucciones.
   - Música: el editor puede cambiarla (documental/tensión, 90–100 BPM).
+
+### Estándar desde Polishop (17-dic): referencia "Prime" del canal DE (video dopamínico)
+- Cada idea tiene su imagen: una composición llena por frase (título con brillo + reflector, personaje o producto al centro, tarjetas laterales, ícono, sticker escrito a mano, etiqueta de tema).
+- Sonido en cada aparición: whoosh, pop, impacto, tipeo cuando se escribe texto.
+- Cambio de pantalla repentino: barridos de luz (streak), glitch y cuenta regresiva.
+- Textos centrados y sin amontonar, 1080p.
+- Material del editor siempre "vestido": marco con esquinas, título grande encima, sticker, ícono/flecha, etiqueta y logo BEM FEITO abajo a la derecha. Todo va en la pista única de overlays.
+- Reparto 60% Claude / 40% editor.
