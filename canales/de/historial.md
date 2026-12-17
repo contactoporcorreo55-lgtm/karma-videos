@@ -50,3 +50,18 @@ Edición de referencia (Nordsee, 20:18): apertura con tomas reales + precio en t
 - 7. Comentarios: botón a 10:02 (52 %) con sticker "Was zahlst du für Schokolade?" y a 18:00 · Suscribirse: 8:03 (41 %) y 18:16 (94 %).
 - 8. Música: piano en La menor a 84 BPM, tres colores de progresión (gancho / errores / karma).
 - 9. Tipos de gráfica: mapas (ruta Bern–Bratislava, flechas de comercio UE), bloques 3D (gramos, Marabou, 90/10), barras, líneas (cacao, precios Mondelez), contadores (337,5 Mio. €, 9 Mrd. $, 95 %, 90 %), citas, titulares en papel, cadenas de pasos, cuenta regresiva.
+
+### 2026-12-18 · Prime (Logan Paul & KSI)
+- Título: lo decide el dueño (en Trello: frase de karma). Nota: es el 7.º seguido con la misma fórmula; para los siguientes conviene rotar (consecuencia, pregunta, cifra).
+- Gancho del guion: escena (patio de escuela). Frase de cierre: versión A (repite la del video anterior; el guion ya estaba narrado).
+- 1. Apertura: animación de la mascota/muñecos en la ciudad con "HERBST 2023" (distinta a Toblerone, que abrió con toma real) → hueco real de patio → mano con botella → cuadrícula "KEIN HANDY/SNEAKER/GAME".
+- 2. Proporción: ~60 % animación / ~40 % tomas reales (85 huecos, 462 s), todos a pantalla completa, sin recuadros.
+- 3. Orden de bloques: gancho 1:25 → contexto (enemigos → socios) → Fehler 1 Knappheit (3:21) → Fehler 2 Koffein (3:05) → suscribirse → Fehler 3 Hype (3:12) → dueño real (Congo Brands) → karma largo (4:52) → equilibrio → futuro → comentarios → adelanto → patio final → cierre.
+- 4. Duración de planos: media de 4,0 s en los primeros 8 min (Toblerone: 5,2 s), con cámara continua.
+- 5. Capítulos: Fehler 1 = cuadrícula azul, Fehler 2 = fondo negro, Fehler 3 = papel crema (rotado respecto a Toblerone), Karma = negro.
+- 6. Transiciones: mismas del canal; nuevo: palabras clave (chips) que entran con la voz en planos de animación y en los huecos reales.
+- 7. Comentarios: 7:24 (38 %, botón sobre toma real) y 18:07 · Suscribirse: 9:06 (47 %) y 18:22.
+- 8. Música: piano en Si menor a 92 BPM, con pulso desde el segundo 0 (Toblerone: La menor, 84 BPM).
+- 9. Gráficas: mapa mundial nuevo (welt.json: UK, USA, AUS, SVN, POL, AUT, Kentucky), botellas y latas animadas, comparación de cafeína (barras + tazas), bloques 3D (límite infantil), contadores, línea de caída, citas y titulares.
+- Entrega: UNA pista de overlays (QuickTime Animation con alfa, 19:20) en lugar de archivos sueltos; instrucciones por hueco (tomas, movimiento, extras, sonido); SRT con marcadores para Filmora.
+- Incidencia: la narración tenía 86 s de ruido (9:18–10:44); se cortó y quedó un hueco de 7 s para la frase faltante.

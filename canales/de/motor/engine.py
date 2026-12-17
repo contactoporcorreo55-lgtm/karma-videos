@@ -102,7 +102,7 @@ def lerp(a, b, t): return a + (b - a) * t
 _tc = {}
 def hexrgb(h): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 def text_tile(txt, fname, size, color=TXT, spacing=0, glow=0, glowcol=None, var=None, stroke=0, strokecol='#000000', shadow=0):
-    txt = txt.replace('ē', 'e').replace('Ē', 'E').replace('→', '>')
+    txt = txt.replace('ē', 'e').replace('Ē', 'E').replace('→', '>').replace('≈', '~').replace('≠', '=/=').replace('↓', '').replace('×', 'x')
     key = (txt, fname, size, color, spacing, glow, glowcol, var, stroke, shadow)
     if key in _tc: return _tc[key]
     f = font(fname, size, var)

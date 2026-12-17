@@ -155,7 +155,7 @@ unter nach vor bis um es er sie wir ihr ich du dir dich mich mir sich uns euch m
 genau einmal mehr sehr kein keine keinen eben also alles etwas dabei damit dafür daran darauf dort ganz immer wieder'''.split())
 def key_words(words, a, b, k=3):
     c = [w for w in words if a + .15 <= w['s'] < b - .5]
-    good = [w for w in c if (w['w'].strip('.,!?:;„“"…').lower() not in STOP and len(w['w'].strip('.,!?:;„“"…')) >= 5) or any(ch.isdigit() for ch in w['w'])]
+    good = [w for w in c if not w['w'].startswith('-') and w['w'].strip('.,!?:;„“"…').upper() not in ('GEITO','PEF') and (w['w'].strip('.,!?:;„“"…').lower() not in STOP and len(w['w'].strip('.,!?:;„“"…')) >= 5) or any(ch.isdigit() for ch in w['w'])]
     good = sorted(sorted(good, key=lambda w: -len(w['w']))[:k], key=lambda w: w['s'])
     return good
 def kinetic(sh, words, positions=((380, 400), (1540, 560), (380, 740)), size=130):
@@ -172,6 +172,39 @@ def kinetic(sh, words, positions=((380, 400), (1540, 560), (380, 740)), size=130
         if t.shape[1] > 600: t = cv2.resize(t, (600, int(t.shape[0] * 600 / t.shape[1])), interpolation=cv2.INTER_AREA)
         x, y = positions[i % len(positions)]
         out.append(Layer({'img': t, 'x': x - t.shape[1] / 2, 'y': y - t.shape[0] / 2}, w['s'] - sh.t0, 'slam', .16, world=False))
+    return out
+
+# ---------------------------------------------------------------- chips de palabras clave en huecos libres (densidad)
+SPOTS = [(70, 60, 'l'), (1850, 60, 'r'), (70, 880, 'l'), (1850, 880, 'r'), (70, 470, 'l'), (1850, 470, 'r')]
+def _occupied(sh):
+    R = []
+    for L in list(sh.screen):
+        if isinstance(L, Layer) and L.tile is not None:
+            h, w = L.tile['img'].shape[:2]; R.append((L.tile['x'], L.tile['y'], w, h))
+    for L in list(sh.layers):
+        if isinstance(L, Layer) and getattr(L, 'tile', None) is not None and L.tile['img'].shape[1] < WW * .9:
+            h, w = L.tile['img'].shape[:2]; R.append((L.tile['x'] / S, L.tile['y'] / S, w / S, h / S))
+    return R
+def _free(rect, R, pad=30):
+    x, y, w, h = rect
+    return all(x + w + pad < a or a + c + pad < x or y + h + pad < b or b + d + pad < y for a, b, c, d in R)
+def chips(sh, words, maxn=2, style=0):
+    kw = key_words(words, sh.t0, sh.t1, k=maxn)
+    if not kw: return []
+    R = _occupied(sh); out = []
+    for i, w in enumerate(kw):
+        txt = w['w'].strip('.,!?:;„“"…').upper()
+        if len(txt) > 16: continue
+        col = ['#D9A657', '#E0622A', '#CE3859', '#1F9E6E'][(style + i) % 4]
+        t = text_tile(txt, 'ixb', 44, '#FFF4E6', 3)
+        h_, w_ = t.shape[:2]; box = np.zeros((h_ + 36, w_ + 64, 4), np.uint8); box[..., :3] = bgr('#17181B'); box[..., 3] = 235
+        cv2.rectangle(box, (2, 2), (box.shape[1] - 3, box.shape[0] - 3), bgr(col) + (255,), 5, cv2.LINE_AA)
+        engine.blend(box, t, 32, 18)
+        for sx, sy, side in SPOTS:
+            x = sx if side == 'l' else sx - box.shape[1]; rect = (x, sy, box.shape[1], box.shape[0])
+            if _free(rect, R):
+                R.append(rect)
+                lay = Layer({'img': box, 'x': x, 'y': sy}, max(0, w['s'] - sh.t0), 'slam', .16, world=False); out.append(lay); break
     return out
 
 # ---------------------------------------------------------------- mapa vivo (mundo)
@@ -254,6 +287,15 @@ def apply(shots, words, hook_end=495.0):
         if kind == 'headline': sh.screen.append(draw_ellipse(960, 480, 600, 150, 1.0, col='#CE3859', rot=-3) if k % 2 else brackets(960, 480, 1150, 260, .9, col='#CE3859'))
         if kind == 'chapter': sh.screen.append(underline(560, 1360, 655, .9, col='#E0622A') if k % 2 else marker_bar(540, 1380, 650, 24, .9))
         if kind == 'closeup': sh.screen += kinetic(sh, words)
+        elif CHIPS[0] and dur > 2.2 and not getattr(sh, 'nochips', False): sh.screen += chips(sh, words, 2 if dur > 4 else 1, k)
+    return shots
+CHIPS = [False]
+
+def enrich_real(shots, words):
+    """Huecos del editor: además del texto principal, palabras clave que entran con la voz (van en la pista de overlays)."""
+    for k, sh in enumerate(shots):
+        if getattr(sh, 'kind', '') != 'real': continue
+        sh.screen += chips(sh, words, 2 if sh.t1 - sh.t0 > 4 else 1, k + 1)
     return shots
 
 # ---------------------------------------------------------------- transiciones + sacudida (post por cuadro)

@@ -108,6 +108,7 @@ def icon_line(kind, x, y, s=1, col='#F3D9A4'):
         'bear': '<path d="M-80,40 q0,-80 60,-80 q20,-30 50,-10 q40,10 40,50 q30,20 10,50 l-140,10 q-30,-6 -20,-20z"/>',
         'flag': '<path d="M-80,100 V-100 M-80,-90 H90 L60,-40 L90,10 H-80"/>',
         'factory': '<path d="M-110,90 V-20 L-60,-60 V-20 L-10,-60 V-20 L40,-60 V-20 L110,-20 V90Z M70,-20 V-100 H100 V-20"/>',
+        'warn': '<path d="M0,-95 L105,85 H-105Z"/><path d="M0,-30 V25"/><circle cx="0" cy="55" r="6"/>',
         'question': '<path d="M-40,-50 Q-40,-100 0,-100 Q50,-100 50,-55 Q50,-20 0,0 V30"/><circle cx="0" cy="75" r="8"/>',
     }[kind]
     return f'<g transform="translate({x},{y}) scale({s})" fill="none" stroke="{col}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">{P}</g>'
@@ -461,7 +462,7 @@ def ov_icon(kind, x, y, t_in=.4, size=200):
         elif kind == 'q': body = f'<text x="0" y="{s*.35}" text-anchor="middle" font-family="Bebas Neue" font-size="{s}" fill="#F3D9A4">?</text>'
         elif kind == 'bang': body = f'<text x="0" y="{s*.35}" text-anchor="middle" font-family="Bebas Neue" font-size="{s}" fill="#CE3859">!!!</text>'
         elif kind == 'no': body = f'<circle cx="0" cy="0" r="{s*.42}" fill="none" stroke="#CE3859" stroke-width="{s*.08}"/><path d="M{-s*.3},{s*.3} L{s*.3},{-s*.3}" stroke="#CE3859" stroke-width="{s*.08}"/>'
-        else: body = ''
+        else: body = icon_line(kind, 0, 0, s / 200)
         _icache[k] = svg_layer(f'<g transform="translate(960,540)" filter="url(#glow)">{body}</g>')
     t = _icache[k]
     return Layer({'img': t['img'], 'x': x - t['img'].shape[1] / 2 / 1.0, 'y': y - t['img'].shape[0] / 2}, t_in, 'pop', .35, world=False)
