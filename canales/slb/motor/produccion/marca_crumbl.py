@@ -19,14 +19,17 @@ def _scr(body):
 
 # ------------------------------------------------------------------ sello fijo del canal
 _BUG = {}
+BUG_POS = 'tl'
 def bug_tile():
-    if 'b' not in _BUG:
-        body = (f'<g transform="translate(70,62) scale(.34)">{lupe(0, 0, 1, "smug", ang=-14)}</g>'
+    if BUG_POS not in _BUG:
+        ox, oy = (0, 0) if BUG_POS == 'tl' else (1920 - 400, 1080 - 104)
+        body = (f'<g transform="translate({ox},{oy})"><g transform="translate(70,62) scale(.34)">{lupe(0, 0, 1, "smug", ang=-14)}</g>'
                 '<rect x="104" y="30" width="268" height="54" rx="27" fill="#120a24" fill-opacity=".72" stroke="#a646ff" stroke-width="3"/>'
-                '<text x="238" y="68" text-anchor="middle" font-family="SLB Display" font-size="34" letter-spacing="3" fill="#ffffff">SE LO BUSCARON</text>')
-        _BUG['b'] = _scr(body)
-    return _BUG['b']
+                '<text x="238" y="68" text-anchor="middle" font-family="SLB Display" font-size="34" letter-spacing="3" fill="#ffffff">SE LO BUSCARON</text></g>')
+        _BUG[BUG_POS] = _scr(body)
+    return _BUG[BUG_POS]
 BUG_RECT = (20, 10, 360, 95)
+def bug_rect(): return BUG_RECT if BUG_POS == 'tl' else (1920 - 380, 1080 - 94, 1900, 1070)
 
 class BrandBug:
     world = False
@@ -150,7 +153,7 @@ def declutter(shots, protect=()):
         stk = [L for L in sh.screen if isinstance(L, (DN.Sticker, DN.Kinetic, DN.NumBadge))]
         if not stk: continue
         m = content_mask(sh)
-        m[BUG_RECT[1] // 8:BUG_RECT[3] // 8 + 1, BUG_RECT[0] // 8:BUG_RECT[2] // 8 + 1] = 1
+        bx0, by0, bx1, by1 = bug_rect(); m[by0 // 8:by1 // 8 + 1, bx0 // 8:bx1 // 8 + 1] = 1
         for L in sh.screen:
             if isinstance(L, ChapterTag):
                 x0, y0, x1, y1 = L.rect(); m[int(y0 // 8):int(y1 // 8) + 1, int(x0 // 8):int(x1 // 8) + 1] = 1
