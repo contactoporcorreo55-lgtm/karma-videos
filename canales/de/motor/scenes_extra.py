@@ -40,7 +40,7 @@ FLAV = {'blau': ('#2a7bff', '#8fd3ff'), 'rot': ('#e3264f', '#ff9db0'), 'gelb': (
 def bottle(x, y, s=1.0, flav='blau', label='PRIME', ice=False):
     """Botella deportiva genérica de colores (sin logotipo de marca, solo el nombre en texto)."""
     c1, c2 = FLAV[flav]
-    return (f'<g transform="translate({x},{y}) scale({s})">'
+    return (f'<g transform="translate({x},{y}) scale({s})"><!--hero-->'
             f'<rect x="-34" y="-330" width="68" height="44" rx="8" fill="#1d1d24" stroke="#fff" stroke-opacity=".25"/>'
             f'<path d="M-30,-290 L30,-290 L58,-230 L70,-160 L70,250 Q70,290 30,290 L-30,290 Q-70,290 -70,250 L-70,-160 L-58,-230 Z" fill="{c1}"/>'
             f'<path d="M-44,-225 L-50,240" stroke="{c2}" stroke-width="14" stroke-linecap="round" opacity=".55"/>'
@@ -49,7 +49,7 @@ def bottle(x, y, s=1.0, flav='blau', label='PRIME', ice=False):
             + ('<text x="0" y="90" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="#e2fbff">ICE</text>' if ice else '')
             + '</g>')
 def can(x, y, s=1.0, col='#e3264f', label='ENERGY', mg=None):
-    return (f'<g transform="translate({x},{y}) scale({s})">'
+    return (f'<g transform="translate({x},{y}) scale({s})"><!--hero-->'
             f'<rect x="-70" y="-200" width="140" height="400" rx="22" fill="{col}"/><rect x="-70" y="-200" width="140" height="26" rx="12" fill="#cfd3dc"/>'
             f'<rect x="-70" y="174" width="140" height="26" rx="12" fill="#9aa0ad"/><path d="M-52,-160 L-52,160" stroke="#fff" stroke-width="10" opacity=".35"/>'
             f'<text x="0" y="10" text-anchor="middle" font-family="Bebas Neue" font-size="54" fill="#fff" transform="rotate(-90 0 0)">{label}</text>'

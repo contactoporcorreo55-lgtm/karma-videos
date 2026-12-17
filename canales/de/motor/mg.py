@@ -175,7 +175,7 @@ def kinetic(sh, words, positions=((380, 400), (1540, 560), (380, 740)), size=130
     return out
 
 # ---------------------------------------------------------------- chips de palabras clave en huecos libres (densidad)
-SPOTS = [(70, 60, 'l'), (1850, 60, 'r'), (70, 880, 'l'), (1850, 880, 'r'), (70, 470, 'l'), (1850, 470, 'r')]
+SPOTS = [(70, 92, 'l'), (1850, 92, 'r'), (70, 880, 'l'), (1850, 880, 'r'), (70, 470, 'l'), (1850, 470, 'r')]
 def _occupied(sh):
     R = []
     for L in list(sh.screen):
@@ -188,8 +188,31 @@ def _occupied(sh):
 def _free(rect, R, pad=30):
     x, y, w, h = rect
     return all(x + w + pad < a or a + c + pad < x or y + h + pad < b or b + d + pad < y for a, b, c, d in R)
+_RECENT = []
+FIX = {'PRAME': 'PRIME', 'PREM': 'PRIME', 'PRAIM': 'PRIME'}
+def _screen_text(sh):
+    import re
+    t = ' '.join(getattr(L, 'svg', '') or '' for L in list(sh.layers) + list(sh.screen)) + ' ' + ' '.join(getattr(L, 'desc', '') or '' for L in sh.screen)
+    t += ' ' + str(getattr(sh, 'title_txt', '')) + ' ' + str(getattr(sh, 'real', {}) or '')
+    return ' '.join(re.findall(r'>([^<>]+)<', t)).upper() + ' ' + t.upper()
+def noun_words(words, a, b, sh, k=2):
+    c = [(i, w) for i, w in enumerate(words) if a + .15 <= w['s'] < b - .6]
+    txt = _screen_text(sh); out = []
+    for i, w in c:
+        core = w['w'].strip('.,!?:;„“"…()')
+        if not core or core.startswith('-') or '-' == core[-1]: continue
+        prev = words[i - 1]['w'] if i else '.'
+        digit = any(ch.isdigit() for ch in core)
+        if not digit and (not core[0].isupper() or prev.rstrip()[-1:] in '.!?' or len(core) < 5 or core.lower() in STOP): continue
+        if digit and len(core) < 3: continue
+        u = FIX.get(core.upper(), core.upper())
+        if u in txt or u in _RECENT or len(u) > 16 or any(o['w'] == u for o in out): continue
+        out.append(dict(w, w=u))
+    out = sorted(sorted(out, key=lambda w: -len(w['w']))[:k], key=lambda w: w['s'])
+    for w in out: _RECENT.append(w['w']); del _RECENT[:-10]
+    return out
 def chips(sh, words, maxn=2, style=0):
-    kw = key_words(words, sh.t0, sh.t1, k=maxn)
+    kw = noun_words(words, sh.t0, sh.t1, sh, k=maxn)
     if not kw: return []
     R = _occupied(sh); out = []
     for i, w in enumerate(kw):
@@ -204,7 +227,7 @@ def chips(sh, words, maxn=2, style=0):
             x = sx if side == 'l' else sx - box.shape[1]; rect = (x, sy, box.shape[1], box.shape[0])
             if _free(rect, R):
                 R.append(rect)
-                lay = Layer({'img': box, 'x': x, 'y': sy}, max(0, w['s'] - sh.t0), 'slam', .16, world=False); out.append(lay); break
+                lay = Layer({'img': box, 'x': x, 'y': sy}, max(0, w['s'] - sh.t0), 'slam', .16, world=False); lay.desc = f'palabra clave «{txt}»'; out.append(lay); break
     return out
 
 # ---------------------------------------------------------------- mapa vivo (mundo)
@@ -260,16 +283,21 @@ def apply(shots, words, hook_end=495.0):
             elif amb == 'sparks': sh.screen.insert(0, sparks(26, k))
             else: sh.screen.insert(0, light_sweep(.4 + (k % 3) * .3))
         heroes = [L for L in sh.layers if isinstance(L, Layer) and getattr(L, 'svg', '') and L.tile is not None
-                  and any(m in L.svg for m in ('#E8B83A', '#cfd8e6', 'Q90,-60 90,10', '#D52B1E'))]
+                  and any(m in L.svg for m in ('#E8B83A', '#cfd8e6', 'Q90,-60 90,10', '#D52B1E', '<!--hero-->'))]
         bars = [L for L in sh.layers if getattr(L, 'svg', '') and '#E8B83A' in L.svg and L.tile is not None]
         for b in bars: sh.layers.append(sheen(b, period=2.2 + (k % 4) * .4))
-        if kind in ('product', 'grid', 'black', 'stage') and heroes:
+        if kind in ('product', 'grid', 'black', 'stage', 'figs', 'paper') and heroes:
             cx, cy, sz = _bbox_center(heroes[0])
             h = pick('hero', ['rays', 'rings', 'rays_fast', 'none'], k)
             if h == 'rays': sh.layers.insert(0, rays(cx, cy, min(700, max(380, sz * .75)), t_in=heroes[0].t_in))
             elif h == 'rays_fast': sh.layers.insert(0, rays(cx, cy, min(800, max(420, sz * .85)), col='#E0622A', t_in=heroes[0].t_in, speed=-16))
             elif h == 'rings': sh.layers.insert(0, pulse_rings(cx, cy, heroes[0].t_in + .1, R=min(520, max(300, sz * .6))))
         if kind == 'map': sh.layers.append(map_life(sh))
+        if kind == 'grid': sh.screen.insert(0, scanline(k))
+        if kind == 'paper':
+            sh.screen.insert(0, particles(12, seed=k, rise=30))
+            sh.screen.insert(1, tape(k))
+        if kind in ('figs', 'city'): sh.screen.insert(0, sparks(16, k))
         if kind == 'line' and hasattr(sh, 'linepts'): sh.layers.append(line_head(sh))
         hud = sh.hud or {}
         if kind == 'black' and 'counter' in hud:
@@ -287,7 +315,7 @@ def apply(shots, words, hook_end=495.0):
         if kind == 'headline': sh.screen.append(draw_ellipse(960, 480, 600, 150, 1.0, col='#CE3859', rot=-3) if k % 2 else brackets(960, 480, 1150, 260, .9, col='#CE3859'))
         if kind == 'chapter': sh.screen.append(underline(560, 1360, 655, .9, col='#E0622A') if k % 2 else marker_bar(540, 1380, 650, 24, .9))
         if kind == 'closeup': sh.screen += kinetic(sh, words)
-        elif CHIPS[0] and dur > 2.2 and not getattr(sh, 'nochips', False): sh.screen += chips(sh, words, 2 if dur > 4 else 1, k)
+        elif CHIPS[0] and dur > 2.2 and not getattr(sh, 'nochips', False): sh.screen += chips(sh, words, 2 if dur > 5.5 else 1, k)
     return shots
 CHIPS = [False]
 
@@ -295,7 +323,7 @@ def enrich_real(shots, words):
     """Huecos del editor: además del texto principal, palabras clave que entran con la voz (van en la pista de overlays)."""
     for k, sh in enumerate(shots):
         if getattr(sh, 'kind', '') != 'real': continue
-        sh.screen += chips(sh, words, 2 if sh.t1 - sh.t0 > 4 else 1, k + 1)
+        sh.screen += chips(sh, words, 2 if sh.t1 - sh.t0 > 5.5 else 1, k + 1)
     return shots
 
 # ---------------------------------------------------------------- transiciones + sacudida (post por cuadro)
@@ -377,3 +405,89 @@ def make_fx(shots, karma_times=()):
         return fr
     fx.cuts = cuts
     return fx
+
+
+def tape(k):
+    """Cinta adhesiva en las esquinas del papel (decoración de marca)."""
+    im = np.zeros((H, W, 4), np.uint8); col = bgr('#D9A657')
+    for (cx, cy, ang) in ((150, 150, -35), (W - 150, 150, 35), (150, H - 120, 35), (W - 150, H - 120, -35))[: 2 + k % 3]:
+        box = cv2.boxPoints(((cx, cy), (230, 56), ang)).astype(np.int32)
+        cv2.fillPoly(im, [box], col + (150,), cv2.LINE_AA)
+    lay = Layer({'img': im, 'x': 0, 'y': 0}, .05, 'fade', .3, world=False); return lay
+def scanline(k):
+    """Línea de neón que recorre la cuadrícula azul."""
+    def f(img, lt, dur):
+        y = int(((lt * 260 + k * 137) % (H + 300)) - 150)
+        for d, a in ((0, 1.0), (10, .45), (24, .2)):
+            yy = y - d
+            if 0 <= yy < H: cv2.line(img, (0, yy), (W, yy), tuple(int(c * a) for c in bgr('#7C6CFF')), 3, cv2.LINE_AA)
+    return Fn(f, world=False)
+
+# ---------------------------------------------------------------- marca: barra de progreso del canal + marco de huecos reales
+def _tracker_tiles(sections):
+    tiles = []
+    for cur in range(len(sections)):
+        parts = []
+        logo = text_tile('SELBST SCHULD', 'bebas', 44, '#F3D9A4', 2)
+        parts.append(('logo', logo))
+        for j, (_, _, name) in enumerate(sections):
+            parts.append((j, text_tile(name, 'ixb', 23, '#F3D9A4' if j == cur else ('#FFF4E6' if j < cur else '#a397ab'), 2)))
+        gap = 30; W_ = sum(p[1].shape[1] for p in parts) + gap * (len(parts) - 1) + 60 + 22; H_ = 58
+        im = np.zeros((H_, W_, 4), np.uint8); im[..., :3] = bgr('#120E14'); im[..., 3] = 215
+        cv2.rectangle(im, (1, 1), (W_ - 2, H_ - 2), bgr('#D9A657') + (255,), 2, cv2.LINE_AA)
+        x = 24; pos = {}
+        for key, t in parts:
+            y = (H_ - t.shape[0]) // 2
+            engine.blend(im, t, x, y); pos[key] = (x, t.shape[1]); x += t.shape[1] + gap
+            if key == 'logo':
+                cv2.line(im, (x - gap // 2 - 2, 10), (x - gap // 2 - 2, H_ - 10), bgr('#D9A657') + (255,), 2, cv2.LINE_AA)
+        tiles.append((im, pos))
+    return tiles
+_TT = {}
+def tracker(sh, sections):
+    key = tuple(sections)
+    if key not in _TT: _TT[key] = _tracker_tiles(sections)
+    tiles = _TT[key]
+    def f(img, lt, dur):
+        t = sh.t0 + lt
+        j = max(i for i, (a, b, _) in enumerate(sections) if t >= a - 1e-6) if t >= sections[0][0] else 0
+        im, pos = tiles[j]; a, b, _ = sections[j]
+        x0 = 30; y0 = 12
+        engine.blend(img, im, x0, y0)
+        px, pw = pos[j]; p = min(1, max(0, (t - a) / max(1, b - a)))
+        cv2.line(img, (x0 + px, y0 + 50), (x0 + px + int(pw * p), y0 + 50), bgr('#E0622A') + ((255,) if img.shape[2] == 4 else ()), 3, cv2.LINE_AA)
+        if t - a < 1.2:                                   # destello al entrar en una sección nueva
+            g = (t - a) / 1.2; gx = int(x0 + g * (im.shape[1] + 200) - 100)
+            cv2.line(img, (gx, y0 + 4), (gx - 30, y0 + 54), bgr('#FFF4E6') + ((255,) if img.shape[2] == 4 else ()), 6, cv2.LINE_AA)
+    return Fn(f, world=False)
+
+_VIGA = None
+def real_frame(sh):
+    """Marco de marca sobre la toma real: viñeta suave, esquinas doradas que entran, línea de luz."""
+    global _VIGA
+    if _VIGA is None:
+        yy, xx = np.mgrid[0:H, 0:W]; d = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+        a = np.clip((d - .62) / .75, 0, 1) ** 1.5 * 150
+        _VIGA = np.zeros((H, W, 4), np.uint8); _VIGA[..., :3] = bgr('#0E0B09'); _VIGA[..., 3] = a.astype(np.uint8)
+        global _VMUL
+        _VMUL = cv2.merge([(255 - a).astype(np.uint8)] * 3)
+    def f(img, lt, dur):
+        if img.shape[2] == 4: engine.blend(img, _VIGA, 0, 0)
+        else: cv2.multiply(img, _VMUL, dst=img, scale=1 / 255)
+        p = ease(lt / .35); L = int(90 * p); m = 34; th = 5; col = bgr('#D9A657') + ((255,) if img.shape[2] == 4 else ())
+        for (cx, cy, sx, sy) in ((m, 96, 1, 1), (W - m, m, -1, 1), (m, H - m, 1, -1), (W - m, H - m, -1, -1)):
+            if L > 2:
+                cv2.line(img, (cx, cy), (cx + sx * L, cy), col, th, cv2.LINE_AA); cv2.line(img, (cx, cy), (cx, cy + sy * L), col, th, cv2.LINE_AA)
+        if lt < .6:                                      # barrido de luz al entrar
+            gx = int(-200 + lt / .6 * (W + 400))
+            cv2.line(img, (gx, 0), (gx - 260, H), bgr('#F3D9A4') + ((110,) if img.shape[2] == 4 else ()), 26, cv2.LINE_AA)
+    return Fn(f, world=False)
+
+def brand(shots, sections, end_hide=1e9):
+    for sh in shots:
+        kind = getattr(sh, 'kind', '')
+        if kind == 'real':
+            fr_ = real_frame(sh); fr_.desc = 'marco de marca (esquinas doradas, viñeta, barrido de luz)'; sh.screen.insert(0, fr_)
+        if kind in ('chapter', 'countdown') or sh.t0 >= end_hide: continue
+        tr_ = tracker(sh, sections); tr_.desc = 'barra SELBST SCHULD de capítulos'; sh.screen.append(tr_)
+    return shots

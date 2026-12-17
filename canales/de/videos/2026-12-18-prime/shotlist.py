@@ -13,6 +13,17 @@ PRESS = 'Prensa oficial de PRIME (drinkprime.com / prensa) – solo fotos de pro
 WIKI = 'Wikimedia Commons (foto CC con atribución)'
 NOCLIP = 'NO usar clips de sus videos, streams, entrevistas ni noticieros: solo foto CC'
 
+def _wrap_title(fn):
+    def w(*a, **k):
+        sh = fn(*a, **k)
+        sh.title_txt = ' '.join(str(x) for x in list(a[2:]) + list(k.values()) if isinstance(x, (str, tuple, list)))
+        return sh
+    return w
+for _n in ('paper', 'stage', 'black', 'grid', 'figs', 'iso', 'bars2', 'line', 'quote', 'headline', 'chapter', 'welt', 'closeup', 'tob_scene'):
+    globals()[_n] = _wrap_title(globals()[_n])
+def PHONE(x, y): return f'<g transform="translate({x},{y})" fill="none" stroke="#F3D9A4" stroke-width="10"><rect x="-60" y="-110" width="120" height="220" rx="20"/><path d="M-20,-88 H20"/><circle cx="0" cy="84" r="9"/></g>'
+def SHOE(x, y): return f'<g transform="translate({x},{y})" fill="none" stroke="#F3D9A4" stroke-width="10" stroke-linejoin="round"><path d="M-120,40 L-110,-50 Q-60,-40 -40,-70 L10,-20 Q60,0 110,10 Q130,20 125,45 Z"/><path d="M-120,40 H125 V60 H-120 Z"/><path d="M-30,-40 L-10,-50 M-15,-25 L5,-35"/></g>'
+def PAD(x, y): return f'<g transform="translate({x},{y})" fill="none" stroke="#F3D9A4" stroke-width="10" stroke-linejoin="round"><path d="M-110,-40 Q-120,-60 -90,-60 H90 Q120,-60 110,-40 L125,50 Q130,90 95,80 L60,40 H-60 L-95,80 Q-130,90 -125,50 Z"/><path d="M-70,-20 V20 M-90,0 H-50"/><circle cx="55" cy="-10" r="8"/><circle cx="80" cy="12" r="8"/></g>'
 def _d(lay, d):
     lay.desc = d; return lay
 import scenes_de as _sd, scenes_extra as _se
@@ -51,10 +62,10 @@ SH = [
 (4.5, R_('junge_flasche_rucksack.mp4', 'Primer plano: una mano saca una botella deportiva de colores de una mochila (botella genérica o PRIME si hay foto de prensa).', 'Kind zieht Flasche aus Rucksack, Hand Trinkflasche Rucksack Nahaufnahme', STOCK + ' / grabación propia',
         ov=[stk('Was ist das?!', 1450, 260, .4), ov_icon('arrow', 1180, 600, 1.0, 220)], ed='Cámara lenta al 70 % en el momento en que sale la botella. Destello blanco de 2 cuadros al salir. Sonido: "whoosh" + "pop".')),
 (7.0, lambda a, b: X(figs(a, b, [(960, 900, 1.3, ORANGE, {'face': 'smile'}), (560, 920, 1.1, '#3a2f4a', {'face': 'smile'}), (1360, 920, 1.1, '#4a2f38', {'face': 'smile', 'flip': True})], bg='city',
-                    extra=[it(bottle(960, 470, .55, 'blau'), .2), it(icon_line('eye', 560, 560, .6), .5), it(icon_line('eye', 1360, 560, .6), .6)]), stk('alle wollen sie', 1500, 220, .5))),
-(10.5, lambda a, b: X(grid(a, b, items=[it(icon_line('bubble', 420, 560, 1.0), .05), lb(420, 760, 'HANDY', 60, '#F3D9A4', .1), it(f'<path d="M300,440 L540,680 M540,440 L300,680" stroke="#CE3859" stroke-width="16"/>', .5, 'stamp'),
-                                       it(icon_line('flag', 960, 560, 1.0), .9), lb(960, 760, 'SNEAKER', 60, '#F3D9A4', .95), it(f'<path d="M840,440 L1080,680 M1080,440 L840,680" stroke="#CE3859" stroke-width="16"/>', 1.4, 'stamp'),
-                                       it(icon_line('chart', 1500, 560, 1.0), 1.8), lb(1500, 760, 'GAME', 60, '#F3D9A4', 1.85), it(f'<path d="M1380,440 L1620,680 M1620,440 L1380,680" stroke="#CE3859" stroke-width="16"/>', 2.3, 'stamp')], title='KEIN …'))),
+                    extra=[it(bottle(960, 470, .55, 'blau'), .2), it(icon_line('eye', 560, 560, .6), .5), it(icon_line('eye', 1360, 560, .6), .6)]), stk('alle wollen sie', 1500, 860, .5))),
+(10.5, lambda a, b: X(grid(a, b, items=[it(PHONE(420, 540), .05), lb(420, 760, 'HANDY', 60, '#F3D9A4', .1), it(f'<path d="M300,440 L540,680 M540,440 L300,680" stroke="#CE3859" stroke-width="16"/>', .5, 'stamp'),
+                                       it(SHOE(960, 560), .9), lb(960, 760, 'SNEAKER', 60, '#F3D9A4', .95), it(f'<path d="M840,440 L1080,680 M1080,440 L840,680" stroke="#CE3859" stroke-width="16"/>', 1.4, 'stamp'),
+                                       it(PAD(1500, 560), 1.8), lb(1500, 760, 'GAME', 60, '#F3D9A4', 1.85), it(f'<path d="M1380,440 L1620,680 M1620,440 L1380,680" stroke="#CE3859" stroke-width="16"/>', 2.3, 'stamp')], title='KEIN …'))),
 (13.9, P('ES IST EIN GETRÄNK.', bottles(560, 700, .9, 4), bg='grid', flash=True)),
 (15.1, lambda a, b: X(black(a, b, 'PRIME', 'DAS GETRÄNK DER INFLUENCER', size=420, flash=True, items=[it(bottle(330, 640, .7, 'blau'), .1), it(bottle(1590, 640, .7, 'rot'), .2)]))),
 (16.0, lambda a, b: X(stage(a, b, 'ZWEI DER GRÖSSTEN INFLUENCER', 'DER WELT', left=('USA', 'YOUTUBER 1', 'Logan Paul', '#2a7bff', .2), right=('UK', 'YOUTUBER 2', 'KSI', '#CE3859', .5), expr='smug'),
@@ -74,7 +85,7 @@ SH = [
 (51.4, lambda a, b: X(paper(a, b, 'DIE EIGENE ABFÜLLFIRMA KLAGT', kicker='USA', items=[it(doc(960, 640, 1.0, 'KLAGE', '68 MIO. $'), .1, 'up'), icn('law', 1500, 640, .9, .5, '#1d1712'), icn('factory', 420, 640, .9, .8, '#1d1712')],
                            stamp=('68 MIO. $', 1350, 840, 1.6), flash=False))),
 (55.7, lambda a, b: X(closeup(a, b, 'focus', neural=True, hud={'corner': ('EIN GRÜNDER ÜBER SICH SELBST', .1)}), stk('„massiv, massiv, massiv“', 1450, 860, 1.0, '#CE3859'))),
-(60.5, lambda a, b: X(stage(a, b, 'GEBAUT FÜR DIE KAMERA', 'NICHT FÜR DEN DURST', expr='smug', extra=[it(live_screen(420, 560, .55), .2), it(bottle(1520, 640, .6, 'lila'), .5)]), stk('Hype > Durst', 1500, 260, 1.4))),
+(60.5, lambda a, b: X(stage(a, b, 'GEBAUT FÜR DIE KAMERA', 'NICHT FÜR DEN DURST', expr='smug', extra=[it(live_screen(420, 560, .55), .2), it(bottle(1520, 640, .6, 'lila'), .5)]), stk('Hype > Durst', 1480, 860, 1.4))),
 (68.7, lambda a, b: X(black(a, b, 'KARMA', 'PRIME • JETZT', size=420, flash=True))),
 (71.9, lambda a, b: countdown(a, b, 3)),
 (73.9, lambda a, b: X(quote(a, b, 'Der eine Satz, mit dem der Gründer erklärt, warum seine Marke heute gehasst wird …', 'Am Ende des Videos', ''), ov_icon('q', 1700, 300, .8, 220))),
@@ -109,7 +120,7 @@ SH = [
         ov=[big('BUNTE FLASCHEN', 230, 140, .2), stk('Logo wie aus einem Videospiel', 1380, 860, 1.4, '#C05F9A')], ed='Paneo lateral sobre la fila de botellas. Agrega destellos (sparkles) sobre las tapas. Sonido: "shine" brillante.')),
 (155.7, lambda a, b: X(closeup(a, b, 'focus', neural=True, hud={'corner': ('MERK DIR DIESES BILD', .1)}))),
 (157.3, lambda a, b: X(figs(a, b, [(700, 900, 1.25, '#2a7bff', {'face': 'smile'}), (1220, 900, 1.25, '#CE3859', {'face': 'smile', 'flip': True})], title='VERSÖHNT – UM ZU VERKAUFEN', bg='stage',
-                          extra=[it(bottle(960, 640, .6, 'gelb'), .6), it(money_bag(960, 360, .5, '$'), 1.4)]), stk('Deal!', 1500, 240, 2.0))),
+                          extra=[it(bottle(960, 640, .6, 'gelb'), .6), it(money_bag(960, 360, .5, '$'), 1.4)]), stk('Deal!', 1560, 560, 2.0))),
 (161.6, lambda a, b: X(paper(a, b, 'MARKETING > INHALT', kicker='GROSSE VERSPRECHEN', items=[it(bottle(560, 700, .7, 'blau'), .1), icn('search', 1240, 640, 1.0, .8, '#1d1712'), lb(1240, 860, 'WAS STECKT DRIN?', 46, '#1d1712', 1.2)], flash=False))),
 (169.4, lambda a, b: X(black(a, b, '3 FEHLER', 'DREI TRICKS • DREI RECHNUNGEN', size=380, flash=True, items=[it(doc(330, 800, .45, 'RECHNUNG'), .7), it(doc(1590, 800, .45, 'RECHNUNG'), 1.0)]))),
 # =================================== FEHLER 1 · KNAPPHEIT (2:53–6:14) ===================================
@@ -127,7 +138,7 @@ SH = [
                           extra=[it(bottle(560, 600, .3, 'blau'), .3), it(bottle(960, 600, .3, 'rot'), .4)]), stk('FOMO', 1500, 520, 1.4, '#CE3859', size=80))),
 (204.9, R_('ausverkauft_schild_regal.mp4', 'Estante vacío en tienda / cartel "ausverkauft" o "sold out" (genérico).', 'leeres Regal ausverkauft, Ausverkauft Schild Laden', STOCK,
         ov=[big('AUSVERKAUFT!', 520, 220, 2.6, '#CE3859'), ov_lower('NACH DEM 1. LIVESTREAM', 'MELDUNG DER GRÜNDER', .3)], ed='Zoom de impacto (punch-in) justo cuando aparece AUSVERKAUFT (2,6 s). Sonido: sello + golpe grave.')),
-(208.8, lambda a, b: X(paper(a, b, 'STIMMTE DAS?', kicker='NIEMAND KONNTE ES PRÜFEN', items=[icn('search', 700, 640, 1.2, .1, '#1d1712'), icn('question', 1240, 640, 1.2, .6, '#1d1712')], stamp=('UNGEPRÜFT', 1300, 820, 1.2), flash=False))),
+(208.8, lambda a, b: X(paper(a, b, 'STIMMTE DAS?', kicker='NIEMAND KONNTE ES PRÜFEN', items=[icn('search', 700, 640, 1.2, .1, '#1d1712'), icn('question', 1240, 640, 1.2, .6, '#1d1712')], stamp=('UNGEPRÜFT', 1000, 860, 1.2), flash=False))),
 (211.1, lambda a, b: X(stage(a, b, 'GENAU DIE BOTSCHAFT FÜR DIE FANS', expr='smug', extra=[it(icon_line('bubble', 330, 560, 1.0), .3), it(icon_line('bubble', 1590, 560, 1.0), .6)]))),
 (214.4, R_('sondersorten_flaschen_regal.jpg', 'Botellas PRIME de sabores especiales en estante (foto propia o de prensa), distintos colores.', 'Prime Hydration Sondersorte, Prime limited edition flavor bottle', PRESS + ' / grabación propia',
         ov=[big('SONDERSORTEN', 250, 160, .2, '#F3D9A4'), stk('benannt nach KSI selbst', 1420, 840, 2.0), ov_icon('bang', 1650, 300, 4.0, 180)], ed='Paneo lento + destellos sobre cada botella. Si es foto: Ken Burns lento. Sonido: "level up" de videojuego en 2 s.')),
@@ -137,7 +148,7 @@ SH = [
         ov=[ov_lower('JANUAR 2023', 'DISCOUNTER-KETTE • GROSSBRITANNIEN', .2), ov_svg(uk_flag(1650, 250, .6), .4)], ed='2 tomas: camión + palets. Agrega un icono de reloj animado (empezando a correr). Sonido: camión frenando.')),
 (235.5, R_('menschen_rennen_ins_geschaeft.mp4', 'Gente entrando con prisa a una tienda al abrir (estilo Black Friday, genérico).', 'Menschen stürmen Geschäft Öffnung, Black Friday Ansturm', STOCK,
         ov=[big('IN MINUTEN WEG', 280, 170, 2.4, '#CE3859'), ov_icon('warn', 300, 820, .4, 180)], ed='Acelerar al 150 %. 3 tomas muy cortas. Sonido: estampida/whoosh + tic-tac acelerado.')),
-(240.2, lambda a, b: X(stage(a, b, 'EINE FLASCHE IM KIOSK', left=('NORMAL', '~2 £', 'im Supermarkt', '#1F9E6E', .2), right=('KIOSK', '15–20 £', 'angeblich', '#CE3859', 1.6), expr='focus'), stk('angeblich!', 1500, 240, 2.6))),
+(240.2, lambda a, b: X(stage(a, b, 'EINE FLASCHE IM KIOSK', left=('NORMAL', '~2 £', 'im Supermarkt', '#1F9E6E', .2), right=('KIOSK', '15–20 £', 'angeblich', '#CE3859', 1.6), expr='focus'), stk('angeblich!', 1560, 820, 2.6))),
 (246.2, lambda a, b: X(figs(a, b, [(520, 900, 1.15, ORANGE, {'face': 'smile'}), (960, 900, 1.2, '#2a7bff', {'face': 'smile', 'flip': True}), (1400, 900, 1.15, '#3a2f4a', {'face': 'smile'})], title='SCHWARZMARKT AUF DEM SCHULHOF', bg='city',
                           extra=[it(bottle(740, 620, .35, 'gelb'), .5), it(coin_stack(1180, 700, 4, .8), 1.0), it(tag(960, 300, '+ AUFSCHLAG', '#CE3859', 48), 1.6, 'stamp')]), stk('Kinder verkaufen an Kinder', 1450, 900, 2.4))),
 (254.1, lambda a, b: X(black(a, b, 'DIE ZAHLEN EXPLODIEREN', '', size=200, flash=True, items=[icn('up', 960, 800, 1.6, .4, '#54D999')]))),
@@ -148,7 +159,7 @@ SH = [
 (275.5, lambda a, b: X(black(a, b, 'SPORTVERTRÄGE', '', size=260, flash=True, items=[icn('flag', 400, 820, .9, .3), icn('flag', 1520, 820, .9, .5)]))),
 (277.4, R_('fussballstadion_flutlicht.mp4', 'Estadio de fútbol de noche con reflectores y afición (genérico, sin logos de clubes).', 'Fußballstadion Flutlicht Fans, Stadion Nacht Drohne', STOCK,
         ov=[ov_lower('PARTNER', 'ARSENAL • BARCELONA • UFC', .2), stk('Erling Haaland', 1420, 300, 3.0), big('FC BAYERN • BVB', 520, 120, 9.0, '#F3D9A4')], ed='Montaje de 4–5 tomas de 2–3 s (estadio, balón, afición, octágono/arena, estadio alemán). Sonido: rugido de estadio.')),
-(286.0, lambda a, b: X(welt(a, b, hi=('DEU', 'GBR', 'ESP', 'NOR', 'USA'), pins=('London', 'Barcelona', 'München', 'Dortmund', 'Oslo'), title='AUCH IN DEUTSCHLAND', zoom=(2.3, 2.5, (.53, .29), (.53, .3))), ov_svg(flag_h(1650, 250, .6, DE_FLAG), .4))),
+(286.0, lambda a, b: X(welt(a, b, hi=('DEU', 'GBR', 'ESP', 'NOR', 'USA'), pins=('München',), title='AUCH IN DEUTSCHLAND', zoom=(2.3, 2.5, (.53, .29), (.53, .3))), ov_svg(flag_h(1650, 250, .6, DE_FLAG), .4))),
 (292.2, lambda a, b: X(closeup(a, b, 'smug', hud={'corner': ('LOGAN PAUL DENKT WEITER', .1)}))),
 (294.4, lambda a, b: X(stage(a, b, 'DER PLAN', 'EIN KONZERN KAUFT PRIME', mascot=False, extra=[it(factory(560, 760, 1.2, sign='GETRÄNKERIESE'), .1, 'up'), it(bottle(1360, 700, .8, 'blau'), .6), icn('up', 960, 520, .8, 1.2)]), ov_icon('arrow', 960, 640, 1.6, 200))),
 (301.6, lambda a, b: X(black(a, b, 'MILLIARDÄR', 'SEIN ERKLÄRTES ZIEL', size=300, flash=True, items=[it(money_bag(330, 860, .8, '$'), .3), it(money_bag(1590, 860, .8, '$'), .5)]))),
@@ -193,8 +204,8 @@ SH = [
 (436.7, lambda a, b: X(grid(a, b, items=[it(bottle(560, 640, .9, 'rot'), .1), lb(560, 960, 'OHNE KOFFEIN', 42, '#54D999', .3), it(can(1360, 640, 1.0, '#e3264f', 'PRIME'), .6), lb(1360, 960, '200 MG KOFFEIN', 42, '#CE3859', .8), lb(960, 640, '=?', 120, '#F3D9A4', 1.6)], title='ZUM VERWECHSELN ÄHNLICH'))),
 (441.0, lambda a, b: X(stage(a, b, 'GLEICH, GLEICH, GLEICH', mascot=False, extra=[it(pill(420, 560, 'NAME', '#D9A657', 54), .1), it(pill(960, 560, 'LOGO', '#D9A657', 54), .9), it(pill(1500, 560, 'FARBEN', '#D9A657', 54), 1.8)]))),
 (444.3, R_('eltern_greifen_regal.mp4', 'Madre/padre tomando una bebida de un estante mientras el niño señala (de espaldas).', 'Mutter greift Getränk Regal Kind zeigt, Eltern Einkauf Getränke Kind', STOCK,
-        ov=[big('FALSCHE VARIANTE?', 260, 140, 2.4, '#CE3859'), ov_icon('warn', 1650, 780, 3.0, 200), btn('com', 3.4), stk('Ist dir das passiert?', 1420, 300, 3.8)], ed='Cámara lenta cuando la mano toma la lata. Agrega un círculo rojo dibujado sobre la lata. Sonido: "error buzz".')),
-(450.5, lambda a, b: X(welt(a, b, hi=('USA', 'AUS', 'SVN', 'AUT'), pins=('Washington', 'Sydney', 'Ljubljana', 'Wien'), title='DIE REAKTIONEN', sub='WELTWEIT', zoom=(1.0, 1.06, (.5, .5), (.5, .5))))),
+        ov=[big('FALSCHE VARIANTE?', 260, 140, 2.4, '#CE3859'), ov_icon('warn', 1650, 780, 3.0, 200), btn('com', 3.4), stk('Ist dir das passiert?', 1500, 560, 3.8)], ed='Cámara lenta cuando la mano toma la lata. Agrega un círculo rojo dibujado sobre la lata. Sonido: "error buzz".')),
+(450.5, lambda a, b: X(welt(a, b, hi=('USA', 'AUS', 'SVN', 'AUT'), pins=('Washington', 'Sydney', 'Wien'), title='DIE REAKTIONEN', sub='WELTWEIT', zoom=(1.0, 1.06, (.5, .5), (.5, .5))))),
 (452.4, R_('us_kapitol_washington.mp4', 'Capitolio de EE. UU. en Washington (toma aérea o fija).', 'US Kapitol Washington Drohne, Capitol building', STOCK,
         ov=[ov_lower('USA • SENAT', 'MEHRHEITSFÜHRER FORDERT UNTERSUCHUNG', .2), stk('Lebensmittelbehörde soll prüfen', 1400, 840, 3.0), ov_svg(us_flag(1650, 250, .6), .4)], ed='2 tomas (Capitolio + fachada FDA genérica). NADA de clips de la conferencia de prensa. Sonido: golpe grave.')),
 (460.2, lambda a, b: X(welt(a, b, hi=('AUS',), pins=('Sydney',), title='AUSTRALIEN', sub='ZAHLREICHE SCHULEN VERBIETEN DIE MARKE', zoom=(2.4, 2.6, (.88, .76), (.88, .75)), extra=[it(tag(1500, 560, 'SCHULVERBOT', '#CE3859', 50), 1.4, 'stamp')]))),
@@ -213,11 +224,11 @@ SH = [
 (513.8, lambda a, b: X(quote(a, b, 'Wachmacher dürfen in Deutschland weiter uneingeschränkt an Kinder verkauft werden.', 'Kritik der Verbraucherorganisation', 'Foodwatch'))),
 (521.3, R_('energy_dose_rueckseite_hinweis.jpg', 'Primer plano del texto de advertencia en una lata alemana: "Erhöhter Koffeingehalt. Für Kinder … nicht empfohlen".', 'Energy Drink Dose Hinweis erhöhter Koffeingehalt Nahaufnahme', 'grabación propia (cualquier lata del súper)',
         ov=[big('„NICHT EMPFOHLEN“', 280, 150, 1.8, '#F3D9A4'), big('≠ VERBOTEN', 780, 170, 5.2, '#CE3859')], ed='Macro con enfoque que pasa del logo al texto de advertencia. Subrayado animado bajo "nicht empfohlen". Sonido: marcador + golpe.')),
-(528.6, lambda a, b: X(stage(a, b, 'DIE SCHLECHTE PRESSE FÄRBT AB', 'AUF DAS GANZE SORTIMENT', expr='focus', extra=[it(can(400, 640, .6, '#e3264f', 'ENERGY'), .1), it(bottle(1300, 640, .55, 'blau'), .6), it(bottle(1520, 640, .55, 'rot'), .7), icn('down', 960, 480, .8, 1.2, '#CE3859')]))),
+(528.6, lambda a, b: X(stage(a, b, 'DIE SCHLECHTE PRESSE FÄRBT AB', 'AUF DAS GANZE SORTIMENT', expr='focus', extra=[it(can(400, 640, .6, '#e3264f', 'ENERGY'), .1), it(bottle(1300, 640, .55, 'blau'), .6), it(bottle(1520, 640, .55, 'rot'), .7), icn('down', 1410, 420, .8, 1.2, '#CE3859')]))),
 (535.0, lambda a, b: X(headline(a, b, ['NEGATIVSCHLAGZEILEN SCHADEN', 'AUCH DEN FLASCHEN OHNE KOFFEIN'], outlet='BRANCHENEXPERTEN • GROSSBRITANNIEN'))),
 (543.0, lambda a, b: X(figs(a, b, [(760, 900, 1.25, '#3a2f4a', {'face': 'neutral'}), (1160, 900, 1.25, '#4a2f38', {'face': 'neutral', 'flip': True})], title='ELTERN SEHEN DAS LOGO …', sub='… UND DENKEN AN KOFFEIN', bg='city',
                           extra=[it(bottle(960, 540, .45, 'blau'), .3), icn('warn', 960, 300, .7, 1.2, '#E0622A')]))),
-(546.4, lambda a, b: X(stage(a, b, 'GEFÄLLT DIR DAS?', 'JEDE WOCHE EINE MARKE', expr='smug'), btn('sub', .4), stk('Selbst Schuld abonnieren', 1450, 260, 1.4))),
+(546.4, lambda a, b: X(stage(a, b, 'GEFÄLLT DIR DAS?', 'JEDE WOCHE EINE MARKE', expr='smug'), btn('sub', .4), stk('Selbst Schuld abonnieren', 1450, 420, 1.4))),
 (554.5, lambda a, b: X(closeup(a, b, 'smug', hud={'corner': ('DARÜBER REDEN SIE NICHT GERN', .1)}))),
 # =================================== FEHLER 3 · HYPE STATT PRODUKT (9:18–12:32) ===================================
 (558.5, lambda a, b: chapter(a, b, 'DREI', 'HYPE STATT PRODUKT', bg='paper')),
@@ -252,13 +263,13 @@ SH = [
         ov=[ov_lower('AUGUST 2024', 'ABFÜLLER REFRESCO KLAGT', .2), big('68 MIO. $', 300, 190, 3.4, '#F3D9A4')], ed='2–3 tomas de la línea. Sonido: maquinaria + golpe grave en 3,4 s.')),
 (658.9, lambda a, b: X(paper(a, b, 'DER VORWURF', kicker='REFRESCO GEGEN PRIME', items=[it(factory(600, 760, 1.0, sign='LINIE NUR FÜR PRIME'), .3, 'up'), icn('up', 1300, 560, .9, 1.4, '#1d1712')], flash=False))),
 (664.3, lambda a, b: X(black(a, b, '', 'KISTEN • VERTRAGLICH ZUGESAGT', count=lambda lt: fmt(round(min(18.5, 18.5 * min(1, lt / 1.4)), 1)).replace('.', ',') + ' MIO.', items=[it(f'<g>' + ''.join(f'<rect x="{180 + i * 110}" y="{820 - (i % 3) * 40}" width="96" height="80" fill="#5b3a22" stroke="#D9A657" stroke-width="3"/>' for i in range(14)) + '</g>', .3, 'up')]))),
-(670.4, lambda a, b: X(line(a, b, 'DANN BRACHEN DIE VERKÄUFE EIN', [.9, .8, .45, .25], ['VERTRAG', '', '', 'ABNAHME?'], col='#CE3859', marks=[(3, 'NICHT EINGEHALTEN', 1.6)]))),
+(670.4, lambda a, b: X(line(a, b, 'DANN BRACHEN DIE VERKÄUFE EIN', [.9, .8, .45, .25], ['VERTRAG', '', '', 'ABNAHME?'], col='#CE3859', marks=[(3, 'GEBROCHEN', 1.6)]))),
 (675.5, lambda a, b: X(quote(a, b, 'Die einst heißen Verkäufe hätten sich deutlich abgekühlt – wegen nachlassender Begeisterung in den sozialen Medien.', 'Aus der Klage von Refresco', 'Klage, August 2024', col='#CE3859'))),
 (686.0, R_('fussball_stadion_ball.mp4', 'Balón de fútbol en el césped / estadio (genérico, sin logos).', 'Fußball Rasen Ball Nahaufnahme, Stadion Fußball', STOCK,
         ov=[big('LEGT SICH MIT … AN', 270, 130, .2), stk('dem größten Fußballer seiner Generation', 1250, 860, 1.6)], ed='1–2 tomas en cámara lenta. Sonido: silbato.')),
 (691.4, R_('messi_foto.jpg', 'Foto CC de Lionel Messi (evento público o partido, sin logos de patrocinador dominantes).', 'Lionel Messi Wikimedia Commons', WIKI + '. ' + NOCLIP,
         ov=[ov_lower('LIONEL MESSI', '2024: EIGENES SPORTGETRÄNK', .2), big('2024', 280, 160, .6, '#F3D9A4')], ed='Zoom lento. Agrega un recuadro dorado de "Nuevo rival". Sonido: whoosh.')),
-(696.6, lambda a, b: X(grid(a, b, items=[it(live_screen(700, 560, .7, 'POST'), .1), lb(700, 580, '„KOMMT MIR BEKANNT VOR …“', 34, '#FFF4E6', .5), it(gloves(1380, 600, 1.0), 2.4, 'stamp'), lb(1380, 820, 'KAMPF? NUR EIN WITZ.', 40, '#F3D9A4', 6.6)], title='KSI & LOGAN PAUL'))),
+(696.6, lambda a, b: X(grid(a, b, items=[it(live_screen(700, 560, .7, 'POST'), .1), lb(700, 810, '„KOMMT MIR BEKANNT VOR …“', 34, '#FFF4E6', .5), it(gloves(1380, 600, 1.0), 2.4, 'stamp'), lb(1380, 820, 'KAMPF? NUR EIN WITZ.', 40, '#F3D9A4', 6.6)], title='KSI & LOGAN PAUL'))),
 (706.9, lambda a, b: X(stage(a, b, 'KLAGE GEGEN KLAGE', left=('MESSIS FIRMA', 'KLAGT', 'wettbewerbswidrig', '#2a7bff', .3), right=('PRIME', 'KLAGT ZURÜCK', 'Markenrecht', '#CE3859', 2.4), expr='smug'), ov_svg(f'<g transform="translate(960,330)"><path d="M-60,0 H60" stroke="#F3D9A4" stroke-width="10"/><path d="M40,-20 L60,0 L40,20 M-40,-20 L-60,0 L-40,20" stroke="#F3D9A4" stroke-width="10" fill="none"/></g>', 1.4))),
 (713.7, lambda a, b: X(black(a, b, 'JUNI 2026', 'BEIDE VERFAHREN FALLEN GELASSEN', size=300), stk('2 Jahre Rechtsstreit', 1450, 880, 3.0, '#CE3859'))),
 (718.1, lambda a, b: X(line(a, b, 'ZWEI JAHRE RECHTSSTREIT …', [.8, .65, .45, .3], ['2024', '', '', '2026'], col='#CE3859', marks=[(3, 'VERKÄUFE ↓', 1.4)]))),
@@ -319,14 +330,14 @@ SH = [
 (997.4, R_('kinder_schulhof_taschengeld.mp4', 'Manos de niño contando monedas / alcancía, y niños en patio escolar de espaldas.', 'Kind zählt Taschengeld Münzen, Kinder Schulhof von hinten', STOCK,
         ov=[big('BEZAHLT VON KINDERN', 280, 130, .3, '#F3D9A4'), stk('Taschengeld', 1450, 840, 5.4), ov_icon('warn', 330, 820, 9.0, 180)], ed='3 tomas lentas (monedas → alcancía → patio). Música más baja aquí. Sonido: monedas.')),
 (1012.3, lambda a, b: X(grid(a, b, items=[it(can(500, 640, .9, '#e3264f', 'ENERGY', 200), .1), lb(860, 640, '=', 120, '#FFF4E6', .5), it(cup(1200, 640, 1.1), .8), it(cup(1520, 640, 1.1), 1.0)], title='WUSSTEN DIE ELTERN DAS?'))),
-(1018.9, lambda a, b: X(paper(a, b, 'VERANTWORTUNG', kicker='WER AUF DEM VERTRAUEN VON KINDERN BAUT', items=[icn('scale', 960, 680, 1.2, .3, '#1d1712')], stamp=('NIE ERNST GENOMMEN', 1250, 860, 4.8), flash=False))),
+(1018.9, lambda a, b: X(paper(a, b, 'VERANTWORTUNG', kicker='WER AUF DEM VERTRAUEN VON KINDERN BAUT', items=[icn('scale', 960, 560, 1.1, .3, '#1d1712')], stamp=('IGNORIERT', 960, 800, 4.8), flash=False))),
 (1026.9, lambda a, b: X(closeup(a, b, 'focus', neural=True, hud={'corner': ('ERINNERST DU DICH AN DEN TRAUM?', .1)}))),
 (1029.9, lambda a, b: X(stage(a, b, 'DER TRAUM', left=('KONZERN', 'KAUFT', '', '#D9A657', .2), right=('LOGAN PAUL', 'MILLIARDÄR', '', '#D9A657', .8), expr='smug'))),
 (1034.1, lambda a, b: X(black(a, b, 'GEPLATZT.', 'KEIN GETRÄNKERIESE HAT ZUGESCHLAGEN', size=330, flash=True))),
 (1037.4, lambda a, b: X(stage(a, b, 'STATTDESSEN: EIN PODCAST', 'UND DIE RECHNUNG DES VERPASSTEN', mascot=False, extra=[it(live_screen(700, 560, .7, 'PODCAST'), .2), it(money_bag(1400, 720, .8, '$'), 1.4), icn('down', 1400, 420, .7, 2.6, '#CE3859')]))),
 (1042.6, lambda a, b: X(black(a, b, 'FAIRERWEISE', '', size=300))),
 (1044.3, R_('prime_flaschen_regal_heute.mp4', 'Botellas PRIME en estante actual (foto o video propio en súper/estación de servicio).', 'Prime Hydration Regal 2026, Prime Flaschen Supermarkt', 'grabación propia / ' + PRESS,
-        ov=[big('PRIME GIBT ES NOCH', 260, 140, .2), stk('neue Sorten', 1450, 300, 1.4), stk('Sportpartner', 400, 840, 4.0, '#54D999')], ed='Paneo por el estante + 1 toma de una botella nueva. Sonido: whoosh suave.')),
+        ov=[big('PRIME GIBT ES NOCH', 260, 140, .2), stk('neue Sorten', 1450, 560, 1.4), stk('Sportpartner', 400, 840, 4.0, '#54D999')], ed='Paneo por el estante + 1 toma de una botella nueva. Sonido: whoosh suave.')),
 (1050.3, lambda a, b: X(stage(a, b, 'DAS ZIEL LAUT LOGAN PAUL', left=('GESCHÄFT', 'STABIL', 'stabilisieren', '#1F9E6E', .3), right=('KUNDEN', 'VERTRAUEN', 'zurückgewinnen', '#1F9E6E', 2.4), expr='neutral'))),
 (1057.2, R_('getraenkefabrik_mitarbeiter.mp4', 'Trabajadores en planta de bebidas o almacén (cascos, chalecos), trabajando.', 'Mitarbeiter Getränkefabrik, Lagerarbeiter Logistik Getränke', STOCK,
         ov=[ov_lower('AUCH DAS GEHÖRT DAZU', 'MENSCHEN IN PRODUKTION & VERTRIEB', .3)], ed='2 tomas humanas, sin dramatizar. Sonido: ambiente de fábrica suave.')),
@@ -334,10 +345,10 @@ SH = [
 (1064.7, lambda a, b: X(paper(a, b, 'KANN PRIME EIN NORMALES GETRÄNK WERDEN?', items=[lb(960, 560, 'gekauft, weil es schmeckt?', 60, '#5a4a3a', .6), lb(960, 720, 'Und die nächste Influencer-Marke?', 54, '#7a2a1e', 7.0)], flash=False))),
 (1078.1, R_('influencer_drinks_regal_deutschland.mp4', 'Estante alemán con bebidas energéticas y limonadas de influencers (varias marcas, sin enfocar una).', 'Influencer Energy Drink Regal Deutschland, Limonade Regal Supermarkt', STOCK + ' / grabación propia',
         ov=[ov_lower('DIE LISTE IST LANG', 'AUCH IN DEUTSCHLAND', .2), big('VERBRAUCHERSCHÜTZER WARNEN', 300, 100, 5.8, '#CE3859')], ed='Paneo lento. Agrega un triángulo de advertencia que late. Sonido: alerta suave.')),
-(1087.0, lambda a, b: X(stage(a, b, 'JETZT DU', 'HAST DU PRIME PROBIERT?', expr='smug', extra=[it(bottle(330, 640, .6, 'rot'), .2), it(coin_stack(1590, 760, 5, 1.0), .6)]), btn('com', .6), stk('Wie viel hast du bezahlt?', 1450, 260, 1.4))),
+(1087.0, lambda a, b: X(stage(a, b, 'JETZT DU', 'HAST DU PRIME PROBIERT?', expr='smug', extra=[it(bottle(330, 640, .6, 'rot'), .2), it(coin_stack(1590, 760, 5, 1.0), .6)]), btn('com', .6), stk('Wie viel hast du bezahlt?', 1450, 420, 1.4))),
 (1091.0, R_('handy_kommentar_schreiben.mp4', 'Primer plano de manos escribiendo un comentario en el celular.', 'Handy tippen Kommentar Nahaufnahme, Smartphone schreiben Hände', STOCK,
         ov=[btn('com', .3), stk('Würdest du es heute kaufen?', 1420, 260, 1.0)], ed='1 toma. Sonido: teclas de celular.')),
-(1102.5, lambda a, b: X(stage(a, b, 'NÄCHSTES VIDEO', 'EINE SPORTMARKE, DIE JEDES KIND KENNT', mascot=False, extra=[it(f'<g transform="translate(960,620)"><path d="M-300,60 Q-280,-40 -160,-60 L40,-80 Q160,-60 260,20 Q300,60 260,90 L-280,90Z" fill="#1a1420" stroke="#D9A657" stroke-width="8"/><path d="M-120,90 V110 M120,90 V110" stroke="#D9A657" stroke-width="8"/></g>', .3), icn('question', 1500, 420, .9, 1.2)]),
+(1102.5, lambda a, b: X(stage(a, b, 'NÄCHSTES VIDEO', 'EINE SPORTMARKE, DIE JEDES KIND KENNT', mascot=False, extra=[it(f'<g transform="translate(960,640) scale(2.4) translate(-960,-560)">' + SHOE(960, 560) + '</g>', .3), icn('question', 1500, 420, .9, 1.2)]),
                            btn('sub', .4))),
 (1118.3, R_('schulhof_leer_herbst.mp4', 'Patio escolar en otoño, más vacío y tranquilo que al inicio (mismo tipo de toma, contraste).', 'Schulhof leer Herbst, Schulhof ruhig Laub', STOCK,
         ov=[ov_lower('AM ENDE', 'WIEDER EIN SCHULHOF', .2), stk('niemand dreht sich um', 1420, 840, 5.0)], ed='Mismo encuadre que la primera toma del video (para cerrar el círculo), pero más vacío. Cámara lenta. Sonido: viento y hojas.')),
@@ -416,6 +427,7 @@ SH += [
 ]
 
 KARMA_T = (68.7, 750.9, 964.2)
+SECTIONS = [(0.0, 173.2, 'INTRO'), (173.2, 373.9, 'FEHLER 1'), (373.9, 558.5, 'FEHLER 2'), (558.5, 750.9, 'FEHLER 3'), (750.9, 1042.6, 'KARMA'), (1042.6, END, 'FAZIT')]
 def build(mg_on=True):
     SH.sort(key=lambda e: e[0])
     shots = []
@@ -428,6 +440,7 @@ def build(mg_on=True):
         W = json.load(open('/home/claude/de/prime/words_fix.json'))
         mg.apply(shots, W, hook_end=END + 1)
         mg.enrich_real(shots, W)
+        mg.brand(shots, SECTIONS, end_hide=1143.0)
     return shots
 
 if __name__ == '__main__':
