@@ -43,3 +43,31 @@ def TT(phrase, t_from):
     for i in range(len(ST) - len(p) + 1):
         if TS[i] >= t_from - .05 and ST[i:i + len(p)] == p: return round(TS[i], 3)
     raise ValueError('no encontrado: ' + phrase)
+
+# --- remapeo de tiempos de la voz provisional (piper) a la voz oficial ---
+def _align(path):
+    ww=[]
+    for s_ in json.load(open(path)):
+        for a,b,w in s_['w']:
+            for tok in norm(w): ww.append((a,b,tok))
+    sm_=difflib.SequenceMatcher(None, ST, [w[2] for w in ww], autojunk=False)
+    ts=[None]*len(ST)
+    for blk in sm_.get_matching_blocks():
+        for k in range(blk.size): ts[blk.a+k]=ww[blk.b+k][0]
+    kn=[i for i,v in enumerate(ts) if v is not None]
+    import bisect
+    for i in range(len(ts)):
+        if ts[i] is None:
+            j=bisect.bisect_left(kn,i); lo=kn[j-1] if j>0 else kn[0]; hi=kn[j] if j<len(kn) else kn[-1]
+            ts[i]=ts[lo] if hi==lo else ts[lo]+(ts[hi]-ts[lo])*(i-lo)/(hi-lo)
+    return ts
+_OLD='/home/claude/tts/kavak/words_kavak_piper.json'
+if os.path.exists(_OLD):
+    _TSO=_align(_OLD)
+    def R(t):
+        import bisect
+        i=bisect.bisect_left(_TSO,t)
+        i=min(max(i,0),len(TS)-1)
+        return TS[i]
+else:
+    def R(t): return t

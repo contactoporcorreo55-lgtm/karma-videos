@@ -486,7 +486,7 @@ at('Todas, de una forma u otra', lambda a, b: (lambda sh: (sh.screen.append(btn_
 
 
 # ------------------------------------------------------------------ cortes extra dentro de paneles largos (nunca más de ~4 s sin cambio de imagen)
-from tiempos import TT
+from tiempos import TT, R
 EX = [
  (22, 'con base en testimonios de exempleados', E('oficina', [P(760, 2.0, 975, **EMP[0]), P(1160, 2.0, 975, **EMP[3])], name='testimonio')),
  (30, 'y que no refleja sus procesos', E('oficina', [P(960, 2.1, 975, keys=((0, dict(expr='smug', arm_l='cross', arm_r='cross')),), **VEND)], name='vend_niega')),
@@ -544,7 +544,7 @@ EX = [
  (1181, 'antes de expandirse', PW([('Mexico', 0), ('Brazil', 0), ('Argentina', 0), ('Chile', 0), ('Colombia', 0), ('Peru', 0), ('Turkey', 0)], closed=[('Colombia', .3), ('Peru', .5)], cam=(1.15, 1.2, (.42, .52), (.43, .52)))),
  (1181, 'y entender mejor cada mercado', PP('oficina', keys=((0, dict(expr='think', look=(.5, -.4))),), name='entender', **FUND)),
 ]
-for hint, ph, fn in EX: B.append((max(0.0, TT(ph, hint) - .12), fn))
+for hint, ph, fn in EX: B.append((max(0.0, TT(ph, R(hint) - 1.5) - .12), fn))
 B.sort(key=lambda b: b[0])
 B = [b for i, b in enumerate(B) if i + 1 == len(B) or B[i + 1][0] - b[0] > .3]
 EX2 = [
@@ -581,7 +581,7 @@ EX2 = [
  (1221, 'y que ahora están pagando la cuenta', I([(doc_card(660, 170, 600, 760, 'LA CUENTA', (('Concepto', 'Karma'), ('Estado', 'Pendiente')), ('TOTAL', '$$$')), 0, 'up')], name='cuenta')),
  (1232, 'porque cada semana te contamos', I([(calendar(960, 560, 'SEMANA', '▶', 1.4, '#7b4dff'), 0, 'up')], rays=True, name='semana')),
 ]
-for hint, ph, fn in EX2: B.append((max(0.0, TT(ph, hint) - .12), fn))
+for hint, ph, fn in EX2: B.append((max(0.0, TT(ph, R(hint) - 1.5) - .12), fn))
 B.sort(key=lambda b: b[0])
 B = [b for i, b in enumerate(B) if i + 1 == len(B) or B[i + 1][0] - b[0] > .3]
 
