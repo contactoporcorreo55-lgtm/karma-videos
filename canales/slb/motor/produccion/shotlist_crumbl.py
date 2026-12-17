@@ -460,7 +460,7 @@ at('Pero una disculpa no paga la renta', I([(doc_card(620, 200, 680, 680, 'RENTA
 at('Para octubre, al menos cincuenta y siete', PN('A OCTUBRE DE 2026', '57', 'TIENDAS CERRADAS EN EL AÑO', '', 'FUENTE: RESTAURANT BUSINESS'))
 at('y otras cincuenta y cinco estaban a la venta', I([(store_row(1000, 4, .62), .05, 'fade')] + [(sale_sign(260 + i * 470, 560), .3 + i * .2, 'stamp') for i in range(4)], head='55 A LA VENTA', name='a_la_venta'))
 at('Un franquiciado de Kentáqui se declaró en quiebra', lambda a, b: (lambda sh: (sh.layers.append(LS(stamp3('QUIEBRA', 1250, 420, -10, size=90), 1.0, 'stamp')), sh)[1])(panel_us(a, b, (('Kentucky', .2),), title='KENTUCKY', cam=(1.6, 1.7, (.62, .5), (.63, .5)))))
-at('Personas que pusieron hasta un millón', E('bodega', [P(960, 2.0, 975, keys=((0, dict(expr='sad', arm_l='hips', arm_r='hips')),), **DUENO)], screen=[TAG('HASTA $1 MILLÓN', 'DE SU PATRIMONIO')], name='patrimonio'))
+at('Personas que pusieron hasta un millón', E('bodega', [P(960, 2.0, 975, keys=((0, dict(expr='sad', arm_l='hips', arm_r='hips')),), **DUENO)], screen=[TAG('HASTA $1 MILLÓN', 'DE SU PATRIMONIO')], cam=(1.0, 1.05, (.5, .5), (.53, .5)), name='patrimonio'))
 at('Y a mediados de diciembre llegó el conteo', PN('DICIEMBRE 2026 · EL CONTEO', '-116', 'TIENDAS EN UN SOLO AÑO', '', 'FUENTE: FORTUNE', numcol='#ff9cc2'))
 at('Hasta este mes, Crámbol seguía sin nuevo director', I([(chair(960, 860, 1.4), .05, 'up'), (qmark_big(1400, 560, 1.2), .5, 'pop')], head='SIN DIRECTOR GENERAL', name='silla'))
 at('Y Crámbol no es la única', US((('New York', .2),), title='CHIP CITY · NUEVA YORK', cam=(1.7, 1.8, (.78, .32), (.79, .33))))
