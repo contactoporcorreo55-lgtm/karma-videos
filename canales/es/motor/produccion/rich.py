@@ -170,3 +170,55 @@ def real_rich(t0, t1, num, fname, desc, text=None, icon=None, lo=None, ct=None, 
     if com is not None:
         from scenes import btn_layer; ov.append(btn_layer('com', com))
     return real_slot(t0, t1, num, fname, desc, ov)
+
+
+# ---------------------------------------------------------------- escena: lista tachada (referencia Prime)
+def strike_list(t0, t1, title, items, answer, kicker='', flash=False, name=''):
+    """Pregunta + opciones que aparecen y se tachan una por una + respuesta final resaltada (papel)."""
+    plate = plate_tex('papel')
+    n = len(items); per = max(.45, min(.8, (t1 - t0 - 1.6) / (n + 1)))
+    tt = text_tile(title, 'anton', 92, '#141414')
+    its = [text_tile(s_, 'anton', 70, '#5a4a4e') for s_ in items]
+    an = text_tile(answer, 'anton', 66, '#C4142A')
+    kt = text_tile(kicker, 'mono', 26, '#C4142A', 4) if kicker else None
+    class _SL:
+        world = True
+        def draw(self, img, lt, dur):
+            S = 1.1
+            if kt is not None: blend(img, kt, 960 * S - kt.shape[1] / 2, 150 * S, min(1, lt / .3))
+            focus_draw(img, tt, 960 * S - tt.shape[1] / 2, 200 * S, lt / .5, underline=False)
+            y = 400 * S
+            for i, t in enumerate(its):
+                ti = .4 + per * i
+                if lt < ti: break
+                blend(img, t, 960 * S - t.shape[1] / 2, y, min(1, (lt - ti) / .2))
+                ps = min(1, max(0, (lt - ti - per * .55) / .2))
+                if ps > 0:
+                    x0 = 960 * S - t.shape[1] / 2 - 14; x1 = x0 + (t.shape[1] + 28) * ease(ps); yc = y + t.shape[0] * .55
+                    cv2.line(img, (int(x0 * 16), int(yc * 16)), (int(x1 * 16), int((yc - 4) * 16)), (42, 20, 196), 9, cv2.LINE_AA, shift=4)
+                y += t.shape[0] + 44
+            ta = .4 + per * n
+            if lt > ta: focus_draw(img, an, 960 * S - an.shape[1] / 2, y + 30, (lt - ta) / .5)
+    sh = Shot(t0, t1, plate, [_SL()], cam=(1.0, 1.05, (.5, .45), (.5, .55)), flash=flash, name=name)
+    sh.kind = 'strike_list'; return sh
+KIND_ES['strike_list'] = 'Animación: lista tachada'
+
+# ---------------------------------------------------------------- pasada de marca (aplicar en todos los videos)
+CHIP_KW = [('precio', 'PRECIOS'), ('precios', 'PRECIOS'), ('clientes', 'CLIENTES'), ('ventas', 'VENTAS'), ('acciones', 'ACCIONES'),
+           ('franquiciatarios', 'FRANQUICIAS'), ('renta', 'BIENES RAÍCES'), ('mexico', 'MÉXICO'), ('unidos', 'EE. UU.'), ('ticket', 'EL TICKET'),
+           ('menu', 'MENÚ'), ('director', 'DIRECCIÓN'), ('demanda', 'DEMANDA'), ('inteligencia', 'IA'), ('computadora', 'IA'),
+           ('familia', 'FAMILIAS'), ('pandemia', 'PANDEMIA'), ('inflacion', 'INFLACIÓN'), ('ganancia', 'GANANCIAS'), ('dueño', 'EL DUEÑO'),
+           ('pizza', 'PIZZA'), ('hamburguesa', 'PRODUCTO'), ('marca', 'LA MARCA'), ('restaurantes', 'RESTAURANTES'), ('karma', 'KARMA')]
+def brand_pass(shots, words_fn):
+    """Marco de marca en tomas reales + etiqueta de sección (chip) según lo que se dice en cada plano."""
+    import mg as _mg
+    last = None; k = 0
+    for sh in shots:
+        real = getattr(sh, 'real', None); kind = getattr(sh, 'kind', '')
+        if real: sh.screen.insert(0, _mg.RealFrame())
+        if kind in ('title_card', 'closeup', 'strike_list'): continue
+        ws = words_fn(sh.t0, sh.t1); lab = None
+        for kw, l in CHIP_KW:
+            if kw in ws: lab = l; break
+        if lab and lab != last:
+            sh.screen.append(_mg.Chip(lab, 'l', .15, k)); k += 1; last = lab

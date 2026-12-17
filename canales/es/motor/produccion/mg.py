@@ -396,3 +396,84 @@ class brand_bug:
         tile[..., 3] = (tile[..., 3] * .82).astype(np.uint8)
         self.tile = tile; self.x = W - 40 - tile.shape[1]; self.y = H - 34 - tile.shape[0]
     def draw(self, fr, lt, d): blend(fr, self.tile, self.x, self.y)
+
+# ================= v3: recursos tomados de la referencia "Prime" (canal alemán), con identidad roja =================
+class RealFrame:
+    """Marco de marca sobre el material real: línea fina crema + esquinas rojas (fijo, ligero en el overlay)."""
+    world = False
+    _t = None
+    def __init__(self):
+        if RealFrame._t is None:
+            t = np.zeros((H, W, 4), np.uint8); m = 22; L_ = 70
+            cv2.rectangle(t, (m, m), (W - m, H - m), (224, 241, 255, 90), 2, cv2.LINE_AA)
+            for (x, y, dx, dy) in ((m, m, 1, 1), (W - m, m, -1, 1), (m, H - m, 1, -1), (W - m, H - m, -1, -1)):
+                cv2.line(t, (x, y), (x + dx * L_, y), (72, 52, 255, 255), 6, cv2.LINE_AA)
+                cv2.line(t, (x, y), (x, y + dy * L_), (72, 52, 255, 255), 6, cv2.LINE_AA)
+            # viñeta suave en los bordes para que el material se sienta "dentro" del canal
+            yy, xx = np.ogrid[:H, :W]; d = np.maximum(np.abs(xx - W / 2) / (W / 2), np.abs(yy - H / 2) / (H / 2))
+            v = np.clip((d - .82) / .18, 0, 1) ** 2 * 120
+            t[..., 3] = np.maximum(t[..., 3], v.astype(np.uint8))
+            RealFrame._t = t
+        self.tile = RealFrame._t
+    def draw(self, fr, lt, d): blend(fr, self.tile, 0, 0, min(1, lt / .2))
+
+CHIP_COLS = [(72, 52, 255), (166, 181, 28), (46, 203, 255)]
+class Chip:
+    """Etiqueta de sección arriba a la izquierda (o derecha): cambia en cada plano y dice de qué se habla."""
+    world = False
+    def __init__(self, txt, side='l', t_in=.15, k=0):
+        self.txt, self.side, self.t_in = txt.upper(), side, t_in
+        col = CHIP_COLS[k % 3]
+        t = text_tile(self.txt, 'mono', 24, '#fff1e0', 2)
+        tile = np.zeros((t.shape[0] + 18, t.shape[1] + 26, 4), np.uint8)
+        cv2.rectangle(tile, (0, 0), (tile.shape[1] - 1, tile.shape[0] - 1), (12, 8, 22, 200), -1)
+        cv2.rectangle(tile, (0, 0), (tile.shape[1] - 1, tile.shape[0] - 1), col + (255,), 3)
+        blend(tile, t, 13, 9); self.tile = tile
+        self.x = 44 if side == 'l' else W - 44 - tile.shape[1]; self.y = 40
+    def draw(self, fr, lt, d):
+        if lt < self.t_in: return
+        p = min(1, (lt - self.t_in) / .22); w = self.tile.shape[1]; cw = int(w * ease(p))
+        if cw > 2: blend(fr, self.tile[:, :cw], self.x, self.y)
+
+class EchoWords:
+    """La misma palabra repetida en stickers que aparecen alrededor del personaje (énfasis)."""
+    world = False
+    def __init__(self, txt, t_in=.6, n=3):
+        self.t_in = t_in
+        cols = ['#FF3448', '#FFCB2E', '#FFF1E0']; self.items = []
+        pos = [(1590, 520), (380, 800), (1560, 250), (330, 560)]
+        for i in range(n):
+            t = text_tile(txt.upper(), 'anton', 64, '#141414' if i else '#fff1e0', 1)
+            bg = np.zeros((t.shape[0] + 20, t.shape[1] + 30, 4), np.uint8); c = hexrgb(cols[i % 3])[::-1]
+            bg[...] = c + (255,); blend(bg, t, 15, 10); self.items.append((bg, pos[i]))
+    def draw(self, fr, lt, d):
+        for i, (bg, (x, y)) in enumerate(self.items):
+            ti = self.t_in + .35 * i
+            if lt < ti: continue
+            s = .6 + .4 * eob(min(1, (lt - ti) / .3))
+            blend(fr, bg, x - bg.shape[1] * s / 2, y - bg.shape[0] * s / 2, 1.0, s)
+
+def tr_sweep(fr, lt, dur=.38):
+    """Barrido de luz: una línea diagonal brillante cruza la pantalla y revela el plano nuevo."""
+    if lt >= dur: return
+    p = ease(lt / dur); x = int(-400 + (W + 800) * p)
+    m = np.zeros((H, W), np.uint8)
+    pts = np.int32([[x - 160, 0], [W + 200, 0], [W + 200, H], [x - 420, H]])
+    cv2.fillPoly(m, [pts], 255)                       # lo que aún no se revela
+    dark = cv2.addWeighted(fr, 0.15, np.zeros_like(fr), 0, 0)
+    fr[m > 0] = dark[m > 0]
+    line = np.zeros_like(fr); cv2.line(line, (x - 160, 0), (x - 420, H), (110, 120, 255), 14, cv2.LINE_AA)
+    line = cv2.GaussianBlur(line, (0, 0), 6); cv2.add(fr, line, dst=fr)
+    cv2.line(fr, (x - 160, 0), (x - 420, H), (224, 241, 255), 4, cv2.LINE_AA)
+
+def tr_slice(fr, lt, dur=.3):
+    """Corte en franjas horizontales que se deslizan (glitch de rebanadas)."""
+    if lt >= dur: return
+    q = 1 - lt / dur; r = np.random.default_rng(int(lt * 1000))
+    n = 7; h = H // n
+    for i in range(n):
+        dx = int((r.random() - .5) * 2 * 260 * q)
+        fr[i * h:(i + 1) * h] = np.roll(fr[i * h:(i + 1) * h], dx, axis=1)
+    if q > .5: fr[:] = cv2.addWeighted(fr, 1, np.zeros_like(fr), 0, -60 * q)
+
+TRANS3 = [tr_sweep, tr_zoom, tr_slice, tr_whip, tr_fog, tr_glitch, tr_sweep, tr_zoom, tr_slice, tr_fog]
