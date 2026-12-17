@@ -201,6 +201,7 @@ def Strike(x0, y0, x1, y1, t_in=.6, col=FRAMB, width=14, world=False):
 
 # ---------------- barra de capítulo/etiqueta que entra deslizando (arriba a la izquierda)
 class TagIn:
+    Y = 60
     def __init__(self, txt, t_in=.1, col=AZUL):
         self.t = text_tile(txt, 'sgb', 26, '#ffffff', 5); self.t_in = t_in; self.col = col
     def draw(self, img, lt, d):
@@ -208,8 +209,8 @@ class TagIn:
         if p <= 0: return
         w = self.t.shape[1] + 50; x = int(-w + (70 + w) * p)
         c = _bgr(self.col)[:3] + ((255,) if img.shape[2] == 4 else ())
-        cv2.rectangle(img, (x, 60), (x + w, 60 + self.t.shape[0] + 24), c, -1)
-        blend(img, self.t, x + 25, 72)
+        Y = self.Y; cv2.rectangle(img, (x, Y), (x + w, Y + self.t.shape[0] + 24), c, -1)
+        blend(img, self.t, x + 25, Y + 12)
 
 # ======================= estilo "gancho" (referencia del editor): rayos, sellos, círculo a mano, cuenta atrás, light leak, sacudida
 class Rays:

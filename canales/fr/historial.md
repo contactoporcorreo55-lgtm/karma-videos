@@ -39,3 +39,18 @@ Títulos: misma fórmula como máximo en 2 de cada 5 y nunca en dos videos segui
 - **8. Música:** pulso nocturno en La menor (Am–F–C–G), arpegio pulsado a 92 BPM + bajo, sintetizada.
 - **Motion graphics (pedido del usuario, referencia «Toblerone gancho» de Selbst Schuld, adaptada a la paleta FR):** cifras gigantes que corren sobre negro con ícono y rayos; objetos ilustrados bajo reflector con rayos y brillo; papel crema con sello de goma y sacudida; cuadrícula synthwave con íconos en secuencia; cuenta atrás 3-2-1 antes de KARMA; light leaks; círculos a mano; texto cinético en todas las tomas del editor; barridos diagonales; partículas y destellos.
 - **9. Gráficas:** mapa del mundo, mapa de Francia con ciudades, mapa de EE. UU. por estado (Connecticut, 14 estados E. coli, Illinois, California), barras 3D, línea, tarjetas de dato con fuente, comparación en escenario, división por restaurante, ciclo (le cercle), contadores.
+
+### 2026-12-18 — Dacia (formato v2)
+- **Título (estructura):** frase de karma, «Le KARMA rattrape (enfin) Dacia…» (la decide el usuario). Ojo: es la misma fórmula que McDonald's; los dos siguientes no deberían usarla.
+- **Gancho del guion:** final primero + escena (Mioveni, viernes 9 de octubre, las líneas se detienen) y contraste (+7 % el mercado, −23,8 % Dacia), con la promesa de un número al final.
+- **Frase de cierre:** versión 1.
+- **1. Apertura:** fábrica 2D con autos en la línea + cuenta atrás 3-2-1 y fecha cinética → mapa de Europa que enciende Rumania → toma real de la línea → «LIGNE ARRÊTÉE» con sello y sacudida → tomas reales con «PAS UNE PANNE / PAS UNE GRÈVE» → cifras +7 % / −23,8 %. Sin mapa del mundo (McDonald's abría con él).
+- **Duración final:** 23:18 (narración 23:14). 229 planos.
+- **2. Proporción (regla nueva del usuario 60/40):** ~61 % Claude / ~39 % tomas del editor (549 s), TODAS a pantalla completa, sin recuadros dentro de fondos en movimiento; textos, stickers e íconos para cada toma en UNA sola pista de overlays.
+- **3. Orden de bloques:** gancho tráiler 0:00–1:10 → historia Moscú 1997 → Logan → Sandero → 1.er llamado → Erreur 1 (precio) → Erreur 2 (chinos y Stellantis) → Erreur 3 (eléctrico) → Karma Francia → 2.º llamado → Europa (BYD > Dacia) → Mioveni (fábrica) → Francia octubre/noviembre → Renault → balance justo → promesa perdida → comentarios → teaser → cierre en Moscú → número prometido.
+- **4. Duración de planos:** 2–6 s (mediana ~5 s; los de más de 9 s llevan punch-ins); primeros 8 min: 87 planos.
+- **5. Capítulos (fondos distintos a McDonald's):** Erreur 1 = cuadrícula synthwave con rayos · Erreur 2 = negro texturizado con rayos · Erreur 3 = papel crema con sello y enchufe · Karma = cifra sobre negro + cuenta atrás · Verdict = escenario con mascota. Barra de capítulos permanente arriba a la izquierda (HISTOIRE · ERREUR 1-3 · KARMA · VERDICT) y logo del canal arriba a la derecha en todo el video.
+- **6. Transiciones:** wipes de color en cada capítulo, sello sonoro (riser + golpe + ting) al inicio y en cada capítulo, whoosh en cada corte, sacudidas en cifras negativas.
+- **7. Comentarios:** pregunta y botón COMMENTER en ~93 %. **Suscribirse:** ~17 %, ~58 % y ~95 %.
+- **8. Música:** Re menor (Dm–B♭–Gm–A) a 104 BPM, pulso tipo motor (bombo suave + hi-hat a contratiempo) y colchón por acorde, sintetizada.
+- **9. Gráficas nuevas:** mapa de Europa con rutas y pines, autos ilustrados con etiqueta de precio que cae, VS de autos sobre cuadrícula, barras de precio y de caballos de fuerza, línea de ventas, contador 35 → 1 809, 11 563 € → 22 063 €, fábrica/concesionario/gasolinera/puerto 2D.
