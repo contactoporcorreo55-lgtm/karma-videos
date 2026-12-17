@@ -175,7 +175,7 @@ def kinetic(sh, words, positions=((380, 400), (1540, 560), (380, 740)), size=130
     return out
 
 # ---------------------------------------------------------------- chips de palabras clave en huecos libres (densidad)
-SPOTS = [(70, 92, 'l'), (1850, 92, 'r'), (70, 880, 'l'), (1850, 880, 'r'), (70, 470, 'l'), (1850, 470, 'r')]
+SPOTS = [(70, 60, 'l'), (1850, 60, 'r'), (70, 880, 'l'), (1850, 880, 'r'), (70, 470, 'l'), (1850, 470, 'r')]
 def _occupied(sh):
     R = []
     for L in list(sh.screen):
@@ -475,7 +475,7 @@ def real_frame(sh):
         if img.shape[2] == 4: engine.blend(img, _VIGA, 0, 0)
         else: cv2.multiply(img, _VMUL, dst=img, scale=1 / 255)
         p = ease(lt / .35); L = int(90 * p); m = 34; th = 5; col = bgr('#D9A657') + ((255,) if img.shape[2] == 4 else ())
-        for (cx, cy, sx, sy) in ((m, 96, 1, 1), (W - m, m, -1, 1), (m, H - m, 1, -1), (W - m, H - m, -1, -1)):
+        for (cx, cy, sx, sy) in ((m, m, 1, 1), (W - m, m, -1, 1), (m, H - m, 1, -1), (W - m, H - m, -1, -1)):
             if L > 2:
                 cv2.line(img, (cx, cy), (cx + sx * L, cy), col, th, cv2.LINE_AA); cv2.line(img, (cx, cy), (cx, cy + sy * L), col, th, cv2.LINE_AA)
         if lt < .6:                                      # barrido de luz al entrar
@@ -488,6 +488,28 @@ def brand(shots, sections, end_hide=1e9):
         kind = getattr(sh, 'kind', '')
         if kind == 'real':
             fr_ = real_frame(sh); fr_.desc = 'marco de marca (esquinas doradas, viñeta, barrido de luz)'; sh.screen.insert(0, fr_)
-        if kind in ('chapter', 'countdown') or sh.t0 >= end_hide: continue
-        tr_ = tracker(sh, sections); tr_.desc = 'barra SELBST SCHULD de capítulos'; sh.screen.append(tr_)
+        wm_ = watermark(); wm_.desc = 'marca de agua SELBST SCHULD (abajo a la derecha)'; sh.screen.append(wm_)
     return shots
+
+_WM = None
+def watermark():
+    """Marca de agua del canal abajo a la derecha: insignia de la mascota + SELBST SCHULD, ~60 % de opacidad."""
+    global _WM
+    if _WM is None:
+        txt = text_tile('SELBST SCHULD', 'bebas', 40, '#FFF4E6', 2)
+        h = 64; w = h + 12 + txt.shape[1] + 8
+        im = np.zeros((h, w, 4), np.uint8)
+        c = (h // 2, h // 2)
+        cv2.circle(im, c, 28, bgr('#E0622A') + (255,), -1, cv2.LINE_AA)
+        cv2.circle(im, c, 22, bgr('#0E0B09') + (255,), -1, cv2.LINE_AA)
+        cv2.circle(im, c, 28, bgr('#F3D9A4') + (255,), 2, cv2.LINE_AA)
+        for dx in (-8, 8): cv2.circle(im, (c[0] + dx, c[1] - 3), 4, bgr('#FFF4E6') + (255,), -1, cv2.LINE_AA)
+        cv2.ellipse(im, (c[0], c[1] + 6), (9, 5), 0, 0, 180, bgr('#FFF4E6') + (255,), 2, cv2.LINE_AA)
+        engine.blend(im, txt, h + 12, (h - txt.shape[0]) // 2)
+        sh_ = np.zeros_like(im); sh_[..., 3] = cv2.GaussianBlur(im[..., 3], (0, 0), 3) // 2   # sombra suave para leerse sobre fondos claros
+        out = np.zeros((h + 6, w + 6, 4), np.uint8); engine.blend(out, sh_, 4, 4); engine.blend(out, im, 0, 0)
+        out[..., 3] = (out[..., 3].astype(np.uint16) * 160 // 255).astype(np.uint8)
+        _WM = out
+    def f(img, lt, dur):
+        engine.blend(img, _WM, W - _WM.shape[1] - 70, H - _WM.shape[0] - 48)
+    return Fn(f, world=False)

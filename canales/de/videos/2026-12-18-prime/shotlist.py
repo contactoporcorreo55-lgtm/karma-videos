@@ -62,7 +62,7 @@ SH = [
 (4.5, R_('junge_flasche_rucksack.mp4', 'Primer plano: una mano saca una botella deportiva de colores de una mochila (botella genérica o PRIME si hay foto de prensa).', 'Kind zieht Flasche aus Rucksack, Hand Trinkflasche Rucksack Nahaufnahme', STOCK + ' / grabación propia',
         ov=[stk('Was ist das?!', 1450, 260, .4), ov_icon('arrow', 1180, 600, 1.0, 220)], ed='Cámara lenta al 70 % en el momento en que sale la botella. Destello blanco de 2 cuadros al salir. Sonido: "whoosh" + "pop".')),
 (7.0, lambda a, b: X(figs(a, b, [(960, 900, 1.3, ORANGE, {'face': 'smile'}), (560, 920, 1.1, '#3a2f4a', {'face': 'smile'}), (1360, 920, 1.1, '#4a2f38', {'face': 'smile', 'flip': True})], bg='city',
-                    extra=[it(bottle(960, 470, .55, 'blau'), .2), it(icon_line('eye', 560, 560, .6), .5), it(icon_line('eye', 1360, 560, .6), .6)]), stk('alle wollen sie', 1500, 860, .5))),
+                    extra=[it(bottle(1045, 650, .3, 'blau'), .2), it(icon_line('eye', 560, 330, .5), .5), it(icon_line('eye', 1360, 330, .5), .6)]), stk('alle wollen sie', 1500, 860, .5))),
 (10.5, lambda a, b: X(grid(a, b, items=[it(PHONE(420, 540), .05), lb(420, 760, 'HANDY', 60, '#F3D9A4', .1), it(f'<path d="M300,440 L540,680 M540,440 L300,680" stroke="#CE3859" stroke-width="16"/>', .5, 'stamp'),
                                        it(SHOE(960, 560), .9), lb(960, 760, 'SNEAKER', 60, '#F3D9A4', .95), it(f'<path d="M840,440 L1080,680 M1080,440 L840,680" stroke="#CE3859" stroke-width="16"/>', 1.4, 'stamp'),
                                        it(PAD(1500, 560), 1.8), lb(1500, 760, 'GAME', 60, '#F3D9A4', 1.85), it(f'<path d="M1380,440 L1620,680 M1620,440 L1380,680" stroke="#CE3859" stroke-width="16"/>', 2.3, 'stamp')], title='KEIN …'))),
