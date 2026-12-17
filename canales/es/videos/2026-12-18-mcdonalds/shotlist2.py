@@ -70,7 +70,6 @@ S = [
 ("en público que la gente ya no va", lambda a, b: deco(scene(a, b, 'street', [WK(900, 1700, s=1.25, t1=b - a)], hud=H(co='EN PÚBLICO')), ['empty_chair', 'down_arrow'], [('LA GENTE YA NO VA', 420, 860)])),
 ("lo más increíble es que la culpa", lambda a, b: deco(paper(a, b, 'LA CULPA NO FUE DE...', '¿QUIÉN TUVO LA CULPA?', [(STAMP('✗', 560, 700, 150), .8, 'stamp'), (STAMP('✗', 1360, 700, 150), 1.2, 'stamp')], flash=True), [('people', 560, 640, 230), ('warning', 1360, 640, 230)], [('UN COMPETIDOR', 560, 900), ('UNA CRISIS', 1360, 900)])),
 ("fue de un ticket", lambda a, b: ticket(a, b, [('COMBO BIG MAC', '1'), ('BEBIDA', '1'), ('PAPAS', '1')], '$18.00', 'TOTAL', 'TICKET', stamp='$18', icons=['phone'])),
-("Eso marcaba el ticket de un combo", RM('ticket_mano_close', 'Mano sosteniendo un ticket de comida rápida (sin logo legible), close, luz de mostrador.', 'receipt in hand close up fast food', text='$18', icon='ticket', st='UN COMBO')),
 ("en un McDonald's de Estados Unidos", lambda a, b: usmap(a, b, pins=[('connecticut', 'EE. UU.', '#ffcb2e')], dots=60, hud=H(c=('$18', 'UN COMBO DE BIG MAC')))),
 ("La foto se volvió viral", RM('celular_redes_viral', 'Mano haciendo scroll rápido en redes en un celular (pantalla genérica, sin marcas legibles).', 'scrolling social media phone fast', text='VIRAL', icon='phone', st='MILLONES LA VIERON')),
 ("y millones de personas se", lambda a, b: deco(scene(a, b, 'street_plain', [G(380, 'angry', s=1.15), C(760, 'angry', s=1.3), G(1180, 'neutral', True, s=1.2), G(1560, 'angry', True, s=1.1)], [(bub(820, 330, '¿EN SERIO?', 44), .6)]), ['people', 'question'], [('MILLONES', 1650, 860)])),
@@ -143,7 +142,7 @@ S = [
 ("Uno de los primeros genios financieros", lambda a, b: deco(scene(a, b, 'office', [EX(800, 'sly', s=1.4, extra=tie('#ff3448') + glasses())], hud=H(lo=('HARRY SONNEBORN', 'GENIO FINANCIERO DE LA COMPAÑÍA'))), ['chart_up', 'building'])),
 ("no está en el negocio", lambda a, b: deco(paper(a, b, 'LA IDEA FAMOSA', 'BIENES RAÍCES', [(STAMP('✗', 520, 640, 150), .4, 'stamp')], flash=True), [('burger', 520, 620, 230), ('house', 1400, 620, 260)], [('NO HAMBURGUESAS', 520, 860), ('TERRENOS Y LOCALES', 1400, 860)])),
 ("Y aquí está el detalle", lambda a, b: film(a, b, 'EL DETALLE', 'QUE LO CAMBIA TODO', 'REC', 'RENTA + REGALÍAS')),
-("se calcula sobre las ventas", lambda a, b: stage_cards(a, b, ('NO SOBRE', 'GANANCIAS', 'LO QUE QUEDA', 'g'), ('SOBRE', 'VENTAS', 'TODO LO QUE ENTRA', 'r'), 'RENTA Y REGALÍAS', 'ASÍ SE CALCULAN', mascot=False)),
+("la renta y las regalías", lambda a, b: stage_cards(a, b, ('NO SOBRE', 'GANANCIAS', 'LO QUE QUEDA', 'g'), ('SOBRE', 'VENTAS', 'TODO LO QUE ENTRA', 'r'), 'RENTA Y REGALÍAS', 'ASÍ SE CALCULAN', mascot=False)),
 ("sobre las ventas. No", lambda a, b: closeup(a, b, 'office', 'focus', look=-.4, hud=H(co='SOBRE LAS VENTAS'))),
 ("sencillo, con números inventados", lambda a, b: deco(paper(a, b, 'UN EJEMPLO SENCILLO', 'NÚMEROS INVENTADOS', []), ['store', 'bills'])),
 ("Un restaurante vende un millón", lambda a, b: deco(datacard(a, b, 'EJEMPLO', '$1,000,000', 'VENTAS DE UN RESTAURANTE AL AÑO', 'NÚMEROS INVENTADOS PARA EXPLICAR'), ['store'])),
@@ -193,7 +192,7 @@ S = [
 ("34 terminaron en el hospital", lambda a, b: deco(stage_cards(a, b, ('EN EL HOSPITAL', '34', 'PERSONAS', 'r'), ('MURIÓ', '1', 'PERSONA', 'r'), 'EL BROTE', 'OCTUBRE 2024', mascot=False), ['hospital'])),
 ("La causa más probable fue la cebolla", lambda a, b: (lambda sh: (sh.layers.append(mg.HandCircle(960, 520, 230, 200, t_in=.9)), sh)[1])(deco(scene(a, b, 'kitchen', [], hud=H(lo=('CEBOLLA EN RODAJAS', 'DE UN PROVEEDOR'))), [('onion', 960, 520, 330)], [('LA CAUSA MÁS PROBABLE', 1500, 260)]))),
 ("retiró el cuarto de libra de una de cada cinco", RM('restaurante_cerrado_noche', "Fachada de McDonald's o restaurante de comida rápida de noche, poca gente.", "McDonald's at night exterior", P + ' · ' + PROP, ct=('1 DE 5', 'SUCURSALES SIN CUARTO DE LIBRA'), icon='burger')),
-("Cambió de proveedor", lambda a, b: deco(paper(a, b, 'DICIEMBRE 2024', 'INVESTIGACIÓN CERRADA', [(STAMP('CERRADO', 1350, 780, 100), .6, 'stamp')]), ['news', 'magnifier'])),
+("Y en diciembre, la investigación", lambda a, b: deco(paper(a, b, 'DICIEMBRE 2024', 'INVESTIGACIÓN CERRADA', [(STAMP('CERRADO', 1350, 780, 100), .6, 'stamp')]), ['news', 'magnifier'])),
 ("la otra cara de la fábrica", lambda a, b: film(a, b, '1948', 'LA OTRA CARA DE LA FÁBRICA', 'PLAY', 'EL MISMO SISTEMA')),
 ("El mismo sistema que hace que una hamburguesa", RM('produccion_hamburguesas_serie', 'Producción en serie: muchas hamburguesas iguales en línea o bandejas (genérico).', 'burgers production line identical', text='IDÉNTICA EN TODO EL PAÍS', icon='gear')),
 ("ingrediente contaminado llegue", lambda a, b: usmap(a, b, dots=70, dots_col='#27D36A', hud=H(co='14 ESTADOS AL MISMO TIEMPO'))),
@@ -281,7 +280,6 @@ S = [
 ("Pero México es otra historia", lambda a, b: deco(title_card(a, b, 'PERO MÉXICO ES\nOTRA HISTORIA', 'street', flash=True), [('mx_flag', 230, 250, 190)])),
 ("Aquí hay alrededor de 380", lambda a, b: mexmap(a, b, pins=[('cdmx', 'CDMX', '#ffcb2e'), ('nuevo_leon', 'MONTERREY', '#ff3448')], hud=H(c=('~380', "McDONALD'S EN MÉXICO")))),
 ("y la empresa usa inteligencia artificial y datos", RM('cdmx_avenida_aerea', 'Avenida de la Ciudad de México (Reforma o similar), toma aérea o timelapse.', 'Mexico City avenue aerial timelapse', P + ' · ' + PROP, text='DÓNDE ABRIR', icon='chip', co='DATOS DE CONSUMO')),
-("las cosas se complicaron", lambda a, b: deco(datacard(a, b, '2º TRIMESTRE 2026', '−2.2 %', 'VENTAS COMPARABLES · DIVISIÓN CON MÉXICO', 'FUENTE: ARCOS DORADOS'), ['chart_down', 'mx_flag'])),
 ("Según su director general, el ingreso", RM('familia_mexicana_mercado', 'Familia mexicana haciendo compras en un mercado o súper, revisando precios.', 'familia mexicana mercado compras precios', P + ' · ' + PROP, text='BAJO PRESIÓN', icon='family', st='FAMILIAS MEXICANAS')),
 ("Y fíjate en lo que está haciendo aquí", lambda a, b: ticket(a, b, [('BIG MAC', '1'), ('PAPAS MEDIANAS', '1'), ('SOLO EN LA APP', '')], '$69 MXN', 'MAYO', 'PROMOCIÓN', icons=['phone'])),
 ("A finales de noviembre", RM('hamburguesa_queso_close', 'Hamburguesa con queso sencilla en close (genérica).', 'cheeseburger close up', ct=('$29', 'HAMBURGUESA CON QUESO · PESOS'), icon='burger', co='NOVIEMBRE')),
@@ -331,10 +329,8 @@ REAL_EXTRA = [
 ("les compra el negocio completo", 230, RM('documentos_firma_vintage', 'Firma de documentos con pluma antigua o papeles de contrato (estilo antiguo, sin logos).', 'vintage contract signing pen', text='$2.7 MILLONES', icon='key')),
 ("Te lo dan en minutos", 245, RM('bandeja_servida_rapido', 'Empleado entregando una bandeja de comida rápida en el mostrador (manos).', 'fast food tray served counter', text='EN MINUTOS', icon='clock')),
 ("lo resumió en una idea", 295, RM('terrenos_aereo_ciudad', 'Toma aérea de terrenos o locales comerciales en una ciudad de EE. UU.', 'aerial commercial real estate lots', text='BIENES RAÍCES', icon='house')),
-("la renta y las regalías", 310, RM('contrato_firma_moderna', 'Persona firmando un contrato sobre un escritorio (manos).', 'signing contract desk hands', text='RENTA + REGALÍAS', icon='house')),
 ("casi la mitad fue ganancia", 345, RM('dinero_billetes_contando', 'Máquina contadora de billetes o fajos de dólares (sin caras).', 'money counter machine dollars', text='CASI LA MITAD', icon='bag')),
 ("los clientes de bajos ingresos venían cada", 435, RM('monedas_mano_contando', 'Mano contando monedas o pocos billetes sobre una mesa.', 'counting coins hand table', text='CADA VEZ MENOS', icon='coin')),
-("cebolla en rodajas de un proveedor", 480, RM('cebolla_rodajas_close', 'Cebolla cortándose en rodajas, close en cámara lenta.', 'slicing onion close up slow motion', text='CEBOLLA EN RODAJAS', icon='onion')),
 ("Cambió de proveedor", 485, RM('camion_reparto_verduras', 'Camión de reparto o cajas de verduras en un almacén.', 'produce delivery truck warehouse', text='NUEVO PROVEEDOR', icon='factory')),
 ("su peor caída desde la pandemia", 515, RM('autoservicio_vacio', 'Carril de autoservicio (drive-thru) vacío, sin autos.', 'empty drive thru lane', text='SU PEOR CAÍDA', icon='chart_down')),
 ("último lugar entre las grandes cadenas", 548, RM('cliente_molesto_comida', 'Cliente molesto con su comida en un restaurante (gesto, sin marcas).', 'unhappy customer restaurant food', ct=('70 / 100', 'ÚLTIMO LUGAR · 2025'), icon='star_empty')),
@@ -354,10 +350,11 @@ REAL_EXTRA = [
 ("y la propia Arcos Dorados lo atribuyó", 960, RM('mexico_calle_comercio', 'Calle comercial en México con gente caminando, puestos y tiendas.', 'calle comercial México gente', P + ' · ' + PROP, text='CONSUMO MÁS DÉBIL', icon='down_arrow')),
 ("pero solo en su aplicación", 975, RM('app_comida_celular', 'Celular con una app genérica de pedidos de comida (sin marcas legibles).', 'food ordering app phone', text='SOLO EN LA APP', icon='phone')),
 ("unos calcetines", 985, RM('calcetines_navidenos', 'Calcetines navideños sobre una mesa o colgando (genéricos, sin personajes).', 'christmas socks', text='CALCETINES', icon='sock')),
-("con un auto de fórmula 1", 995, RM('auto_carreras_juguete', 'Auto de carreras de juguete (genérico, sin marcas) girando o en close.', 'toy race car close up', text='AUTO DE COLECCIÓN', icon='f1car')),
 ("El barato, que vive en la aplicación", 1002, RM('pedido_app_mano', 'Mano pidiendo comida desde el celular (pantalla genérica).', 'ordering food phone hand', text='EL BARATO', icon='phone')),
 ("Y el caro, que vive en el mostrador", 1006, RM('mostrador_menu_colgante', 'Mostrador de comida rápida con menús arriba, cliente pidiendo.', 'fast food counter ordering menu board', text='EL CARO', icon='register')),
 ("prácticamente lo mismo que en Estados Unidos", 1025, RM('casa_cambio_pesos_dolares', 'Pizarra de casa de cambio pesos/dólares o billetes de pesos y dólares juntos.', 'casa de cambio pesos dolares', text='PRÁCTICAMENTE LO MISMO', icon='bills')),
+("revivió su promoción", 578, RM('dados_juego_mesa', 'Dados y fichas de un juego de mesa cayendo sobre un tablero (genérico, sin marca).', 'board game dice falling slow motion', text='LA PROMOCIÓN REGRESA', icon='star', st='CASI 10 AÑOS DESPUÉS')),
+("Eso lo hacen otros", 280, RM('empleados_cocina_manos', 'Empleados de cocina de comida rápida trabajando (manos, sin caras ni logos).', 'fast food kitchen workers hands', text='LO HACEN OTROS', icon='people')),
 ("La tomas tú, frente a la caja", 1045, RM('cliente_pagando_caja', 'Cliente pagando en la caja con tarjeta o efectivo (manos).', 'customer paying cashier hands', text='CUANDO VES EL TOTAL', icon='register')),
 ("apenas habían crecido", 615, RM('cajero_cobrando', 'Cajero cobrando en un restaurante de comida rápida (manos, pantalla de cobro).', 'cashier fast food checkout', ct=('+0.8 %', 'VENTAS · MEDIADOS DE 2026'), icon='chart_up')),
 ("En el segundo trimestre de 2026", 955, RM('familia_mexico_comida_rapida', 'Familia mexicana en un restaurante de comida rápida en México.', 'familia mexicana comida rápida restaurante', P + ' · ' + PROP, ct=('−2.2 %', 'DIVISIÓN QUE INCLUYE A MÉXICO'), icon='mx_flag')),
@@ -372,7 +369,6 @@ REAL_EXTRA = [
 ("el franquiciatario independiente más grande", 920, RM('ciudad_latam_aerea', 'Toma aérea de una gran ciudad de Latinoamérica (Bogotá, Buenos Aires, São Paulo).', 'Latin America city aerial', text='ARCOS DORADOS', icon='plane_world')),
 ("lanzó en Estados Unidos un combo de 5", 450, RM('combo_cinco_dolares', 'Combo económico (hamburguesa, papas chicas, nuggets, bebida) en bandeja (genérico).', 'value combo meal tray', ct=('$5', 'COMBO · JUNIO 2024'), icon='coin')),
 ("podía subir precios así sin miedo", 160, RM('etiqueta_precio_sube', 'Etiqueta o letrero de precio cambiándose por uno más alto (close).', 'price sign change higher close up', text='SIN MIEDO', icon='up_arrow')),
-("Era la identidad entera", 212, RM('puesto_hamburguesas_vintage', 'Puesto de hamburguesas antiguo con precios de centavos (archivo de dominio público).', 'vintage hamburger stand cents prices public domain', ARCH, ext='jpg', text='SU IDENTIDAD', icon='coin')),
 ("Más margen para la corporación", 693, RM('bolsa_valores_edificio', 'Fachada de la bolsa de valores de Nueva York o pantalla de cotizaciones (genérica).', 'stock exchange building New York', text='MÁS MARGEN', icon='bag')),
 ("pero el anfitrión le cobra", 805, RM('fiesta_vacia_globos', 'Salón de fiesta casi vacío con globos y mesas sin gente.', 'empty party room balloons', text='MENOS INVITADOS', icon='people')),
 ]
@@ -454,6 +450,7 @@ def build():
     apply_mg(shots)
     return shots
 
+BUG = mg.brand_bug()
 def apply_mg(shots):
     """Motion graphics: transiciones animadas en casi todos los cortes, números que cuentan, pulsos, palabras que vuelan."""
     k = 0
@@ -476,3 +473,11 @@ def apply_mg(shots):
                 h[key] = (lambda lt, big=big, t_=t_: mg.roll_text(big, min(1, max(0, (lt - t_) / .9))), cap, t_, *rest)
         if kind == 'datacard':
             sh.screen.insert(0, mg.Pulse(960, 470, r0=230, t_in=.4))
+        if kind == 'title_card':
+            sh.layers.insert(0, mg.Rays(960, 540, t_in=.05, amt=.2, r=1000))
+        d = sh.t1 - sh.t0
+        if not real and sh.t0 < 480 and d > 4.6:
+            import math as _m
+            n_ = int(_m.ceil(d / 3.5)); bounds = [d / n_ * i for i in range(1, n_)]
+            sh.screen.append(Fn(lambda fr, lt, dd, b=bounds: mg.punch_fx(fr, lt, b), world=False))
+        sh.screen.append(BUG)

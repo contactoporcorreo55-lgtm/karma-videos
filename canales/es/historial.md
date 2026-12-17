@@ -49,7 +49,7 @@ Antes de construir cada video, leer las últimas 5 fichas. Ningún punto se repi
 ## 2026-12-18 · McDonald's (18:44)
 Ficha de variación (distinta a KFC):
 1. Apertura: escena 2D en plena acción (director frente a inversionistas, burbuja "no espero más clientes") — KFC abrió con mapa.
-2. Proporción: ~38.5 % real (117 tomas, siempre a pantalla completa) / ~61.5 % animación — KFC 34 %.
+2. Proporción: ~37 % real (115 tomas, siempre a pantalla completa) / ~61.5 % animación — KFC 34 %.
 3. Bloques: gancho denso 0:00–0:45 (cambio cada 1.5–2 s) → precios → la promesa 1948 → el dueño (bienes raíces) → el ticket → dejó de ir → E. coli → 2025 → 2026 → la computadora → México → cierre.
 4. Comentarios en 7:01 (37 %) — KFC 8:43 (47 %). Suscríbete en 2:35, 10:03 y 18:36 — KFC 3:54, 11:53, 18:20.
 5. Capítulos: 1948 en película, el dueño en papel, el ticket en título, la computadora en título oscuro, México en mapa.

@@ -369,6 +369,7 @@ class Shot:
         fr = cv2.warpAffine(world, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         for L in self.screen: L.draw(fr, lt, dur)
         draw_hud(fr, self.hud, lt)
+        for L in getattr(self, 'late', ()): L.draw(fr, lt, dur)
         if self.flash and flash and lt < 0.2:
             a = 1 - lt / 0.2; cv2.addWeighted(np.full_like(fr, 255), a * .85, fr, 1 - a * .85, 0, dst=fr)
         return post(fr, fi)
@@ -388,6 +389,8 @@ class SubShot:
 
 PUNCH = [(1.22, 1.27, (.42, .52), (.44, .52)), (1.27, 1.22, (.58, .5), (.56, .5)), (1.16, 1.2, (.5, .42), (.5, .45)),
          (1.3, 1.34, (.5, .55), (.5, .55)), (1.2, 1.15, (.38, .5), (.41, .5)), (1.25, 1.29, (.62, .45), (.6, .47))]
+SAFE_KINDS = {'stage_cards', 'linechart', 'bars', 'cycle', 'title_card', 'donut', 'ticket', 'datacard', 'paper', 'board', 'usmap', 'mexmap', 'worldmap', 'film'}
+PUNCH_SAFE = [(1.08, 1.11, (.5, .5), (.5, .5)), (1.11, 1.08, (.5, .49), (.5, .51))]
 def split_long(shots, maxd=4.6, target=3.5):
     out = []; k = 0
     for s in shots:
@@ -401,7 +404,9 @@ def split_long(shots, maxd=4.6, target=3.5):
             if i % 2 == 0:
                 sub = SubShot(s, a, b, s.cam, cont=True); sub.flash = s.flash and i == 0
             else:
-                sub = SubShot(s, a, b, PUNCH[k % len(PUNCH)]); k += 1
+                if getattr(s, 'kind', '') in SAFE_KINDS: sub = SubShot(s, a, b, PUNCH_SAFE[k % 2])
+                else: sub = SubShot(s, a, b, PUNCH[k % len(PUNCH)])
+                k += 1
             out.append(sub)
     return out
 

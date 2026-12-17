@@ -366,3 +366,33 @@ class Route:
             cv2.circle(img, tuple(P[-1]), 7 * 16, (224, 241, 255), -1, cv2.LINE_AA, shift=4)
 
 TRANS2 = [tr_whip, tr_fog, tr_zoom, tr_glitch, tr_fog, tr_zoom, tr_whip, tr_fog]
+
+
+def punch_fx(fr, lt, bounds, dur=.13):
+    """Golpe de zoom + destello en cada corte interno (punch-in) de los primeros minutos."""
+    for b in bounds:
+        dt = lt - b
+        if 0 <= dt < dur:
+            q = 1 - dt / dur
+            M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, 1 + .05 * q)
+            z = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+            cv2.addWeighted(z, 1, np.full_like(z, 255), .18 * q, 0, dst=fr)
+            return
+
+class brand_bug:
+    """Marca fija del canal: flecha Tocó + YA LES TOCÓ, abajo a la derecha (fija, para no pesar en el overlay)."""
+    world = False
+    def __init__(self):
+        from engine import svg_layer
+        from ylt import arrow_mascot
+        import cv2 as _c
+        m = svg_layer(arrow_mascot(860, 760, 1.0, 'smug'))['img']
+        h = 46; m = _c.resize(m, (int(m.shape[1] * h / m.shape[0]), h), interpolation=_c.INTER_AREA)
+        t = text_tile('YA LES TOCÓ', 'sgb', 26, '#fff1e0', 3)
+        w = m.shape[1] + 10 + t.shape[1]; hh = max(h, t.shape[0])
+        tile = np.zeros((hh + 20, w + 36, 4), np.uint8)
+        cv2.rectangle(tile, (0, 0), (tile.shape[1] - 1, tile.shape[0] - 1), (12, 8, 22, 150), -1)
+        blend(tile, m, 16, 10); blend(tile, t, m.shape[1] + 26, 10 + (h - t.shape[0]) / 2)
+        tile[..., 3] = (tile[..., 3] * .82).astype(np.uint8)
+        self.tile = tile; self.x = W - 40 - tile.shape[1]; self.y = H - 34 - tile.shape[0]
+    def draw(self, fr, lt, d): blend(fr, self.tile, self.x, self.y)

@@ -38,7 +38,9 @@ def deco(sh, icons=(), tags=(), kind=None, t0=.35, dt=.28, size=170):
     for i, ic in enumerate(icons):
         if isinstance(ic, tuple): name, x, y = ic[:3]; sz = ic[3] if len(ic) > 3 else size
         else: (x, y), name, sz = spots[i % len(spots)], ic, size
-        sh.layers.append(ICO(name, x, y, sz, t0 + i * dt, rot=(-8, 7, -4, 9)[i % 4]))
+        if kind == 'title':   # encima del oscurecido del título
+            sh.late = getattr(sh, 'late', []) + [ICO(name, x, y, sz, t0 + i * dt, rot=(-8, 7, -4, 9)[i % 4], world=False)]
+        else: sh.layers.append(ICO(name, x, y, sz, t0 + i * dt, rot=(-8, 7, -4, 9)[i % 4]))
     for j, tg in enumerate(tags):
         txt, x, y = tg[:3]
         sh.layers.append(TAG(txt, x, y, t0 + (len(icons) + j) * dt, rot=(-5, 4, -3)[j % 3], bg=tg[3] if len(tg) > 3 else '#FFCB2E'))
@@ -59,7 +61,7 @@ def ticket(t0, t1, lines, total, total_lbl='TOTAL', title='TICKET', bg='grid', s
     yt = 200 + 70 * len(lines) + 20
     body += [f'<path d="M40 {yt - 30} H580" stroke="#141414" stroke-width="3" stroke-dasharray="10 8"/>',
              f'<text x="50" y="{yt + 50}" font-family="IBM Plex Mono" font-weight="700" font-size="44" fill="#C4142A">{total_lbl}</text>',
-             f'<text x="570" y="{yt + 60}" text-anchor="end" font-family="YLT Display" font-size="96" fill="#C4142A">{total}</text>']
+             f'<text x="570" y="{yt + 60}" text-anchor="end" font-family="YLT Display" font-size="{96 if len(total_lbl) + len(total) <= 12 else 72}" fill="#C4142A">{total}</text>']
     zz = ''.join(f'L{x} {H_ + (14 if (x // 20) % 2 else 0)} ' for x in range(620, -1, -20))
     svg = f'<g transform="translate(650,170)"><path d="M0 0 H620 V{H_} {zz} Z" fill="#fbf3e4" stroke="#d8c8b0" stroke-width="2"/>{"".join(body[1:])}</g>'
     tk = svg_layer(svg)
