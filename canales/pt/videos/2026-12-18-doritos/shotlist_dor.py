@@ -172,7 +172,7 @@ S = [
 ("baixar os preços dos seus", RM('sede_pepsico', 'jpg', 'Sede de PepsiCo en Purchase, Nueva York (foto libre).', 'PepsiCo headquarters Purchase New York', WM + ' · ' + KIT, IMP, LO('PEPSICO', 'VAI BAIXAR OS PREÇOS'), T('▼ PREÇO', 540, 150, col='#3DFFB0', t_in=.8))),
 ("Lay's, Cheetos e Tostitos", lambda a, b: board(a, b, 'grid', 'A LINHA INTEIRA', '', [(110, 330, 400, 480, BAG_DOR, .1), (560, 330, 400, 480, BAG_LAYS, .35), (1010, 330, 400, 480, BAG_CHE, .6), (1460, 330, 400, 480, BAG_TOS, .85)], [])),
 ("Até quase 15", lambda a, b: counter_card(a, b, 0, 15, lambda v: f'−{int(round(v))}%', 'MAIS BARATOS · ATÉ QUASE', 'FEVEREIRO 2026 · EUA', bg='mapa')),
-("E a frase oficial da empresa", lambda a, b: scene(a, b, 'wallst', [EX(960, 'neutral', s=1.5)], hud=H(lo=('A FRASE OFICIAL', 'PEPSICO · FEVEREIRO 2026')))),
+("E a frase oficial da empresa", RM('pepsico_placa_fachada', 'jpg', 'Placa o fachada con el nombre de PepsiCo (foto libre).', 'PepsiCo sign building', WM + ' · ' + KIT, IMP, LO('A FRASE OFICIAL', 'PEPSICO · FEVEREIRO 2026'))),
 ("Passamos o último ano", lambda a, b: quote(a, b, ['PASSAMOS O ÚLTIMO ANO OUVINDO', 'OS CONSUMIDORES. ELES DISSERAM', 'QUE ESTÃO SENTINDO O APERTO.'], 'PEPSICO · FEV 2026')),
 ("Hoje eu vou te contar", RM('prateleira_doritos_travelling', 'mp4', 'Travelling lateral lento por una pared de bolsas de Doritos en el súper.', 'prateleira Doritos supermercado', PROP, IMP, T('A MAIS FAMOSA', 540, 170), CO('DO PLANETA'))),
 ("do jeito mais caro possível", lambda a, b: neon(a, b, 'tag', 'Fidelidade de cliente', 'não é cheque em branco.', LIMA)),
@@ -212,16 +212,16 @@ S = [
 ("Em 1974, a PepsiCo comprou", lambda a, b: board(a, b, 'papel', '1974', 'A PEPSICO COMPRA', [(230, 360, 520, 360, LOGO_ELMA, .2), (1170, 360, 520, 360, LOGO_PEP, .9)], [('<path d="M800,540 H1110" stroke="#c0392b" stroke-width="14"/><path d="M1080,505 l40,35 l-40,35" stroke="#c0392b" stroke-width="14" fill="none"/>', .6, 'wipe')])),
 ("Nascia a Elma Chips", RM('elma_chips_prateleira', 'mp4', 'Estante de productos Elma Chips en un súper brasileño, travelling.', 'Elma Chips prateleira supermercado', PROP, IMP, T('É IMPOSSÍVEL', 450, 150), T('COMER UM SÓ', 640, 150, col='#FFD23F', t_in=1.0))),
 ("Daí em diante, a máquina", RM('linha_producao_chips', 'mp4', 'Línea de producción de papas/chips (fábrica genérica), cinta transportadora llena.', 'linha de produção batata chips fábrica; chips factory conveyor', P, IMP, LO('A MÁQUINA', 'NÃO PAROU'))),
-("Dentro da PepsiCo, a divisão", lambda a, b: scene(a, b, 'room', [EX(640, 'smile'), EX(1280, 'smile', True, col='#FF8A3D')], [('<g><rect x="660" y="140" width="600" height="110" rx="14" fill="#06201a" stroke="#FFD23F" stroke-width="4" filter="url(#glow)"/><text x="960" y="215" text-anchor="middle" font-family="Anton" font-size="66" fill="#ffe680">LEMA INTERNO</text></g>', .3)])),
+("Dentro da PepsiCo, a divisão", RM('escritorio_corporativo', 'mp4', 'Oficina corporativa con pantallas de gráficas en crecimiento, gente de espaldas (banco).', 'escritório corporativo gráficos crescimento', P, DES, T('LEMA INTERNO', 540, 170, col='#E6FF3C'))),
 ("cinco para sempre", lambda a, b: neon(a, b, 'up', 'Frito-Lay:', '5 para sempre.', LIMA)),
 ("A meta era crescer", lambda a, b: counter_card(a, b, 0, 5, '+{}%', 'AO ANO · A META', bg='mapa')),
 ("Todo ano, sem parar", RM('esteira_embalagem_pacotes', 'mp4', 'Cinta de empaquetado con muchas bolsas de chips saliendo (fábrica genérica, banco).', 'esteira embalagem salgadinho fábrica; chips packaging line', P, IMP, T('TODO ANO', 540, 170), CO('SEM PARAR'))),
 ("a receita dessa divisão cresceu", lambda a, b: counter_card(a, b, 0, 53, '{}', 'TRIMESTRES SEGUIDOS DE ALTA', 'BLOOMBERG · RECONSTRUÇÃO', bg='filme')),
 ("mais de 13 anos sem", lambda a, b: hero(a, b, '13 ANOS', 'SEM UM TRIMESTRE RUIM', 'chart', LIMA_)),
 ("Guarda esse número, cinco", lambda a, b: film(a, b, '5', 'GUARDA ESSE NÚMERO', 'REC', 'CINCO', flash=True)),
-("E da próxima vez", lambda a, b: closeup_word(a, b, 'street', 'smug', 'LEMBRA.', AMAR_, False)),
+("E da próxima vez", RM('mao_pega_doritos_close', 'mp4', 'Close: una mano toma una bolsa de Doritos del estante, cámara lenta.', 'mão pegando Doritos close', PROP, IMP, T('LEMBRA DO CINCO', 540, 170, col='#FFD23F'))),
 ("Se você gosta de entender", withscreen(RM('carrinho_com_salgadinhos', 'mp4', 'Carrito de súper con bolsas de salgadinho y otros productos, avanzando por el pasillo (sin caras).', 'carrinho supermercado salgadinhos', PROP + ' · ' + P, IMP, CO('TODA SEMANA, UM KARMA')), SUB(1.0))),
-("E repara no tamanho do trono", lambda a, b: scene(a, b, 'aisle', [C(960, 'neutral', s=1.3)], hud=H(lo=('O TRONO', 'O CORREDOR DE SALGADINHOS')))),
+("E repara no tamanho do trono", RM('corredor_salgadinhos_largo', 'mp4', 'Plano abierto del pasillo de salgadinhos de un súper brasileño, cámara avanzando por el centro.', 'corredor salgadinhos supermercado', PROP, IMP, T('O TRONO', 540, 190, col='#FFD23F'))),
 ("Nos Estados Unidos, a Frito-Lay controla", lambda a, b: usmap(a, b, 'FRITO-LAY', 'UMA FATIA GIGANTESCA')),
 ("Ruffles, Tostitos", lambda a, b: board(a, b, 'papel', 'O IMPÉRIO', '', [(60, 330, 340, 430, BAG_DOR, .05), (420, 330, 340, 430, BAG_LAYS, .25), (780, 330, 340, 430, BAG_CHE, .45), (1140, 330, 340, 430, BAG_RUF, .65), (1500, 330, 340, 430, BAG_TOS, .85)], [])),
 ("Não é só a líder do corredor", RM('corredor_salgadinhos_eua', 'mp4', 'Pasillo de salgadinhos tipo supermercado estadounidense, muy lleno, travelling largo (banco de imágenes).', 'snack aisle supermarket USA chips', P, IMP, T('ELA É O CORREDOR', 540, 150, t_in=1.8), CO('EUA'))),
@@ -233,7 +233,7 @@ S = [
 ("Ninguém faz pesquisa de preço", lambda a, b: scene(a, b, 'aisle', [C(760, 'smile', 'hold', held_bag(), s=1.4)], [(thought(1150, 320, 'SÓ VONTADE', 46), .5)])),
 ("É impulso, é vontade", lambda a, b: seq(a, b, 'NA HORA DA COMPRA', [('fire', 'IMPULSO'), ('cart', 'VONTADE')], 'filme')),
 ("É o pacote que entra no carrinho", RM('salgadinho_no_caixa', 'mp4', 'Bolsa de salgadinho entrando al carrito junto a la caja del súper (de último momento).', 'salgadinho perto do caixa supermercado; compra por impulso', PROP, IMP, CO('PERTO DO CAIXA'))),
-("Na pandemia, os custos subiram", TR(lambda a, b: film(a, b, '2020', 'PANDEMIA', 'REC', 'OS CUSTOS SOBEM', flash=False), 'glitch')),
+("Na pandemia, os custos subiram", RM('supermercado_pandemia', 'mp4', 'Súper en pandemia: personas con cubrebocas, estantes medio vacíos (banco de imágenes).', 'supermercado pandemia máscara; prateleiras vazias pandemia', P, IMP, T('2020', 540, 230, col='#FFD23F'), LO('PANDEMIA', 'OS CUSTOS SOBEM'))),
 ("Milho, óleo, embalagem", lambda a, b: seq(a, b, 'TUDO SUBIU', [('chip', 'MILHO'), ('fire', 'ÓLEO'), ('box', 'EMBALAGEM'), ('globe', 'TRANSPORTE'), ('people', 'SALÁRIO')], 'filme')),
 ("Toda empresa de alimentos teve", RM('fabrica_alimentos_generica', 'mp4', 'Interior de fábrica de alimentos / almacén con pallets (banco de imágenes).', 'fábrica de alimentos armazém; food factory warehouse', P, DES, T('O QUE FAZER?', 540, 170))),
 ("A PepsiCo escolheu repassar", lambda a, b: stamp_icon(a, b, 'A ESCOLHA DA PEPSICO', 'tag', 'REPASSAR', 'filme')),
@@ -242,7 +242,7 @@ S = [
 ("2 anos inteiros de reajuste", lambda a, b: counter_card(a, b, 0, 10, '+{}%', 'OU MAIS · DOIS ANOS INTEIROS', bg='filme')),
 ("E no começo, funcionou", lambda a, b: scene(a, b, 'aisle', [C(700, 'angry', 'hold', held_bag(), s=1.35), G(1250, 'neutral', True)], [(bubble(380, 300, 'TÁ CARO…', size=46), .4), (bubble(1000, 260, 'MAS EU LEVO', size=40, tail='right'), 1.4)])),
 ("O consumidor reclamava", RM('cliente_balanca_cabeca', 'mp4', 'Persona (sin cara) mira el precio en el estante, duda y aun así toma la bolsa.', 'cliente olhando preço prateleira', PROP, IMP, T('MAS COMPRAVA', 540, 160))),
-("Os relatórios saíam bonitos", lambda a, b: linechart(a, b, 'RECEITA SUBINDO', [.2, .32, .46, .6, .78], ['2021', '2022', '2023', '2024', ''], 'ILUSTRATIVO', col=MENTA)),
+("Os relatórios saíam bonitos", RM('relatorio_grafico_subindo', 'mp4', 'Manos pasando hojas de un reporte con gráficas que suben, o laptop mostrando gráfica en alza (banco).', 'relatório gráfico crescimento mãos', P, IMP, T('RELATÓRIOS BONITOS', 540, 140), ST('RECEITA ▲', 1450, 820, t_in=.6))),
 ("E é aqui que está a resposta", lambda a, b: closeup_word(a, b, 'room', 'focus', 'A RESPOSTA', AMAR_, True)),
 ("Dá para vender menos pacotes", lambda a, b: stage_cards(a, b, ('PACOTES', 'MENOS', 'VOLUME CAINDO', 'r'), ('CADA PACOTE', 'MAIS CARO', 'RECEITA SUBINDO', 'g'), 'A RESPOSTA', '', mascot='sly')),
 ("Segundo dados da empresa", lambda a, b: linechart(a, b, 'DORITOS NO WALMART', [.22, .38, .52, .64, .72], ['2021', '2022', '2023', '2024', '2025'], 'DATASEMBLY VIA BLOOMBERG', col=CORAL, marks=((4, 'QUASE +50%'),))),
@@ -282,7 +282,7 @@ S = [
 ("dizendo que não vai mais vender", lambda a, b: scene(a, b, 'aisle_empty', [], [('<g transform="translate(960,470)"><rect x="-470" y="-150" width="940" height="300" rx="16" fill="#fffdf4" stroke="#FF4F5E" stroke-width="10"/><text y="-50" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="46" fill="#c0392b">AVISO AOS CLIENTES</text><text y="30" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="40" fill="#1f2a25">NÃO VENDEMOS MAIS ESTA MARCA</text><text y="94" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="34" fill="#1f2a25">AUMENTO DE PREÇO INACEITÁVEL</text></g>', .3)], hud=H(co='FRANÇA · 2024'))),
 ("A briga atinge lojas também", RM('supermercado_europa', 'mp4', 'Pasillo de supermercado europeo (banco de imágenes), sin marcas legibles.', 'European supermarket aisle', P, DES, LO('ITÁLIA · BÉLGICA · ESPANHA', 'A BRIGA SE ESPALHA'))),
 ("Pepsi, tudo", lambda a, b: board(a, b, 'papel', 'TUDO FORA', '', [(200, 330, 440, 460, BAG_DOR, .05), (740, 330, 440, 460, BAG_LAYS, .25), (1280, 330, 440, 460, LATA_PEP, .45)], [(f'<path d="M{x},380 L{x+340},760 M{x+340},380 L{x},760" stroke="#c0392b" stroke-width="18" stroke-linecap="round"/>', 1.0 + i * .25, 'stamp') for i, x in enumerate((250, 790, 1330))])),
-("Para ser justo, supermercado", lambda a, b: scene(a, b, 'room', [EX(700, 'angry'), G(1250, 'angry', True, col='#14B8A6')], [(bubble(960, 250, 'QUEDA DE BRAÇO', size=44), .5)])),
+("Para ser justo, supermercado", RM('negociacao_aperto_mao', 'mp4', 'Dos personas negociando en una mesa / apretón de manos tenso (banco, sin caras claras).', 'negociação empresarial mesa aperto de mão', P, IMP, T('QUEDA DE BRAÇO', 540, 150, col='#FF4F5E'))),
 ("A PepsiCo disse que o problema", lambda a, b: quote(a, b, ['UMA NEGOCIAÇÃO DE CONTRATO', 'QUE DEU ERRADO.'], 'PEPSICO (VERSÃO DA EMPRESA)')),
 ("E depois de uns três meses", lambda a, b: counter_card(a, b, 0, 3, '{} MESES', 'ATÉ O ACORDO NA FRANÇA', bg='papel')),
 ("Mas o recado ficou pendurado", RM('prateleira_buraco', 'mp4', 'Estante de salgadinhos con un hueco vacío en el medio (grabación propia).', 'prateleira vazia salgadinho', PROP, IMP, CO('À VISTA DE TODO MUNDO'))),
@@ -293,9 +293,9 @@ S = [
 ("Então o Walmart fez", lambda a, b: shelfshare(a, b)),
 ("Os metros que eram da Frito-Lay", RM('prateleira_marca_propria_eua', 'mp4', 'Estante de salgadinhos de marca propia de un súper estadounidense (banco de imágenes).', 'store brand chips shelf supermarket', P, IMP, T('MARCA PRÓPRIA', 450, 140), T('E CONCORRENTES', 640, 120, col='#FFD23F', t_in=1.2))),
 ("Um salgadinho enrolado", RM('salgadinho_enrolado_picante', 'mp4', 'Bolsa de Takis o salgadinho enrollado picante (grabación propia).', 'Takis salgadinho', PROP, IMP, LO('TAKIS', 'DE UMA EMPRESA MEXICANA'))),
-("E a prateleira, nesse negócio", lambda a, b: scene(a, b, 'aisle', [C(400, 'neutral', s=1.3)], [('<g fill="none" stroke="#FFD23F" stroke-width="6"><path d="M700,330 H1700"/><path d="M1670,310 l30,20 l-30,20"/></g><text x="1200" y="300" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="40" fill="#ffe680">ALTURA DOS OLHOS</text>', .5)])),
+("E a prateleira, nesse negócio", RM('prateleira_altura_olhos', 'mp4', 'Estante de salgadinhos a la altura de los ojos, cámara a la altura de una persona; luego la mano señala los productos de abajo.', 'prateleira altura dos olhos supermercado', PROP, IMP, ST('ALTURA DOS OLHOS', 1400, 300, t_in=.3), T('O HÁBITO', 540, 860, t_in=3.0, col='#FFD23F'))),
 ("Quando ele some da vista", RM('pacote_empurrado_fundo', 'mp4', 'Bolsa de salgadinho empujada al fondo del estante / estante inferior.', 'prateleira de baixo salgadinho', PROP, DES, T('O HÁBITO ENFRAQUECE', 540, 140))),
-("Segundo a mesma reconstrução", lambda a, b: scene(a, b, 'room', [EX(560, 'neutral'), EX(960, 'angry', col='#FF8A3D'), EX(1360, 'sly', True)], hud=H(lo=('MESES DE DEBATE', 'BLOOMBERG')))),
+("Segundo a mesma reconstrução", RM('reuniao_executivos_debate', 'mp4', 'Reunión de ejecutivos discutiendo alrededor de una mesa (banco, de espaldas o desenfocados).', 'reunião executivos discussão sala', P, IMP, LO('MESES DE DEBATE', 'SEGUNDO A BLOOMBERG'), ST('BAIXAR OU NÃO?', 1450, 300, t_in=1.0))),
 ("Quando Rachel Ferdinando assumiu", lambda a, b: scene(a, b, 'room', [EX(960, 'neutral', s=1.5, col='#8B5CF6')], hud=H(lo=('RACHEL FERDINANDO', 'PEPSICO FOODS EUA · 2025')))),
 ("Os preços precisavam cair", lambda a, b: neon(a, b, 'down', 'Os preços', 'precisavam cair.', LIMA)),
 ("Mesmo assim, o corte amplo", lambda a, b: timeline(a, b, [('2025', 'A CONCLUSÃO', '#3DFFB0'), ('2026', 'O CORTE', '#FF4F5E')], 'UM ANO DE ESPERA')),
@@ -315,7 +315,7 @@ S = [
 ("E aí chegou alguém", lambda a, b: scene(a, b, 'wallst', [WK(-100, 960, s=1.4, shirt='#8B5CF6', t1=b - a)], hud=H(co='WALL STREET'))),
 ("Setembro de 2025, a Elliott", RM('wall_street_bolsa', 'mp4', 'Wall Street / fachada de la Bolsa de Nueva York (banco de imágenes).', 'Wall Street New York Stock Exchange', P + ' · ' + WM, IMP, LO('ELLIOTT', 'FUNDO ATIVISTA · SET 2025'))),
 ("revela uma participação de cerca", lambda a, b: counter_card(a, b, 0, 4, 'US$ {} BI', 'PARTICIPAÇÃO NA PEPSICO', 'ELLIOTT · SETEMBRO 2025', bg='filme')),
-("Fundo ativista é aquele", lambda a, b: scene(a, b, 'wallst', [EX(700, 'sly', col='#8B5CF6', s=1.4), EX(1250, 'angry', True, s=1.3)], [(bubble(380, 280, 'MUDA AÍ DENTRO', size=40), .4)])),
+("Fundo ativista é aquele", RM('bolsa_valores_telas', 'mp4', 'Pantallas de bolsa de valores con números verdes y rojos (banco).', 'bolsa de valores telas cotações', P, IMP, T('FUNDO ATIVISTA', 540, 160, col='#8B5CF6'), ST('COMPRA AÇÕES', 420, 820, t_in=.8), ST('EXIGE MUDANÇAS', 1450, 820, t_in=1.6, rot=4))),
 ("E a Elliott pressionou", RM('reuniao_conselho', 'mp4', 'Sala de reuniones de directorio, ejecutivos de espaldas o desenfocados (banco).', 'reunião conselho executivos sala', P, DES, CO('PRESSÃO'))),
 ("Em dezembro de 2025 veio o acordo", lambda a, b: stamp_icon(a, b, 'DEZEMBRO DE 2025', 'handshake', 'ACORDO')),
 ("A PepsiCo prometeu cortar quase", lambda a, b: counter_card(a, b, 0, 20, '−{}%', 'DOS PRODUTOS NOS EUA', bg='papel')),
@@ -330,7 +330,7 @@ S = [
 ("que a empresa saberia até o meio", lambda a, b: quote(a, b, ['ATÉ O MEIO DO ANO VAMOS SABER', 'SE OS CORTES FORAM SUFICIENTES.'], 'RAMÓN LAGUARTA (RESUMO)', bg='mapa')),
 ("Guarda essa frase", lambda a, b: film(a, b, '“…”', 'GUARDA ESSA FRASE', 'REC', 'NO FINAL', flash=True)),
 ("Mas antes disso, repara na ironia", lambda a, b: closeup_word(a, b, 'street', 'smug', 'IRONIA', AMAR_, False)),
-("O consumidor passou anos", lambda a, b: scene(a, b, 'aisle', [G(500, 'angry', col='#e85d75'), G(860, 'angry', col='#6ab7ff'), G(1220, 'angry', True, col='#c9a86a'), G(1560, 'angry', True)], [(bubble(330, 260, 'TÁ CARO!', size=40), .2), (bubble(1050, 240, 'ABSURDO!', size=40, tail='right'), .8)])),
+("O consumidor passou anos", RM('clientes_reclamando_preco', 'mp4', 'Personas en el súper mirando precios con cara de molestia o negando con la cabeza (sin caras claras / de espaldas).', 'cliente reclamando preço supermercado', PROP + ' · ' + P, IMP, ST('TÁ CARO!', 420, 260, t_in=.2), ST('ABSURDO!', 1450, 300, t_in=1.0, rot=5))),
 ("Quem conseguiu fazer a empresa", RM('placa_wall_street', 'mp4', 'Placa de la calle Wall Street / edificios del distrito financiero de Nueva York (banco de imágenes).', 'Wall Street sign New York', P, IMP, LO('UM FUNDO DE WALL STREET', 'CONSEGUIU EM MESES'))),
 ("O desconto não veio porque", lambda a, b: stage_cards(a, b, ('O CLIENTE', 'PEDIU', 'POR ANOS', 'r'), ('O ACIONISTA', 'EXIGIU', 'E LEVOU', 'g'), 'QUEM FOI OUVIDO?', '', mascot='angry')),
 ("e ainda tinha outra força", RM('pessoa_saindo_corredor', 'mp4', 'Persona (de espaldas) que pasa de largo el pasillo de salgadinhos sin tomar nada.', 'pessoa passando corredor supermercado', PROP + ' · ' + P, IMP, T('OUTRA FORÇA', 540, 160))),
@@ -339,7 +339,7 @@ S = [
 ("os gastos no supermercado caíam", lambda a, b: counter_card(a, b, 0, 5.3, lambda v: pct(v, 1, '−'), 'GASTO NO SUPERMERCADO · EM MÉDIA', 'CORNELL · 6 MESES DEPOIS', bg='mapa')),
 ("E a categoria que mais caiu", lambda a, b: iso_bars(a, b, 'QUEDA DE GASTOS', [('SUPERMERCADO', 53, CORAL, '−5,3%'), ('SALGADINHOS', 100, CORAL, '≈ −10%')], 'FONTE: UNIVERSIDADE CORNELL', callout=('SALGADINHOS', '≈ −10%', 'A CATEGORIA QUE MAIS CAIU'))),
 ("Para ser justo, os remédios", lambda a, b: neon(a, b, 'scale', 'Não explicam tudo.', 'Mas pesam.', LIMA)),
-("Mas pensa no tamanho", lambda a, b: scene(a, b, 'aisle', [C(960, 'neutral', s=1.4)], [(thought(1300, 300, 'SEM VONTADE…', 44), .6)])),
+("Mas pensa no tamanho", RM('pessoa_passa_sem_comprar', 'mp4', 'Persona (de espaldas) recorre el pasillo de snacks, mira, y sigue de largo sin tomar nada; luego toma fruta.', 'pessoa supermercado sem comprar salgadinho', PROP + ' · ' + P, IMP, T('SEM VONTADE', 540, 160, col='#FF4F5E'), ST('NEM ABRE O PACOTE', 1450, 820, t_in=1.5))),
 ("começava, literalmente", RM('fechando_armario', 'mp4', 'Mano que cierra la alacena dejando la bolsa de salgadinho adentro (sin cara).', 'fechando armário cozinha', PROP, DES, T('MENOS VONTADE', 540, 160))),
 # ================= BRASIL 12:51–14:58 =================
 ("E agora vem a parte que mais importa", TR(lambda a, b: brmap(a, b, 'BRASIL', 'sp'), 'whip')),
@@ -440,4 +440,71 @@ def build():
             if k in ('datacard', 'film', 'linechart', 'bars', 'brmap', 'stage_cards') or (t0 < 480 and k in ('board', 'neon')): sh.brackets = True
             if getattr(sh, 'bgname', '') == 'grid': sh.gridbg = True
         shots.append(sh)
+    enrich(shots)
     return shots
+
+# ---------- enriquecimento: etiqueta do capítulo + palavras-chave sincronizadas com a narração ----------
+import json as _json, re as _re
+_W0 = [(a, w) for sg in _json.load(open('words.json')) for a, b, w in sg['w']]
+_W = []
+for a, w in _W0:
+    if _W and w.startswith(',') and _re.match(r'^,\d', w) and _re.search(r'\d$', _W[-1][1]): _W[-1] = (_W[-1][0], _W[-1][1] + w.rstrip('.,;')); continue
+    if _W and w == '$' and _W[-1][1] in ('R', 'US'): _W[-1] = (_W[-1][0], _W[-1][1] + '$'); continue
+    _W.append((a, w))
+CHAPTERS = [('Califórnia, começo dos anos 60', 'A ORIGEM'), ('Erro número um', 'ERRO 1 · TESTAR O LIMITE'), ('Erro número 2', 'ERRO 2 · TIRAR DO PACOTE'),
+            ('Erro número 3', 'ERRO 3 · IGNORAR O AVISO'), ('Aqui começa o karma', 'O KARMA'), ('E agora vem a parte que mais importa', 'E NO BRASIL?'),
+            ('Agora, para ser justo com a empresa', 'O OUTRO LADO'), ('como prometido, outubro de', 'OUTUBRO DE 2026'), ('No próximo vídeo', 'PRÓXIMO VÍDEO')]
+NAMES = {'pepsico', 'frito-lay', 'walmart', 'carrefour', 'elliott', 'cornell', 'takis', 'curitiba', 'bloomberg', 'datasembly', 'anvisa', 'nielseniq',
+         'ozempic', 'wegovy', 'laguarta', 'disneylândia', 'califórnia', 'elma', 'arch', 'wall', 'europa', 'frança', 'itália', 'bélgica', 'espanha', 'cheetos', 'tostitos', "lay's", 'ruffles'}
+def _chip(txt):
+    t = text_tile(txt, 'mont', 26, '#06140f', 2, var='ExtraBold')
+    h, w = t.shape[:2]; pad = 14
+    card = np.zeros((h + 2 * pad, w + 2 * pad + 18, 4), np.uint8)
+    cv2.rectangle(card, (0, 0), (card.shape[1] - 1, card.shape[0] - 1), (176, 255, 61, 255), -1)
+    cv2.circle(card, (14, card.shape[0] // 2), 6, (6, 20, 15, 255), -1, cv2.LINE_AA)
+    blend(card, t, pad + 16, pad); return card
+def _keywords(a, b):
+    out = []; ws = [(t, w) for t, w in _W if a + .25 <= t < b - .45]
+    k = 0
+    while k < len(ws):
+        t, w = ws[k]; c = _re.sub(r'[^\w$%,\-\']', '', w).strip(',')
+        if c.upper() in ('R$', 'US$') and k + 1 < len(ws):
+            nxt = _re.sub(r'[^\w,%]', '', ws[k + 1][1]); out.append((t, f'{c.upper()} {nxt}')); k += 2; continue
+        if _re.search(r'\d', c):
+            nx = _re.sub(r'[^\w%]', '', ws[k + 1][1]).lower() if k + 1 < len(ws) else ''
+            units = {'%': '%', 'por': '%', 'anos': 'ANOS', 'meses': 'MESES', 'trimestres': 'TRIMESTRES', 'bilhões': 'BILHÕES', 'bilhão': 'BILHÃO',
+                     'milhões': 'MILHÕES', 'gramas': 'GRAMAS', 'centavos': 'CENTAVOS', 'lojas': 'LOJAS', 'vezes': 'VEZES', 'salgadinhos': 'SALGADINHOS'}
+            if nx == 'reais': out.append((t, f'R$ {c}'))
+            elif nx == 'dólares': out.append((t, f'US$ {c}'))
+            elif nx in units: out.append((t, f'{c}%' if units[nx] == '%' else f'{c} {units[nx]}'))
+            elif '%' in c or ',' in c or (len(c) == 4 and c.isdigit()): out.append((t, c.upper()))
+        elif c.lower() in NAMES and c[:1].isupper():
+            out.append((t, c.upper()))
+        k += 1
+    seen = set(); res = []
+    for t, l in out:
+        if l in seen: continue
+        seen.add(l); res.append((t, l))
+    return res[:2]
+def enrich(shots):
+    times = []
+    for ph, lab in CHAPTERS:
+        try: times.append((find(ph, 0)[0], lab))
+        except Exception: pass
+    times.sort(); last = None
+    for sh in shots:
+        lab = None
+        for t, l in times:
+            if sh.t0 >= t - .05: lab = l
+        if lab:
+            tile = _chip(lab)
+            sh.screen.append(Layer({'img': tile, 'x': 1860 - tile.shape[1], 'y': 92}, .15, 'left', .35, world=False))
+        k = getattr(sh, 'kind', '')
+        if k in ('datacard', 'bars', 'linechart', 'paper', 'title_card'): continue
+        real = bool(getattr(sh, 'real', None))
+        top = real or ('lower' in (sh.hud or {}))
+        for i, (t, l) in enumerate(_keywords(sh.t0, sh.t1)):
+            if l == last: continue
+            last = l
+            x, y = ((1500, 260 + i * 110) if top else (330 + i * 40, 930 - i * 110))
+            sh.screen.append(ov_sticker(l, x, y, t_in=max(.05, t - sh.t0 - .05), rot=(-5 if i % 2 == 0 else 4), size=46))

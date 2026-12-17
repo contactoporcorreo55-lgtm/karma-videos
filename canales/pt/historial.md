@@ -64,3 +64,10 @@ Antes de construir cada video, leer las últimas 5 fichas. Ningún punto se repi
   - primer plano con palabra que golpea.
 
   Fluidez: posición subpixel, zooms suaves entre subplanos (sin saltos), grano sin patrón y zooms de subplano ≤1,16 para no cortar textos. SFX nuevos: barridos, impactos, glitch, riser, ticks y crujido; música con arpegio pulsado.
+- **v4 (16-dic), correcciones del usuario y del editor tras Garoto:**
+  - Reparto 60% Claude / 40% editor (91 tomas).
+  - Cero recuadros "RECORTE PNG": los productos, latas y logos los dibuja Claude, y el material del editor va siempre a pantalla completa.
+  - Overlays en UNA pista con transparencia del largo del video, en 3 partes de ~6:15, comprimidas en ZIP (<400 MB c/u).
+  - Escenas llenas: etiqueta del capítulo arriba a la derecha y palabras clave (cifras y nombres) que aparecen justo cuando las dice la narración.
+  - Mapa con columna "CÓMO EDITARLO" por toma: n.º de tomas y corte, movimiento, sonido. La guía SRT trae esas instrucciones.
+  - Música: el editor puede cambiarla (documental/tensión, 90–100 BPM).

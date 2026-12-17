@@ -516,6 +516,7 @@ def bg_grid():
     return o
 BGS['grid'] = (bg_grid, {})
 
+PROD = {}
 def board(t0, t1, bg='papel', title='', kicker='', slots=(), texts=(), stickers=(), flash=False, name=''):
     """Composição tipo editor: fundo (papel/mapa/grid/stage) + recortes PNG do editor (placeholders) + números/texto.
     slots: [(x, y, w, h, arquivo, t_in)] ; texts: [(svg, t_in, anim)] ; stickers: [(txt, x, y, t_in)] (coords 1920x1080)"""
@@ -526,6 +527,8 @@ def board(t0, t1, bg='papel', title='', kicker='', slots=(), texts=(), stickers=
     if title: lays.append(L(f'<text x="960" y="{170 if kicker else 190}" text-anchor="middle" font-family="Anton" font-size="96" fill="{ink}">{title}</text>', .05, 'stamp', .3))
     if kicker: lays.append(L(f'<text x="960" y="245" text-anchor="middle" font-family="Space Grotesk Light" font-weight="700" font-size="30" letter-spacing="6" fill="{"#0b6b47" if bg=="papel" else "#9dffd0"}">{kicker}</text>', .3, 'fade'))
     for (x, y, w, h, fname, ti) in slots:
+        if fname in PROD:
+            lays.append(L(PROD[fname](x + w / 2, y + h / 2, min(w / 330, h / 470)), ti, 'pop', .4)); continue
         sh = ('rgba(0,0,0,.25)')
         lays.append(L(f'<g><rect x="{x+10}" y="{y+14}" width="{w}" height="{h}" rx="10" fill="#000" opacity=".22"/>'
                       f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{"#fbf6e8" if bg=="papel" else "#0d2a22"}" stroke="{"#9a8f78" if bg=="papel" else "#7dffc4"}" stroke-width="4" stroke-dasharray="18 12"/>'
@@ -534,7 +537,7 @@ def board(t0, t1, bg='papel', title='', kicker='', slots=(), texts=(), stickers=
     for s, ti, an in texts: lays.append(L(s, ti, an))
     sh = Shot(t0, t1, plate, lays, cam=(1.0, 1.05, (.5, .5), (.5, .5)), flash=flash, name=name)
     for (txt, x, y, ti) in stickers: sh.screen.append(ov_sticker(txt, x, y, t_in=ti))
-    sh.kind = 'board'; sh.cuts = [sl[4] for sl in slots]; sh.bgname = bg
+    sh.kind = 'board'; sh.cuts = [sl[4] for sl in slots if sl[4] not in PROD]; sh.bgname = bg
     return sh
 KIND_ES['board'] = 'Fondo del editor con recortes (crema/negro/cuadrícula)'
 

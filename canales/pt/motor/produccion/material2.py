@@ -16,9 +16,9 @@ for k, c in S2.CUTS.items():
 hdr = ["Nº", "Nombre de archivo esperado", "Tipo", "Frase exacta de la narración (PT)", "Inicio", "Duración (s)", "Qué se necesita / qué debe verse", "Palabras de búsqueda (en portugués)", "Dónde buscar / referencias", "Prioridad"]
 with open('out/lista_material_doritos.csv', 'w', newline='') as fh:
     c = csv.writer(fh)
-    c.writerow(['LISTA DE MATERIAL — Bem Feito · Doritos (18-dic-2026) · ~35% material real del editor · narración 18:41'])
+    c.writerow(['LISTA DE MATERIAL — Bem Feito · Doritos (18-dic-2026) · ~40% material real del editor · narración 18:41'])
     c.writerow(['REGLAS: cero clips de noticieros, programas de TV, entrevistas de otros creadores o comerciales de la marca (eso causó los strikes). Solo grabación propia, bancos con licencia libre (Pexels/Pixabay), sala de prensa de PepsiCo / Elma Chips o dominio público / Wikimedia con licencia CC. Nada real hecho con IA.'])
-    c.writerow(['ENTREGA: subir a 01 MATERIAL EDITOR con el nombre exacto de la columna B. Video horizontal 1080p o más, fotos de 1920 px o más. Los RECORTES PNG van sin fondo. Si una toma dura más de lo que pide la fila, mejor: se recorta.'])
+    c.writerow(['ENTREGA: subir a 01 MATERIAL EDITOR con el nombre exacto de la columna B. Video horizontal 1080p o más, fotos de 1920 px o más. Si una toma dura más de lo que pide la fila, mejor: se recorta.'])
     c.writerow([])
-    c.writerow(hdr); c.writerows(rows); c.writerow([]); c.writerow(['RECORTES PNG (para los fondos crema / cuadrícula)']); c.writerows(cut_rows)
-print(len(rows), len(cut_rows))
+    c.writerow(hdr); c.writerows(rows); c.writerow([]); c.writerow(['YA NO HAY RECORTES PNG: los productos y logos dentro de las animaciones los dibuja Claude. Todo tu material va a pantalla completa.'])
+print(len(rows))

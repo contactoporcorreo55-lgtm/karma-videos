@@ -1,6 +1,7 @@
 # Kit de motion graphics Bem Feito (paleta verde): héroe con número/palabra, producto bajo reflector, sello sobre ícono,
 # barras isométricas con callout circulado, secuencias de íconos, pulsos y rutas en mapas, cuenta regresiva.
 from scenes_dor import *
+import scenes as SC
 import scenes_dor as SD
 
 MENTA_ = '#3DFFB0'; LIMA_ = '#E6FF3C'; AMAR_ = '#FFD23F'; CORAL_ = '#FF4F5E'; VIOL_ = '#8B5CF6'; TURQ_ = '#14B8A6'
@@ -290,3 +291,38 @@ def eumap_mg(t0, t1, flash=False):
         x, y = MAPS[k]; mx, my = (fx + x) / 2, min(fy, y) - 90
         sh.layers.append(fn_dash([(fx, fy), (mx, my), (x, y)], CORAL_, 1.0 + i * .5, .7))
     return sh
+
+# ---------- produtos desenhados (substituem os recortes PNG do editor) ----------
+def bag_svg(x, y, s=1.0, col='#d93a26', label='DORITOS', ink='#ffffff', band='#111111', chip_col='#f0a23a', sub=''):
+    zz = ''.join(f'L{-140 + i * 28},{-200 + (10 if i % 2 else 0)} ' for i in range(11))
+    zb = ''.join(f'L{140 - i * 28},{200 - (10 if i % 2 else 0)} ' for i in range(11))
+    fs = 62 if len(label) <= 8 else 46 if len(label) <= 11 else 36
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M-140,-200 {zz} L140,-200 Q160,0 140,200 {zb} L-140,200 Q-160,0 -140,-200z" fill="{col}" stroke="#ffffff55" stroke-width="5"/>'
+            f'<path d="M-150,-200 L-150,200 L-120,200 L-120,-200z" fill="#ffffff" opacity=".12"/>'
+            f'<path d="M-140,-120 L140,-160 L140,-90 L-140,-50z" fill="{band}" opacity=".85"/>'
+            f'<text x="0" y="-88" text-anchor="middle" font-family="Anton" font-size="{fs}" fill="{ink}" transform="rotate(-8)">{label}</text>'
+            + (f'<text x="0" y="-20" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="26" fill="{ink}">{sub}</text>' if sub else '')
+            + f'<path d="M0,10 L80,150 L-80,150z" fill="{chip_col}" stroke="#ffd27a" stroke-width="5"/><circle cx="-18" cy="100" r="8" fill="#c26a1c"/><circle cx="22" cy="125" r="7" fill="#c26a1c"/></g>')
+def can_svg(x, y, s=1.0, col='#1d4fb8', label='PEPSI'):
+    return (f'<g transform="translate({x},{y}) scale({s})"><rect x="-95" y="-190" width="190" height="380" rx="30" fill="{col}" stroke="#cfd8e8" stroke-width="6"/>'
+            f'<rect x="-95" y="-190" width="190" height="34" rx="16" fill="#c9d1dc"/><rect x="-95" y="156" width="190" height="34" rx="16" fill="#aab3c0"/>'
+            f'<rect x="-70" y="-150" width="22" height="300" rx="10" fill="#ffffff" opacity=".22"/>'
+            f'<text x="0" y="20" text-anchor="middle" font-family="Anton" font-size="70" fill="#ffffff" transform="rotate(-90)">{label}</text></g>')
+def badge_svg(x, y, s=1.0, label='PepsiCo', col='#0b2a2e', ink='#ffffff', acc='#3DFFB0'):
+    w = max(380, len(label) * 46)
+    return (f'<g transform="translate({x},{y}) scale({s})"><rect x="{-w/2}" y="-110" width="{w}" height="220" rx="28" fill="{col}" stroke="{acc}" stroke-width="6"/>'
+            f'<text x="0" y="30" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="84" fill="{ink}">{label}</text></g>')
+SD_PROD = {
+ 'RECORTE_pacote_doritos.png': lambda x, y, s: bag_svg(x, y, s, '#d93a26', 'DORITOS'),
+ 'RECORTE_pacote_lays.png': lambda x, y, s: bag_svg(x, y, s, '#f2c21b', "LAY'S", '#c8102e', '#ffffff', '#f7d24a'),
+ 'RECORTE_pacote_cheetos.png': lambda x, y, s: bag_svg(x, y, s, '#f07a1a', 'CHEETOS', '#ffffff', '#c13a12', '#ff9d3a'),
+ 'RECORTE_pacote_tostitos.png': lambda x, y, s: bag_svg(x, y, s, '#f4f1e6', 'TOSTITOS', '#1b5e20', '#e9d27a', '#e0b040'),
+ 'RECORTE_pacote_ruffles.png': lambda x, y, s: bag_svg(x, y, s, '#1f5fbf', 'RUFFLES', '#ffffff', '#0d3b80', '#f2c94c'),
+ 'RECORTE_pacote_marca_propria.png': lambda x, y, s: bag_svg(x, y, s, '#e6e6e0', 'MARCA', '#333333', '#bdbdb5', '#e0b040', 'PRÓPRIA'),
+ 'RECORTE_lata_pepsi.png': lambda x, y, s: can_svg(x, y, s),
+ 'RECORTE_logo_pepsico.png': lambda x, y, s: badge_svg(x, y, s * 1.3, 'PepsiCo', '#0d2a6b', '#ffffff', '#6ab7ff'),
+ 'RECORTE_logo_frito_lay.png': lambda x, y, s: badge_svg(x, y, s * 1.3, 'FRITO-LAY', '#b8121b', '#ffe36a', '#ffe36a'),
+ 'RECORTE_logo_elma_chips.png': lambda x, y, s: badge_svg(x, y, s * 1.3, 'ELMA CHIPS', '#c8102e', '#ffffff', '#ffd23f'),
+ 'RECORTE_doritos_antigo.png': lambda x, y, s: bag_svg(x, y, s, '#8a2b1a', 'DORITOS', '#ffe9c2', '#3b1f12', '#e0a040', 'DESDE 1966'),
+}
+SC.PROD.update(SD_PROD)
