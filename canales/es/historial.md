@@ -59,3 +59,17 @@ Ficha de variación (distinta a KFC):
 9. Motion graphic protagonista: ticket impreso + círculo a mano (KFC: rayos + transiciones).
 Novedades v2 (pedido del usuario y del editor): escenas llenas con biblioteca de 53 íconos tipo sticker (iconos.py) + íconos automáticos por palabra clave; sin recuadros para rellenar; textos de las tomas reales en UN solo archivo con alfa (webm VP9 + respaldo .mov en 5 partes).
 Narración: se recortaron 4 fallas de la voz (0:23, 0:31, 0:45, 12:19 aprox. del audio original).
+
+## 2026-12-20 · Pizza Hut (armado el 17-dic, 22:00)
+Ficha de variación (distinta a KFC y McDonald's):
+1. Apertura: fecha gigante en tarjeta de dato ("2026 · primero de septiembre") con sello VENDIDA — McD abrió con escena 2D, KFC con mapa.
+2. Proporción: ~38 % real (136 tomas, siempre a pantalla completa) / ~62 % animación — McD 37 %, KFC 34 %.
+3. Bloques: gancho 0:00–1:13 (cambio cada ~2.5 s) → Wichita 1958 → Pepsico → el modelo de franquicias → el rival → la corona perdida (2018) → NPC y los cierres → la contradicción del logo → Taco Bell al lado → la venta → el director que se fue → México → cierre.
+4. Comentarios en 7:30 (40 %) y otra vez en 16:52 (Latinoamérica). Suscríbete en 7:05, 11:06 y 18:32.
+5. Capítulos: 1958 en papel + mapa, Pepsico en película, el rival en película, NPC en papel, la venta en títulos oscuros + ticket, México en título y mapa.
+6. Transiciones: rotación nueva barrido de luz → zoom → rebanadas → látigo → humo → glitch (McD: zoom → glitch → látigo → humo).
+7. Música: pulso oscuro en sol menor, 104 bpm (McD fa menor 96, KFC re menor 88).
+8. Gráficas: lista tachada (nueva, protagonista), letrero de 8 letras, barras de ventas y restaurantes 2017, barras de aperturas 2023–2025, dona 1/5 y 12 %, ticket de la venta y de la compra de Flynn, mapas EE. UU./mundo/México/España.
+9. Motion graphic protagonista: lista tachada + techo rojo dibujado (escenarios nuevos: restaurante de techo rojo, comedor familiar, local de reparto).
+Novedades v3 (referencia "Prime", solo el dinamismo): marco de marca + destello rojo al entrar en cada toma real, etiqueta de sección arriba a la izquierda, palabras eco en primeros planos, 18 cortes por minuto, sonido en cada etiqueta, tachado y transición.
+Narración: se recortaron 9 fallas de la voz (6:47, 8:15, 9:51, 12:40, 12:59, 13:10, 15:52, 18:13 y 18:27 aprox. del audio original) y una frase repetida ("un gigante dentro del gigante").

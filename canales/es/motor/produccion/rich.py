@@ -177,10 +177,10 @@ def strike_list(t0, t1, title, items, answer, kicker='', flash=False, name=''):
     """Pregunta + opciones que aparecen y se tachan una por una + respuesta final resaltada (papel)."""
     plate = plate_tex('papel')
     n = len(items); per = max(.45, min(.8, (t1 - t0 - 1.6) / (n + 1)))
-    tt = text_tile(title, 'anton', 92, '#141414')
-    its = [text_tile(s_, 'anton', 70, '#5a4a4e') for s_ in items]
-    an = text_tile(answer, 'anton', 66, '#C4142A')
-    kt = text_tile(kicker, 'mono', 26, '#C4142A', 4) if kicker else None
+    tt = text_tile(title, 'anton', 112, '#141414')
+    its = [text_tile(s_, 'anton', 88, '#5a4a4e') for s_ in items]
+    an = text_tile(answer, 'anton', 96 if len(answer) < 22 else 78, '#C4142A')
+    kt = text_tile(kicker, 'mono', 30, '#C4142A', 4) if kicker else None
     class _SL:
         world = True
         def draw(self, img, lt, dur):
@@ -200,7 +200,7 @@ def strike_list(t0, t1, title, items, answer, kicker='', flash=False, name=''):
             ta = .4 + per * n
             if lt > ta: focus_draw(img, an, 960 * S - an.shape[1] / 2, y + 30, (lt - ta) / .5)
     sh = Shot(t0, t1, plate, [_SL()], cam=(1.0, 1.05, (.5, .45), (.5, .55)), flash=flash, name=name)
-    sh.kind = 'strike_list'; return sh
+    sh.kind = 'strike_list'; sh.strike = (n, per); return sh
 KIND_ES['strike_list'] = 'Animación: lista tachada'
 
 # ---------------------------------------------------------------- pasada de marca (aplicar en todos los videos)

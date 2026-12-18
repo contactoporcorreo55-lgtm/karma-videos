@@ -9,7 +9,7 @@ def said(a, b): return ' '.join(w for t, w in words if a - .01 <= t < b)
 def tc(t): m = int(t // 60); s = t - 60 * m; return f'{m:02d}:{s:05.2f}'
 def srt(t): h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60; return f'{h:02d}:{m:02d}:{int(s):02d},{int(round((s - int(s)) * 1000)) % 1000:03d}'
 OUT = 'out/ov'; os.makedirs(OUT, exist_ok=True)
-VIDEO = 'Ya Les Toco - McDonalds - ANIMACION COMPLETA.mp4'
+VIDEO = 'Ya Les Toco - Pizza Hut - ANIMACION COMPLETA.mp4'
 END = _S.END; NF = int(round(END * FPS))
 
 # ---------- 1) pista única de overlays (qtrle con alfa): huecos transparentes + textos de cada toma real ----------
@@ -41,7 +41,7 @@ if NF > cur:
 with open(f'{OUT}/lista.txt', 'w') as fh:
     for p_ in parts: fh.write(f"file '{os.path.basename(p_)}'\n")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/lista.txt', '-c', 'copy',
-                'out/TEXTOS_ENCIMA_transparencia_McDonalds.mov'], check=True)
+                'out/TEXTOS_ENCIMA_transparencia_PizzaHut.mov'], check=True)
 print('overlay track ok', len(parts))
 
 # ---------- 2) mapa de tiempos ----------
@@ -68,9 +68,9 @@ for i, s in enumerate(shots):
     rows.append([f'{i+1:03d}', tc(s.t0), tc(s.t1), f'{s.t1-s.t0:.2f}', que, detalle, encima, extra, said(s.t0, s.t1)])
 with open('out/mapa_de_tiempos.csv', 'w', newline='') as fh:
     c = csv.writer(fh)
-    c.writerow([f'MAPA DE TIEMPOS — Ya Les Tocó · McDonald\'s · {int(END//60)}:{int(END%60):02d} · 30 fps · 1920x1080 · ~40 % material real / ~60 % animación'])
+    c.writerow([f'MAPA DE TIEMPOS — Ya Les Tocó · Pizza Hut · {int(END//60)}:{int(END%60):02d} · 30 fps · 1920x1080 · ~40 % material real / ~60 % animación'])
     c.writerow(['CÓMO ARMAR EN FILMORA: V1 = video completo en 00:00. V2 = tus tomas reales (pantalla completa, inicio y duración exactos de cada fila TOMA REAL). '
-                'V3 = TEXTOS_ENCIMA_transparencia_McDonalds.mov en 00:00 (un solo archivo: ya trae todos los textos, stickers y botones de tus tomas, sincronizados).'])
+                'V3 = TEXTOS_ENCIMA_transparencia_PizzaHut.mov en 00:00 (un solo archivo: ya trae todos los textos, stickers y botones de tus tomas, sincronizados).'])
     c.writerow([])
     c.writerow(['Nº', 'Inicio (mm:ss.cc)', 'Fin', 'Duración (s)', 'Qué va', 'Qué debe verse', 'Lo que ya va encima (pista V3)', 'Puedes agregar', 'Narración'])
     c.writerows(rows)
@@ -78,7 +78,7 @@ with open('out/mapa_de_tiempos.csv', 'w', newline='') as fh:
 # ---------- 3) lista de material ----------
 with open('out/lista_material.csv', 'w', newline='') as fh:
     c = csv.writer(fh)
-    c.writerow([f"LISTA DE MATERIAL — Ya Les Tocó · McDonald's (18-dic-2026) · {len(MAT)} tomas reales · ~40 % del video"])
+    c.writerow([f"LISTA DE MATERIAL — Ya Les Tocó · Pizza Hut (20-dic-2026) · {len(MAT)} tomas reales · ~40 % del video"])
     c.writerow(['REGLAS: cero clips de noticieros, programas de TV, entrevistas de otros creadores o comerciales de la marca. Solo grabación propia, Pexels/Pixabay, salas de prensa o archivo de dominio público. Tomas a pantalla completa, sin audio, con movimiento (nada de foto quieta: zoom lento o paneo).'])
     c.writerow([])
     c.writerow(['Nº', 'Archivo esperado', 'Inicio', 'Duración (s)', 'Frase de la narración', 'Qué debe verse', 'Palabras de búsqueda', 'Dónde buscar', 'Prioridad'])
@@ -91,6 +91,6 @@ for i, s in enumerate(shots):
     real = getattr(s, 'real', None)
     lab = f'TOMA REAL {real[0]} · {real[1]}' if real else '(animación)'
     out.append(f'{i+1}\n{srt(s.t0)} --> {srt(s.t1)}\n{lab}\n')
-open('out/GUIA_FILMORA_McDonalds.srt', 'w', encoding='utf-8').write('\n'.join(out))
+open('out/GUIA_FILMORA_PizzaHut.srt', 'w', encoding='utf-8').write('\n'.join(out))
 json.dump([{'t0': s.t0, 't1': s.t1, 'real': getattr(s, 'real', None)} for s in shots], open('out/shots.json', 'w'))
 print('rows', len(rows), 'material', len(MAT))

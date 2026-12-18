@@ -7,9 +7,28 @@ def burger_svg(x, y, s=1, op=1):
     return (f'<g transform="translate({x},{y}) scale({s})" opacity="{op}"><path d="M-70,-60 Q-70,-130 0,-130 Q70,-130 70,-60Z" fill="#E9A23B" stroke="#141414" stroke-width="5"/>'
             '<path d="M-74,-56 H74 L70,-42 H-70Z" fill="#5BC44F"/><path d="M-72,-42 H72 L66,-30 H-66Z" fill="#FFC21A"/><rect x="-72" y="-32" width="144" height="22" rx="10" fill="#6B3420"/>'
             '<path d="M-70,-8 H70 Q70,0 56,0 H-56 Q-70,0 -70,-8Z" fill="#E9A23B" stroke="#141414" stroke-width="5"/></g>')
+def pizza_svg(x, y, s=1, op=1):
+    """Pizza entera genérica vista en 3/4 (sin logo)."""
+    o = f'<g transform="translate({x},{y-40*s}) scale({s},{s*.62})" opacity="{op}"><circle r="92" fill="#C9822E" stroke="#141414" stroke-width="6"/><circle r="76" fill="#F2B23A"/><circle r="76" fill="#E04A2A" opacity=".35"/>'
+    o += ''.join(f'<circle cx="{dx}" cy="{dy}" r="13" fill="#B3202A" stroke="#141414" stroke-width="3"/>' for dx, dy in ((-34, -28), (26, -40), (40, 18), (-12, 30), (-46, 16), (6, -6)))
+    o += '<path d="M0,0 L0,-76 M0,0 L66,38 M0,0 L-66,38" stroke="#8a5a1e" stroke-width="3" opacity=".6"/></g>'
+    return o
+def roof_house(x, y, w=520, s=1, lit=True, op=1, sign_txt='PIZZERÍA'):
+    """Restaurante familiar de techo rojo inclinado (arquitectura genérica, sin logotipo)."""
+    h = 190; o = f'<g transform="translate({x},{y}) scale({s})" opacity="{op}">'
+    o += f'<rect x="{-w/2}" y="{-h}" width="{w}" height="{h}" fill="#2a1418" stroke="#141414" stroke-width="5"/>'
+    for i in range(4):
+        wx = -w/2 + 40 + i * (w - 80) / 4
+        o += f'<path d="M{wx+10},{-h+50} h{(w-80)/4-20} v90 h{-((w-80)/4-20)}z" fill="{"#ffcf8a" if lit else "#3a2a2a"}" opacity="{.75 if lit else .6}"/><path d="M{wx+10},{-h+50} q{((w-80)/4-20)/2},-34 {(w-80)/4-20},0" fill="{"#ffcf8a" if lit else "#3a2a2a"}" opacity="{.75 if lit else .6}"/>'
+    o += f'<path d="M{-w/2-50},{-h} L{-w/2+70},{-h-150} L{w/2-70},{-h-150} L{w/2+50},{-h}Z" fill="#E3202F" stroke="#141414" stroke-width="6"/>'
+    o += f'<path d="M{-w/2+70},{-h-150} L{-w/2+110},{-h-190} L{w/2-110},{-h-190} L{w/2-70},{-h-150}Z" fill="#B3121F" stroke="#141414" stroke-width="6"/>'
+    o += ''.join(f'<path d="M{-w/2-50+k*((w+100)/9)},{-h} L{-w/2+70+k*((w-140)/9)},{-h-150}" stroke="#B3121F" stroke-width="5"/>' for k in range(1, 9))
+    if sign_txt: o += f'<rect x="-120" y="{-h+8}" width="240" height="40" rx="6" fill="#14070a"/><text x="0" y="{-h+38}" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="30" fill="#fff1e0" letter-spacing="5">{sign_txt}</text>'
+    return o + '</g>'
 def bucket(x, y, s=1, op=1):
-    """Cubeta de pollo genérica (rayas rojas y blancas, sin logo)."""
+    """Producto genérico del video (cubeta de pollo / hamburguesa / pizza), sin logo."""
     if PRODUCT == 'burger': return burger_svg(x, y, s, op)
+    if PRODUCT == 'pizza': return pizza_svg(x, y, s, op)
     o = f'<g transform="translate({x},{y}) scale({s})" opacity="{op}"><path d="M-60,-120 L60,-120 L45,0 L-45,0Z" fill="#fff1e0"/>'
     for i in range(5):
         xa = -60 + i * 24; xb = -45 + i * 18
@@ -148,3 +167,37 @@ def bg_stage():
     for x in (260, 1660):
         o += f'<rect x="{x-45}" y="0" width="90" height="28" rx="6" fill="#2a1a1c"/><ellipse cx="{x}" cy="34" rx="58" ry="8" fill="#fff0e6" filter="url(#glow)"/><polygon points="{x-56},36 {x+56},36 {x+330},1080 {x-330},1080" fill="url(#cone)"/><circle cx="{x}" cy="60" r="190" fill="url(#lampg)"/>'
     return o + parts(60, .4)
+
+def bg_roof(closed=False, night=False):
+    """Calle con el clásico restaurante de techo rojo (comedor familiar)."""
+    o = f'''<rect width="1920" height="1080" fill="url(#{'nsky' if night else 'sky'})"/><circle cx="1350" cy="560" r="520" fill="url(#sun)" opacity="{.4 if night else 1}"/>{city(seed=3, base=600)}
+<rect x="0" y="560" width="1920" height="160" fill="url(#haze)"/><rect x="0" y="640" width="1920" height="440" fill="url(#ground)"/>'''
+    o += roof_house(960, 760, 620, 1.0, lit=not closed, sign_txt='CERRADO' if closed else 'PIZZERÍA')
+    if closed: o += '<g transform="rotate(-6 1300 640)"><rect x="1180" y="600" width="260" height="70" fill="#f6e7cf"/><text x="1310" y="650" text-anchor="middle" font-family="YLT Display" font-size="46" fill="#c4142a">SE RENTA</text></g>'
+    o += '<rect x="1320" y="700" width="520" height="12" fill="#ffd2c8" opacity=".12"/>' + car(1560, 800, .9, '#3a141c', lights=False) + street_lamps()
+    o += '<path d="M0,990 L1920,990" stroke="#ffd2c8" stroke-opacity=".10" stroke-width="4" stroke-dasharray="80 60"/>' + parts(50)
+    return o
+def bg_dining():
+    """Comedor familiar: mesas con manteles a cuadros, jarras y vasos rojos, lámparas colgantes."""
+    o = '<rect width="1920" height="1080" fill="url(#wall)"/><rect x="0" y="700" width="1920" height="380" fill="url(#floor)"/>'
+    for x in (250, 960, 1670):
+        o += lamp(x, 0, 70, cone=False)
+    o += ''.join(f'<rect x="{x}" y="180" width="200" height="150" rx="10" fill="#2a0f14" stroke="#ffcf8a" stroke-opacity=".35" stroke-width="4"/><rect x="{x+14}" y="194" width="172" height="122" fill="#ffcf8a" opacity=".10"/>' for x in (140, 520, 1200, 1580))
+    for cx in (330, 960, 1590):
+        o += f'<g transform="translate({cx},790) scale(1.12)"><path d="M-230,0 L230,0 L250,60 L-250,60Z" fill="#fff1e0" stroke="#141414" stroke-width="4"/>'
+        o += ''.join(f'<path d="M{-230+i*46},0 l{46},0 l4,60 l-50,0z" fill="#E3202F" opacity="{.85 if i%2==0 else 0}"/>' for i in range(10))
+        o += '<path d="M-250,60 v12 h500 v-12" fill="#c4142a"/>'
+        o += '<path d="M-150,-70 h50 l-6,70 h-38z" fill="#E3202F" stroke="#141414" stroke-width="3"/><path d="M110,-70 h50 l-6,70 h-38z" fill="#E3202F" stroke="#141414" stroke-width="3"/>'
+        o += '<path d="M-30,-90 h60 v90 h-60z" fill="#3a1a12" opacity=".85" stroke="#141414" stroke-width="3"/><path d="M30,-70 q26,4 22,34 l-22,0" fill="none" stroke="#141414" stroke-width="5"/>'
+        o += pizza_svg(-10 if cx != 960 else 0, 16, .55) + '</g>'
+    return o + parts(40, .35)
+def bg_delivery():
+    """Local pequeño de reparto: mostrador con hornos y motos estacionadas afuera."""
+    o = f'''<rect width="1920" height="1080" fill="url(#sky)"/><circle cx="600" cy="560" r="480" fill="url(#sun)"/>{city(seed=9, base=600)}
+<rect x="0" y="560" width="1920" height="160" fill="url(#haze)"/><rect x="0" y="640" width="1920" height="440" fill="url(#ground)"/>'''
+    o += '<rect x="700" y="430" width="520" height="290" fill="#1c0a0e" stroke="#141414" stroke-width="5"/><rect x="740" y="480" width="440" height="200" fill="#ffb0a0" opacity=".14"/>'
+    o += ''.join(f'<rect x="{x}" y="520" width="120" height="90" rx="10" fill="#3a1a1e" stroke="#ff8a3a" stroke-width="4"/><rect x="{x+15}" y="545" width="90" height="40" fill="#ff8a3a" opacity=".55"/>' for x in (770, 1030))
+    o += sign(780, 350, 360, 70, 'REPARTO', '#ffcb2e', 40)
+    for x in (420, 1420, 1600):
+        o += f'<g transform="translate({x},820)"><circle cx="-60" cy="0" r="34" fill="#0a0405"/><circle cx="70" cy="0" r="34" fill="#0a0405"/><path d="M-60,0 L-10,-70 H50 L70,0" stroke="#3a1a1e" stroke-width="14" fill="none"/><rect x="-80" y="-120" width="90" height="70" rx="8" fill="#E3202F" stroke="#141414" stroke-width="4"/></g>'
+    return o + street_lamps() + parts(50)

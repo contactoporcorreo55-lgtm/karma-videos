@@ -104,12 +104,16 @@ for s in subs:
         continue
     t0 = s.t0
     if getattr(s, 'real', None):
-        add(max(0, t0 - .2), whoosh(.4, 300, 3500, .12))
+        add(max(0, t0 - .2), whoosh(.4, 300, 3500, .12)); add(t0 + .1, shimmer(.07))
         for L in s.screen:
             if isinstance(L, Layer) and L.tile is not None:
                 if L.anim in ('focus', 'focusn'): add(t0 + L.t_in, shimmer(.09))
                 elif L.anim in ('pop', 'popbob'): add(t0 + L.t_in, pop(rng.choice([660, 740, 880]), .09))
         continue
+    if hasattr(s, 'strike'):
+        n_, per_ = s.strike
+        for i_ in range(n_): add(t0 + .4 + per_ * i_, pop(660, .1)); add(t0 + .4 + per_ * i_ + per_ * .55, scribble(.22, .16))
+        add(t0 + .4 + per_ * n_, impact(.3)); add(t0 + .4 + per_ * n_, shimmer(.1))
     if getattr(s, 'kind', '') == 'ticket':
         n_ = sum(1 for _ in range(6))
         for q in range(int(18 * 1.2)): add(t0 + .2 + q * .055, tick(.05, 1800 + (q % 3) * 400))
@@ -120,6 +124,12 @@ for s in subs:
         elif tr == 'tr_zoom': add(max(0, t0 - .2), whoosh(.38, 200, 3500, .22, 0, 0))
         elif tr == 'tr_fog': add(max(0, t0 - .2), fogsnd(.2))
         elif tr == 'tr_glitch': add(t0, glitch(.13))
+        elif tr == 'tr_sweep': add(max(0, t0 - .15), whoosh(.42, 900, 8000, .22, -.8, .8)); add(t0 + .12, shimmer(.1))
+        elif tr == 'tr_slice': add(t0, glitch(.15)); add(t0 + .05, whoosh(.25, 600, 6000, .12, .5, -.5))
+        if isinstance(L, mg.Chip):
+            for q in range(min(10, len(L.txt))): add(t0 + L.t_in + q * .022, tick(.03, 3600 + 120 * (q % 3)))
+        if isinstance(L, mg.EchoWords):
+            for i_, (bg_, (x_, y_)) in enumerate(L.items): add(t0 + L.t_in + .35 * i_, pop(rng.choice([523, 659, 784]), .14, (x_ / 1920) * 2 - 1)); add(t0 + L.t_in + .35 * i_, impact(.12))
         if getattr(L, 'exitb', False): add(s.t1 - .28, whoosh(.3, 500, 6000, .1, 0, 0, rise=False))
         if hasattr(L, 'roll'):
             ti, dur, has = L.roll
@@ -155,10 +165,10 @@ for s in subs:
     if 'corner' in h: add(t0 + .2, tick(.05, 4200))
 add(DUR - 3.2, sting(.42))
 
-# ---------------- música: pulso oscuro 88 bpm, re menor (Dm - Bb - Gm - A) ----------------
-bpm = 96; beat = 60 / bpm; bar = beat * 4
+# ---------------- música: pulso oscuro 104 bpm, sol menor (Gm - Eb - Bb - F) · Pizza Hut ----------------
+bpm = 104; beat = 60 / bpm; bar = beat * 4
 N = len(trk); tt = np.arange(N) / SR
-roots = [87.31, 69.30, 58.27, 65.41]; chords = [(349.2, 415.3, 523.3), (277.2, 349.2, 415.3), (233.1, 277.2, 349.2), (261.6, 329.6, 392.0)]
+roots = [98.0, 77.78, 58.27, 87.31]; chords = [(392.0, 466.2, 587.3), (311.1, 392.0, 466.2), (293.7, 349.2, 466.2), (349.2, 440.0, 523.3)]
 mus = np.zeros((N, 2), np.float32)
 nb = int(np.ceil(DUR / bar)) + 1
 for b in range(nb):

@@ -62,12 +62,14 @@ def cam():
 _plates = {}
 def P(key, fn, *a, amt=.33, blur=0, **k):
     kk = (key, a, tuple(sorted(k.items())), amt, blur)
-    if kk not in _plates: _plates[kk] = plate_from_svg(fn(*a, **k), amt, blur)
+    if kk not in _plates:
+        import fondos_es as _fe; _fe.R2.seed(str(kk))
+        _plates[kk] = plate_from_svg(fn(*a, **k), amt, blur)
     return _plates[kk]
 
 BGS = {'street': (bg_street, {}), 'street_rent': (bg_street, {'rent': True}), 'street_plain': (bg_street, {'store': False}), 'highway': (bg_highway, {}),
        'office': (bg_office, {'title': 'VENTAS', 'chart': (('', 5, '#1CB5A6'), ('', 4.2, '#ff8a96'), ('', 3.1, '#ff3448'), ('', 2, '#c4142a'))}), 'drive': (bg_drive, {}), 'kitchen': (bg_kitchen, {}), 'court': (bg_court, {}), 'home': (bg_home, {}),
-       'china': (bg_china, {}), 'counter': (bg_counter, {}), 'stage': (bg_stage, {})}
+       'china': (bg_china, {}), 'counter': (bg_counter, {}), 'stage': (bg_stage, {}), 'roof': (bg_roof, {}), 'roof_closed': (bg_roof, {'closed': True}), 'roof_night': (bg_roof, {'night': True}), 'dining': (bg_dining, {}), 'delivery': (bg_delivery, {})}
 def bgplate(name, blur=0):
     fn, kw = BGS[name]
     return P(name, fn, blur=blur, **kw)

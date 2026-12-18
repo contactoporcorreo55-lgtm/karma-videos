@@ -424,11 +424,11 @@ class Chip:
     def __init__(self, txt, side='l', t_in=.15, k=0):
         self.txt, self.side, self.t_in = txt.upper(), side, t_in
         col = CHIP_COLS[k % 3]
-        t = text_tile(self.txt, 'mono', 24, '#fff1e0', 2)
-        tile = np.zeros((t.shape[0] + 18, t.shape[1] + 26, 4), np.uint8)
+        t = text_tile(self.txt, 'mono', 32, '#fff1e0', 2)
+        tile = np.zeros((t.shape[0] + 22, t.shape[1] + 32, 4), np.uint8)
         cv2.rectangle(tile, (0, 0), (tile.shape[1] - 1, tile.shape[0] - 1), (12, 8, 22, 200), -1)
         cv2.rectangle(tile, (0, 0), (tile.shape[1] - 1, tile.shape[0] - 1), col + (255,), 3)
-        blend(tile, t, 13, 9); self.tile = tile
+        blend(tile, t, 16, 11); self.tile = tile
         self.x = 44 if side == 'l' else W - 44 - tile.shape[1]; self.y = 40
     def draw(self, fr, lt, d):
         if lt < self.t_in: return
@@ -477,3 +477,26 @@ def tr_slice(fr, lt, dur=.3):
     if q > .5: fr[:] = cv2.addWeighted(fr, 1, np.zeros_like(fr), 0, -60 * q)
 
 TRANS3 = [tr_sweep, tr_zoom, tr_slice, tr_whip, tr_fog, tr_glitch, tr_sweep, tr_zoom, tr_slice, tr_fog]
+
+class LightStreak:
+    """Destello diagonal que cruza la toma real al entrar (va en el archivo de textos, con transparencia)."""
+    world = False
+    _t = None
+    def __init__(self, dur=.42):
+        self.dur = dur
+        if LightStreak._t is None:
+            w, h = 900, H
+            t = np.zeros((h, w, 4), np.uint8)
+            ms = []
+            for wid, sg in ((170, 60), (50, 18), (12, 3)):
+                m = np.zeros((h, w), np.uint8); cv2.line(m, (w // 2 + 180, 0), (w // 2 - 180, h), 255, wid, cv2.LINE_AA)
+                ms.append(cv2.GaussianBlur(m, (0, 0), sg).astype(np.float32) / 255)
+            glow = np.clip(ms[0] * 1.6, 0, 1) * .55 + ms[1] * .6; core = np.clip(ms[2] * 1.4, 0, 1)
+            al = np.clip(glow + core, 0, 1)
+            c = (np.array((72, 52, 255), np.float32)[None, None] * glow[..., None] + np.array((236, 246, 255), np.float32)[None, None] * core[..., None]) / np.maximum(al[..., None], 1e-3)
+            t[..., :3] = np.clip(c, 0, 255).astype(np.uint8); t[..., 3] = (al * 255).astype(np.uint8)
+            LightStreak._t = t
+    def draw(self, fr, lt, d):
+        if lt >= self.dur: return
+        p = ease(lt / self.dur); x = -900 + (W + 900) * p
+        blend(fr, LightStreak._t, x, 0, 1 - max(0, (p - .8) / .2))

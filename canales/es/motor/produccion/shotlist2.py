@@ -1,16 +1,17 @@
-# Guion de planos — Ya Les Tocó · McDonald's (18-dic-2026). ~40 % material real del editor / ~60 % Claude.
+# Guion de planos — Ya Les Tocó · Pizza Hut (20-dic-2026). ~40 % material real del editor / ~60 % Claude.
+# v3: ritmo dopamínico (cambio cada ~3 s, transición en cada corte), marco de marca y destello en tomas reales, etiquetas de sección.
 # Reglas v2 (pedido del usuario + editor): escenas llenas (íconos/etiquetas/motion graphics en todo plano), sin recuadros
 # para rellenar dentro de la animación, material real siempre a pantalla completa con sus textos en un solo overlay.
 import fondos_es as _F
-_F.STORE_SIGN = 'HAMBURGUESAS'; _F.PRODUCT = 'burger'
+_F.STORE_SIGN = 'PIZZERÍA'; _F.PRODUCT = 'pizza'
 from scenes import *
-from rich import deco, TAG, ticket, cycle, donut, real_rich
+from rich import deco, TAG, ticket, cycle, donut, real_rich, strike_list, brand_pass
 from iconos import ICO
 from anchors import find
 import mg
 
 P = "Pexels/Pixabay (licencia libre)"; PROP = "Grabación propia del editor"; WM = "Wikimedia Commons (revisar licencia CC/dominio público)"
-KIT = "Sala de prensa de McDonald's (fotos para prensa, con crédito)"; ARCH = "Archivo de dominio público (Wikimedia, Biblioteca del Congreso de EE. UU.)"
+KIT = "Sala de prensa de Pizza Hut (fotos para prensa, con crédito)"; ARCH = "Archivo de dominio público (Wikimedia, Biblioteca del Congreso de EE. UU.)"
 IMP, DES = 'IMPRESCINDIBLE', 'DESEABLE'
 
 def RM(key, desc, search, src=P, prio=IMP, ext='mp4', **ov):
@@ -58,319 +59,373 @@ def W(fn, *ls):
 CU = lambda **k: k
 STK = lambda: ICO  # alias
 
+def ST(fn, txt, x=1420, y=800, t=.8, size=96, col='#C4142A', rot=-10):
+    def g(a, b):
+        sh = fn(a, b); sh.layers.append(L(f'<g>{STAMP(txt, x, y, size, col, rot)}</g>', t, 'stamp', .3)); return sh
+    return g
+def ECHO(fn, word, t=.5):
+    return W(fn, mg.EchoWords(word, t))
+def LETTERS(word='PIZZA HUT'):
+    """El letrero de 8 letras: casillas que se llenan una por una."""
+    out = []; ls = [c for c in word if c != ' ']; n = len(ls); w = 150; x0 = 960 - (n * w + 40) / 2
+    for i, c in enumerate(ls):
+        x = x0 + i * w + (40 if i >= 5 else 0)
+        out.append((f'<g><rect x="{x}" y="470" width="{w-16}" height="190" rx="12" fill="#fff1e0" stroke="#141414" stroke-width="6"/>'
+                    f'<text x="{x+(w-16)/2}" y="615" text-anchor="middle" font-family="YLT Display" font-size="150" fill="#C4142A">{c}</text></g>', .35 + .16 * i, 'pop'))
+    return out
 S = [
-# ===================== GANCHO 0:00–0:45 · apertura: escena en plena acción (variación: KFC abrió con mapa) =====================
-(0.0, lambda a, b: deco(scene(a, b, 'stage', [EX(960, 'neutral', s=1.45), G(420, 'neutral', s=1.05, col='#3a2a30'), G(1500, 'neutral', True, s=1.05, col='#3a2a30')], [(bub(1060, 330, 'NO ESPERO MÁS CLIENTES', 40), 1.2)], hud=H(lo=('23 DE SEPTIEMBRE DE 2026', 'FRENTE A SUS INVERSIONISTAS')), flash=True), ['chart_down'], kind='scene')),
-("El director general de McDonald", lambda a, b: closeup(a, b, 'stage', 'focus', shirt=EJEC, neural=True, hud=H(co='EL DIRECTOR GENERAL'))),
-("se para frente a sus inversionistas", RM('sala_inversionistas', 'Auditorio o sala de conferencias con público de traje viendo un escenario (sin logos). 3–4 s.', 'business conference audience; investors meeting auditorium', text='INVERSIONISTAS', icon='chart_down')),
-("y dice algo que ninguna empresa", lambda a, b: mascot_scene(a, b, 'LO QUE NADIE ADMITE', 'NINGUNA EMPRESA QUIERE DECIRLO', 'shock')),
-("que mientras la vida siga cara", lambda a, b: paper(a, b, 'MIENTRAS LA VIDA SIGA CARA', 'NO ESPERA MÁS CLIENTES', [(f'<g>{STAMP("ADMITIDO", 1400, 820, 90, "#C4142A", -10)}</g>', .9, 'stamp')], flash=False)),
-("Ese mismo día, sus acciones caen", lambda a, b: linechart(a, b, "ACCIONES DE McDONALD'S", [.82, .74, .78, .3], ['', '', '', '23 SEP'], '', col=CORAL, marks=((3, 'NIVEL MÁS BAJO EN CASI 4 AÑOS'),))),
-("La cadena de comida barata más famosa", RM('mcdonalds_fachada_eeuu', "Fachada de un McDonald's en Estados Unidos (de día, letrero visible), toma estable.", "McDonald's restaurant exterior USA", P + ' · ' + PROP, text='LA MÁS FAMOSA DEL MUNDO', icon='burger', co='COMIDA BARATA')),
-("en público que la gente ya no va", lambda a, b: deco(scene(a, b, 'street', [WK(900, 1700, s=1.25, t1=b - a)], hud=H(co='EN PÚBLICO')), ['empty_chair', 'down_arrow'], [('LA GENTE YA NO VA', 420, 860)])),
-("lo más increíble es que la culpa", lambda a, b: deco(paper(a, b, 'LA CULPA NO FUE DE...', '¿QUIÉN TUVO LA CULPA?', [(STAMP('✗', 560, 700, 150), .8, 'stamp'), (STAMP('✗', 1360, 700, 150), 1.2, 'stamp')], flash=True), [('people', 560, 640, 230), ('warning', 1360, 640, 230)], [('UN COMPETIDOR', 560, 900), ('UNA CRISIS', 1360, 900)])),
-("fue de un ticket", lambda a, b: ticket(a, b, [('COMBO BIG MAC', '1'), ('BEBIDA', '1'), ('PAPAS', '1')], '$18.00', 'TOTAL', 'TICKET', stamp='$18', icons=['phone'])),
-("en un McDonald's de Estados Unidos", lambda a, b: usmap(a, b, pins=[('connecticut', 'EE. UU.', '#ffcb2e')], dots=60, hud=H(c=('$18', 'UN COMBO DE BIG MAC')))),
-("La foto se volvió viral", RM('celular_redes_viral', 'Mano haciendo scroll rápido en redes en un celular (pantalla genérica, sin marcas legibles).', 'scrolling social media phone fast', text='VIRAL', icon='phone', st='MILLONES LA VIERON')),
-("y millones de personas se", lambda a, b: deco(scene(a, b, 'street_plain', [G(380, 'angry', s=1.15), C(760, 'angry', s=1.3), G(1180, 'neutral', True, s=1.2), G(1560, 'angry', True, s=1.1)], [(bub(820, 330, '¿EN SERIO?', 44), .6)]), ['people', 'question'], [('MILLONES', 1650, 860)])),
-("En qué momento McDonald's se volvió un lujo", lambda a, b: deco(title_card(a, b, '¿EN QUÉ MOMENTO\nSE VOLVIÓ UN LUJO?', 'street', flash=True), [('crown', 230, 250, 190), ('burger', 1690, 840, 190)])),
-("pero la gente ya había tomado su decisión", lambda a, b: closeup(a, b, 'street_plain', 'angry', hud=H(co='YA DECIDIÓ'))),
-# ===================== PROMESA DEL VIDEO 0:45–1:20 =====================
-("Hoy te voy a contar como", RM('familia_comida_rapida', 'Familia comiendo hamburguesas y papas en un restaurante de comida rápida (sin logos dominantes), ambiente alegre.', 'family eating burgers fast food restaurant', text='PARA CUALQUIER FAMILIA', icon='family')),
-("terminó cobrando", lambda a, b: deco(mascot_scene(a, b, 'COBRANDO', 'COMO SI FUERA OTRA COSA', 'smug'), ['crown', 'bag'])),
-("Te voy a enseñar por qué", lambda a, b: stage_cards(a, b, ('CLIENTES', '↓', 'VAN MENOS', 'r'), ('LA CORPORACIÓN', '$$$', 'MILES DE MILLONES', 'g'), '¿CÓMO ES POSIBLE?', 'MENOS CLIENTES, MÁS DINERO', mascot=False)),
-("Y te voy a contar algo que muy poca gente", lambda a, b: deco(scene(a, b, 'office', [EX(700, 'sly'), C(1250, 'neutral', True, s=1.3)], [(bub(780, 330, '¿CUÁNTO COBRAMOS?', 40), .5)]), ['robot', 'chip'], [('POCA GENTE LO SABE', 1500, 230)])),
-("precio de tu hamburguesa ya puede", RM('menu_digital_precios', 'Menú digital iluminado de comida rápida con precios (pantallas), sin logo legible.', 'digital menu board fast food prices', text='¿UNA COMPUTADORA?', icon='chip')),
-("qué está pasando con McDonald's aquí", lambda a, b: deco(mexmap(a, b, pins=[('cdmx', '¿Y AQUÍ?', '#ffcb2e')], hud=H(co='AL FINAL DEL VIDEO')), ['mx_flag'])),
-("hay un dato que", lambda a, b: mascot_scene(a, b, 'UN DATO', 'QUE TE VA A SORPRENDER', 'shock')),
-("Pero primero, una pregunta", lambda a, b: deco(closeup(a, b, 'counter', 'focus', look=.5, hud=H(co='UNA PREGUNTA')), ['question'])),
-("Cómo sube tanto el precio", RM('hamburguesa_close_giro', 'Hamburguesa clásica girando o close en cámara lenta (genérica, sin marca).', 'burger close up rotating slow motion', text='CASI NO HA CAMBIADO', icon='burger', ct=('70', 'AÑOS'))),
-("La respuesta empieza en un menú", RM('menu_restaurante_close', 'Menú de comida rápida con precios, cámara recorriéndolo de lado (sin logo legible).', 'fast food menu board pan', text='EL MENÚ', icon='magnifier')),
-# ===================== LOS PRECIOS 1:25–2:35 =====================
-("Según la propia McDonald's, entre", lambda a, b: deco(datacard(a, b, 'EE. UU. · 2019 → 2024', '+40 %', 'PRECIO PROMEDIO DE TODO SU MENÚ', "FUENTE: McDONALD'S", flash=True), ['ticket', 'up_arrow'])),
-("Mac pasó de", lambda a, b: stage_cards(a, b, ('2019', '$4.39', 'BIG MAC', 'g'), ('2024', '$5.29', 'BIG MAC', 'r'), 'EL BIG MAC', 'EE. UU. · DÓLARES', mascot=False)),
-("Las papas medianas", RM('papas_fritas_close', 'Papas fritas cayendo o en su caja, close con vapor (genérico).', 'french fries close up slow motion', ct=('$3.29', 'PAPAS MEDIANAS · ANTES $2.29'), icon='fries')),
-("Y el combo del Big Mac", lambda a, b: ticket(a, b, [('COMBO BIG MAC 2019', '$7.29'), ('COMBO BIG MAC 2024', '$9.29')], '+$2.00', 'DIFERENCIA', 'COMBO', icons=['burger', 'fries'])),
-("Para ponerlo en contexto", lambda a, b: bars(a, b, 'CUÁNTO SUBIÓ · 2019 → 2024', [('INFLACIÓN GENERAL', 21, TURQ, '~21 %'), ('COMER FUERA', 27, TURQ, '~27 %'), ("MENÚ McDONALD'S", 40, CORAL, '40 %')], "FUENTE: GOBIERNO DE EE. UU. · McDONALD'S", flash=True)),
-("Comer fuera de casa se", RM('restaurante_gente_comiendo', 'Restaurante casual con gente comiendo (EE. UU.), toma amplia.', 'people eating restaurant casual dining', ct=('~27 %', 'COMER FUERA DE CASA'), icon='calendar')),
-("Pero el menú de McDonald's subió todavía", lambda a, b: deco(mascot_scene(a, b, 'TODAVÍA MÁS', 'EL MENÚ SUBIÓ MÁS QUE TODO', 'angry'), ['up_arrow', 'ticket'])),
-("La empresa se defendió", lambda a, b: deco(scene(a, b, 'office', [EX(820, 'neutral', s=1.4)], [(bub(900, 320, 'SUELDOS · COMIDA · EMPAQUES', 38), .4)], hud=H(lo=('LA EMPRESA SE DEFENDIÓ', 'SUS COSTOS TAMBIÉN SUBIERON'))), ['bills'])),
-("Y en parte es cierto", RM('cocina_industrial_carne', 'Cocina de restaurante: carne en la plancha, aceite, empleados (sin caras de frente).', 'restaurant kitchen grill burgers cooking', text='EN PARTE ES CIERTO', icon='gear', st='PANDEMIA')),
-("del papel, de los salarios", lambda a, b: deco(paper(a, b, 'LA PANDEMIA DISPARÓ', 'LOS COSTOS', []), [('burger', 420, 560, 210), ('fries', 800, 560, 210), ('ticket', 1180, 560, 210), ('bills', 1560, 560, 210)], [('CARNE', 420, 800), ('ACEITE', 800, 800), ('PAPEL', 1180, 800), ('SALARIOS', 1560, 800)])),
-("Pero cada empresa tenía dos caminos", lambda a, b: stage_cards(a, b, ('CAMINO 1', 'ABSORBER', 'UNA PARTE DEL GOLPE', 'g'), ('CAMINO 2', 'PASARLO', 'COMPLETO AL CLIENTE', 'r'), 'DOS CAMINOS', 'CADA EMPRESA TENÍA QUE ELEGIR', mascot=False)),
-("Y para millones de personas frente a la caja", RM('pago_caja_tarjeta', 'Persona pagando en caja o terminal de un restaurante de comida rápida (manos, sin caras).', 'paying card terminal fast food counter', text='ELIGIÓ EL SEGUNDO', icon='register')),
-("la pandemia fue la excusa", lambda a, b: film(a, b, 'LA EXCUSA', 'EL RESTO FUE DECISIÓN', 'REC', 'LA PANDEMIA')),
-("Si alguna vez sentiste", RM('ticket_largo_mano', 'Mano sosteniendo un ticket largo frente a la cámara, gesto de sorpresa (sin caras).', 'long receipt shock hand', text='¿TE COBRARON DE MÁS?', icon='ticket', sub=1.4)),
-# ===================== EL DUEÑO (anuncio) 2:42–2:58 =====================
-("Ahora, para entender por qué McDonald's podía", lambda a, b: deco(scene(a, b, 'office', [EX(900, 'sly', s=1.4)], [(bub(980, 330, '¿SUBIMOS OTRA VEZ?', 40), .5)]), ['bag', 'up_arrow'], [('SIN MIEDO', 1600, 860)])),
-("quién es el verdadero dueño", lambda a, b: deco(title_card(a, b, '¿QUIÉN ES EL\nVERDADERO DUEÑO?', 'street'), [('key', 230, 250, 190), ('store', 1690, 840, 190)])),
-("Y casi seguro no es", lambda a, b: mascot_scene(a, b, 'NO ES McDONALD\'S', 'CASI SEGURO', 'smug')),
-("Pero antes, vamos al momento", RM('diner_anos_50_archivo', 'Foto antigua de un restaurante o autoservicio de hamburguesas de los años 40–50 (archivo de dominio público).', '1950s drive-in restaurant photo public domain', ARCH, ext='jpg', text='DONDE TODO EMPEZÓ', icon='calendar')),
-# ===================== LA PROMESA 2:58–4:40 =====================
-("San Bernardino, California", lambda a, b: film(a, b, '1948', 'SAN BERNARDINO, CALIFORNIA', 'PLAY', 'LA PROMESA', flash=True)),
-("Dos hermanos, Richard y", lambda a, b: deco(scene(a, b, 'street', [BRO(760, 'smile', s=1.35), BRO(1060, 'smile', True, s=1.35)], hud=H(lo=('RICHARD Y MAURICE McDONALD', 'DOS HERMANOS'))), ['store', 'burger'])),
-("tienen un restaurante que funciona bien", RM('restaurante_vintage_archivo', 'Foto de archivo de un restaurante de hamburguesas de los 40–50 con autos de la época (dominio público).', '1940s hamburger stand photo; vintage drive-in public domain', ARCH, ext='jpg', text='FUNCIONA BIEN', icon='star')),
-("deciden cerrarlo unos meses", lambda a, b: scene(a, b, 'street', [BRO(700, 'neutral', s=1.3), BRO(1000, 'sly', True, s=1.3)], [(STAMP('CERRADO', 1480, 520, 100), .4, 'stamp')], hud=H(co='UNOS MESES'))),
-("Quitan a los meseros", lambda a, b: deco(paper(a, b, 'LO PRIMERO', 'QUITAN...', [(STAMP('✗', 640, 640, 170), .7, 'stamp'), (STAMP('✗', 1280, 640, 170), 1.3, 'stamp')]), [('people', 640, 600, 240), ('empty_chair', 1280, 600, 220)], [('LOS MESEROS', 640, 880), ('LOS PLATOS DE CERÁMICA', 1280, 880)])),
-("dejan un menú mínimo", lambda a, b: deco(paper(a, b, 'UN MENÚ MÍNIMO', 'SOLO 4 COSAS', []), [('burger', 380, 590, 220), ('fries', 780, 590, 220), ('soda', 1160, 590, 220), ('soda', 1540, 590, 220)], [('HAMBURGUESAS', 380, 830), ('PAPAS', 780, 830), ('MALTEADAS', 1160, 830), ('REFRESCOS', 1540, 830)])),
-("Y convierten la cocina en una línea", lambda a, b: deco(scene(a, b, 'kitchen', [BRO(420, 'focus', s=1.15), G(760, 'focus', s=1.15, col='#f4f0e8', extra=HAT), G(1100, 'focus', s=1.15, col='#f4f0e8', extra=HAT), G(1440, 'focus', s=1.15, col='#f4f0e8', extra=HAT)], hud=H(lo=('UNA LÍNEA DE PRODUCCIÓN', 'CADA PERSONA, UNA SOLA TAREA'))), ['gear', 'clock'])),
-("como una fábrica de autos", RM('linea_ensamblaje_archivo', 'Línea de ensamblaje de autos antigua (archivo de dominio público) u operarios en cadena.', 'vintage car assembly line 1940s public domain', ARCH, text='COMO UNA FÁBRICA', icon='factory')),
-("a toda velocidad", RM('cocina_rapida_hamburguesas', 'Manos armando hamburguesas a gran velocidad en una cocina (timelapse o cámara rápida).', 'fast burger assembly kitchen speed', text='A TODA VELOCIDAD', icon='clock')),
-("una hamburguesa por 15 centavos", lambda a, b: deco(datacard(a, b, 'EL RESULTADO · 1948', '15¢', 'UNA HAMBURGUESA · CENTAVOS DE DÓLAR', 'SAN BERNARDINO, CALIFORNIA', bigcol=VERDE, flash=True), ['coin', 'burger'])),
-("Eso no era solo", lambda a, b: deco(paper(a, b, 'NO ERA SOLO UN PRECIO', 'ERA SU IDENTIDAD', []), ['coin', 'heart' if False else 'star', 'family'])),
-("McDonald's nació para que una familia", RM('familia_vintage_comiendo', 'Familia de los años 50–60 comiendo fuera (foto de archivo de dominio público) o familia actual en mesa sencilla.', '1950s family eating out photo public domain', ARCH + ' · ' + P, text='SIN PENSARLO DOS VECES', icon='family')),
-("En 1954 llega un vendedor", lambda a, b: deco(scene(a, b, 'street', [WK(250, 900, s=1.3, shirt=EJEC, t1=b - a), BRO(1300, 'smile', True, s=1.25), BRO(1520, 'smile', True, s=1.25)], hud=H(lo=('RAY KROC', 'VENDEDOR DE MÁQUINAS PARA MALTEADAS'), co='1954')), ['soda'])),
-("Lo que ve en San Bernardino", lambda a, b: closeup(a, b, 'street', 'focus', shirt=EJEC, neural=True, hud=H(co='LO DEJA IMPACTADO'))),
-("No ve hamburguesas", lambda a, b: deco(paper(a, b, 'NO VE HAMBURGUESAS', 'VE UN SISTEMA', [(STAMP('✗', 520, 640, 150), .6, 'stamp')]), [('burger', 520, 620, 230), ('gear', 1380, 620, 260)])),
-("que se puede copiar en cualquier ciudad", lambda a, b: worldmap(a, b, hi=[(c_, '#7a1022') for c_ in ('United States of America', 'Canada', 'Mexico', 'Brazil', 'United Kingdom', 'France', 'Germany', 'Japan', 'China', 'Australia', 'Russia', 'India', 'Spain', 'Argentina')], pins=[('usa', 'EL SISTEMA', '#ffcb2e')], hud=H(co='CUALQUIER CIUDAD DEL MUNDO'))),
-("los hermanos de dejarlo vender", lambda a, b: deco(scene(a, b, 'office', [EX(640, 'sly', s=1.3), BRO(1150, 'neutral', True, s=1.25), BRO(1400, 'neutral', True, s=1.25)], [(bub(700, 330, 'FRANQUICIAS', 46), .4)]), ['store', 'key'])),
-("y en 1961 les compra", lambda a, b: deco(datacard(a, b, '1961', '$2.7 M', 'LES COMPRA EL NEGOCIO COMPLETO', 'DÓLARES · RAY KROC'), ['bag', 'handshake' if False else 'key'])),
-("McDonald's crece como ninguna otra", RM('ciudad_letreros_comida_rapida', 'Avenida o carretera con muchos letreros de comida rápida (EE. UU.), autos pasando, toma aérea si se puede.', 'fast food signs highway aerial USA', text='COMO NINGUNA OTRA MARCA', icon='plane_world')),
-("Y durante décadas cumple tres promesas", lambda a, b: deco(paper(a, b, 'DURANTE DÉCADAS', 'TRES PROMESAS', []), [('burger', 420, 600, 220), ('clock', 960, 600, 220), ('coin', 1500, 600, 220)], [('SABES QUÉ VAS A COMER', 420, 840), ('TE LO DAN EN MINUTOS', 960, 840), ('LO PUEDES PAGAR', 1500, 840)])),
-("cuando alguien dice que McDonald's está caro", RM('cliente_mira_ticket', 'Cliente mirando su ticket con cara de molestia (puede ser de espaldas/medio cuerpo, sin marca).', 'customer looking at receipt upset', PROP + ' · ' + P, text='¿CARO?', icon='ticket')),
-("Un restaurante elegante puede", lambda a, b: stage_cards(a, b, ('RESTAURANTE ELEGANTE', 'CARO', 'SE VALE', 'g'), ("McDONALD'S", 'CARO', 'NO TIENE SENTIDO', 'r'), 'EL GOLPE ES MÁS FUERTE', '', mascot=False)),
-("Si McDonald's deja de ser barato", lambda a, b: deco(title_card(a, b, 'DEJA DE TENER\nSENTIDO', 'street_plain'), [('broken_heart', 230, 250, 190), ('coin', 1690, 840, 190)])),
-# ===================== EL DUEÑO 4:28–6:20 =====================
-("la pregunta del millón", lambda a, b: deco(mascot_scene(a, b, 'LA PREGUNTA', 'DEL MILLÓN', 'shock'), ['bag', 'question'])),
-("Quién es el dueño de tu McDonald's", lambda a, b: deco(paper(a, b, '¿QUIÉN ES', 'EL DUEÑO?', [], flash=True), [('key', 400, 620, 260), ('store', 1520, 620, 260)])),
-("alrededor del 95%", lambda a, b: donut(a, b, 95, 'LOS OPERAN FRANQUICIATARIOS', 'RESTAURANTES EN EE. UU. · ALREDEDOR DEL', icons=['store', 'people'])),
-("empresarios independientes", RM('gerente_restaurante', 'Dueño o gerente de un restaurante de comida rápida revisando su local (sin uniforme de marca visible).', 'restaurant owner manager checking store', text='EMPRESARIOS INDEPENDIENTES', icon='store', st='PAGAN POR LA MARCA')),
-("La corporación casi no cocina", lambda a, b: deco(scene(a, b, 'office', [EX(960, 'sly', s=1.4)]), [], [('CASI NO COCINA', 380, 300), ('CASI NO CONTRATA', 1540, 300), ('CASI NO LIMPIA', 1540, 820)])),
-("Entonces, de qué vive", lambda a, b: deco(mascot_scene(a, b, '¿DE QUÉ VIVE?', 'SI CASI NO COCINA', 'sly'), ['bag'])),
-("la empresa es dueña del terreno", lambda a, b: deco(scene(a, b, 'street', [EX(500, 'sly', s=1.3), G(1400, 'neutral', True, s=1.2)], hud=H(lo=('DUEÑA DEL TERRENO', 'O DEL LOCAL'))), ['house', 'key'])),
-("También le paga la renta", RM('manos_contando_dinero', 'Manos contando billetes sobre un mostrador (sin caras).', 'hands counting money cash counter', text='TAMBIÉN LA RENTA', icon='house')),
-("Uno de los primeros genios financieros", lambda a, b: deco(scene(a, b, 'office', [EX(800, 'sly', s=1.4, extra=tie('#ff3448') + glasses())], hud=H(lo=('HARRY SONNEBORN', 'GENIO FINANCIERO DE LA COMPAÑÍA'))), ['chart_up', 'building'])),
-("no está en el negocio", lambda a, b: deco(paper(a, b, 'LA IDEA FAMOSA', 'BIENES RAÍCES', [(STAMP('✗', 520, 640, 150), .4, 'stamp')], flash=True), [('burger', 520, 620, 230), ('house', 1400, 620, 260)], [('NO HAMBURGUESAS', 520, 860), ('TERRENOS Y LOCALES', 1400, 860)])),
-("Y aquí está el detalle", lambda a, b: film(a, b, 'EL DETALLE', 'QUE LO CAMBIA TODO', 'REC', 'RENTA + REGALÍAS')),
-("la renta y las regalías", lambda a, b: stage_cards(a, b, ('NO SOBRE', 'GANANCIAS', 'LO QUE QUEDA', 'g'), ('SOBRE', 'VENTAS', 'TODO LO QUE ENTRA', 'r'), 'RENTA Y REGALÍAS', 'ASÍ SE CALCULAN', mascot=False)),
-("sobre las ventas. No", lambda a, b: closeup(a, b, 'office', 'focus', look=-.4, hud=H(co='SOBRE LAS VENTAS'))),
-("sencillo, con números inventados", lambda a, b: deco(paper(a, b, 'UN EJEMPLO SENCILLO', 'NÚMEROS INVENTADOS', []), ['store', 'bills'])),
-("Un restaurante vende un millón", lambda a, b: deco(datacard(a, b, 'EJEMPLO', '$1,000,000', 'VENTAS DE UN RESTAURANTE AL AÑO', 'NÚMEROS INVENTADOS PARA EXPLICAR'), ['store'])),
-("y un porcentaje de esas ventas", lambda a, b: (lambda sh: (sh.layers.append(mg.Route([(420, 620), (960, 420), (1500, 620)], t_in=.6, dur=1.0)), sh)[1])(deco(scene(a, b, 'street_plain', [], hud=H(co='DIRECTO A LA CORPORACIÓN')), [('store', 420, 640, 260), ('building', 1500, 600, 280), ('bills', 960, 380, 160)], [('UN PORCENTAJE', 960, 860)]))),
-("Ahora ese restaurante sube sus precios", lambda a, b: deco(datacard(a, b, 'EJEMPLO · SUBE PRECIOS', '$1,200,000', 'VENTAS CON PRECIOS MÁS ALTOS', 'NÚMEROS INVENTADOS PARA EXPLICAR', bigcol=VERDE), ['up_arrow'])),
-("sueldos, carne, aceite, luz", lambda a, b: deco(paper(a, b, 'PERO SUS COSTOS', 'SUBEN TODAVÍA MÁS', []), [('bills', 400, 600, 200), ('burger', 800, 600, 200), ('fries', 1180, 600, 200), ('warning', 1560, 600, 200)], [('SUELDOS', 400, 830), ('CARNE', 800, 830), ('ACEITE', 1180, 830), ('LUZ', 1560, 830)])),
-("El dueño del local termina ganando menos", lambda a, b: deco(scene(a, b, 'counter', [G(900, 'angry', s=1.35, col='#6a4048')], hud=H(lo=('EL DUEÑO DEL LOCAL', 'GANA MENOS QUE ANTES'))), ['down_arrow', 'bills'])),
-("y McDonald's cobra su porcentaje", lambda a, b: stage_cards(a, b, ('EL DUEÑO DEL LOCAL', '↓', 'GANA MENOS', 'r'), ("McDONALD'S", '↑', 'GANA MÁS', 'g'), 'SIN MOVER UN DEDO', 'COBRA SOBRE $1,200,000', mascot=False)),
-("Por eso, en 2025, de cada 100", lambda a, b: deco(datacard(a, b, "McDONALD'S · 2025", 'CASI 1/2', 'DE CADA $100 DE INGRESOS FUE GANANCIA DE OPERACIÓN', "FUENTE: McDONALD'S", bigcol=VERDE, flash=True), ['bag', 'chart_up'])),
-("Un restaurante común se daría", RM('restaurante_familiar_cocina', 'Restaurante familiar pequeño: cocina sencilla o dueño atendiendo (sin marcas).', 'small family restaurant kitchen owner', text='UNA PEQUEÑA FRACCIÓN', icon='store')),
-("Es una máquina perfecta", lambda a, b: deco(paper(a, b, 'MIENTRAS LAS VENTAS SUBAN', 'UNA MÁQUINA PERFECTA', []), [('gear', 520, 620, 260), ('gear', 820, 700, 180), ('bag', 1400, 620, 240)])),
-("aunque llegue la misma gente", RM('cambio_precio_menu', 'Precio cambiando en un menú o etiqueta de precio (close), o persona cambiando un precio.', 'price tag change close up menu price', text='SUBIR LOS PRECIOS', icon='up_arrow')),
-("Pero esa máquina tenía un punto débil", lambda a, b: film(a, b, '1', 'PUNTO DÉBIL', 'REC', 'UNO SOLO')),
-("Necesita que el cliente siga entrando", RM('gente_entrando_restaurante', 'Gente entrando por la puerta de un restaurante de comida rápida (EE. UU.), toma desde adentro o afuera.', 'people entering fast food restaurant door', text='QUE SIGAN ENTRANDO', icon='people')),
-("alguien siga formado en la caja", lambda a, b: deco(scene(a, b, 'counter', [G(560, 'neutral', s=1.2), G(820, 'neutral', s=1.2), C(1080, 'smile', s=1.3), G(1340, 'neutral', s=1.15)]), ['line_queue', 'register'])),
-("Si la fila se vacía", lambda a, b: deco(scene(a, b, 'counter', [], [(STAMP('VACÍA', 960, 560, 130), .5, 'stamp')], hud=H(co='NO HAY PRECIO QUE ALCANCE')), ['empty_chair'])),
-# ===================== EL TICKET 6:22–7:10 =====================
-("Y entonces llegó el ticket", lambda a, b: deco(title_card(a, b, 'Y ENTONCES\nLLEGÓ EL TICKET', 'counter', flash=True), [('ticket', 230, 250, 190), ('phone', 1690, 840, 190)])),
-("Fue en 2023. Alguien publicó", RM('foto_ticket_celular', 'Persona tomando foto a un ticket con el celular (manos), mesa de comida rápida.', 'taking photo of receipt with phone', text='LA FOTO', icon='phone', co='2023')),
-("de Connecticut junto a una autopista", lambda a, b: usmap(a, b, hi=[('Connecticut', '#7a1022')], pins=[('connecticut', 'CONNECTICUT', '#ffcb2e')], hud=H(c=('$18', 'COMBO DE BIG MAC · JUNTO A UNA AUTOPISTA')))),
-("McDonald's aclaró que era una excepción", lambda a, b: deco(scene(a, b, 'office', [EX(820, 'neutral', s=1.4)], [(bub(900, 320, 'ES UNA EXCEPCIÓN', 46), .4)]), ['warning'])),
-("Técnicamente tenía razón", lambda a, b: closeup(a, b, 'counter', 'sly', hud=H(co='YA ERA TARDE'))),
-("Las redes se llenaron", lambda a, b: deco(board(a, b, 'grid', 'LAS REDES', 'SE LLENARON DE TICKETS', []), [('ticket', x, y, 150) for x, y in ((300, 420), (620, 640), (960, 460), (1300, 660), (1620, 430), (460, 860), (1140, 880), (1700, 820))])),
-("comparando lo que pagaba hace unos años", RM('dos_tickets_comparacion', 'Dos tickets lado a lado sobre una mesa, dedo señalando el total (sin logos).', 'two receipts comparison table', PROP, text='ANTES VS AHORA', icon='magnifier')),
-("El problema nunca fue un solo ticket", lambda a, b: mascot_scene(a, b, 'NO FUE UN TICKET', 'EL PROBLEMA', 'angry')),
-("El problema es que la gente lo creyó", lambda a, b: closeup(a, b, 'street', 'focus', hud=H(co='LO CREYÓ'))),
-("porque en su propio McDonald's", RM('kiosco_pedido_pantalla', 'Persona ordenando en kiosco de pantalla táctil de comida rápida (manos, pantalla genérica).', 'self order kiosk fast food touch screen', text='PAGANDO DEMASIADO', icon='coin')),
-# ===================== COMENTARIOS (7:01 · 37 %) =====================
-("Y ahora quiero", W(lambda a, b: stage_cards(a, b, ('SÍ', '✓', 'TODAVÍA VALE', 'g'), ('NO', '✗', 'YA NO VALE', 'r'), '¿VALE LO QUE CUESTA?', 'TU OPINIÓN', mascot=False), COM(1.0))),
-("Escríbelo en los comentarios", RM('manos_escribiendo_celular', 'Manos escribiendo un comentario en el celular (pantalla genérica).', 'hands typing phone comment', text='SÍ O NO', icon='phone', com=.3)),
-# ===================== DEJÓ DE IR 7:12–8:00 =====================
-("Lo que se rompió fue la confianza", lambda a, b: deco(title_card(a, b, 'LO QUE SE ROMPIÓ\nFUE LA CONFIANZA', 'street_plain'), [('broken_heart', 230, 250, 190)])),
-("no organizó un boycott", lambda a, b: deco(paper(a, b, 'LA GENTE NO HIZO', 'NI BOICOT, NI MARCHAS', [(STAMP('✗', 560, 650, 150), .5, 'stamp'), (STAMP('✗', 1360, 650, 150), .9, 'stamp')]), [('warning', 560, 620, 220), ('people', 1360, 620, 230)])),
-("Hizo algo mucho más simple", lambda a, b: closeup(a, b, 'street_plain', 'sly', look=.3, hud=H(co='MÁS PELIGROSO'))),
-("Dejó de ir", lambda a, b: deco(scene(a, b, 'street', [WK(1000, 1850, s=1.3, t1=b - a)], [(STAMP('DEJÓ DE IR', 640, 650, 110), .3, 'stamp')], flash=True), ['down_arrow'])),
-("A lo largo de 2024", lambda a, b: linechart(a, b, 'CLIENTES DE BAJOS INGRESOS · 2024', [.85, .7, .58, .4], ['', '', '', '2024'], "FUENTE: McDONALD'S", col=CORAL, marks=((3, 'CADA VEZ MENOS'),))),
-("justo el público para el que", RM('trabajadores_comiendo', 'Trabajadores comiendo comida rápida en su descanso (obra, oficina), sin marcas.', 'workers lunch break fast food', text='SU PÚBLICO', icon='people')),
-("Y en junio de ese año", lambda a, b: film(a, b, 'JUNIO 2024', 'LA PRIMERA RENDICIÓN', 'REC', 'EE. UU.')),
-("La misma empresa que había subido", lambda a, b: stage_cards(a, b, ('ANTES', '+40 %', 'SUBIÓ EL MENÚ', 'r'), ('JUNIO 2024', '$5', 'UN COMBO NUEVO', 'g'), 'LA RENDICIÓN', 'EE. UU.', mascot=False)),
-("Piénsalo, después de años", lambda a, b: mascot_scene(a, b, 'PIÉNSALO', 'DESPUÉS DE DEFENDER CADA CENTAVO', 'smug')),
-("tuvo que salir a ofrecer comida barata", RM('combo_economico_letrero', 'Letrero o cartel de combo económico en un restaurante de comida rápida (sin logo legible).', 'value meal sign fast food deal', text='COMIDA BARATA', icon='coin', st='¡REGRESA!')),
-# ===================== E. COLI 8:00–8:40 =====================
-("Pero antes de que el plan funcionara", lambda a, b: closeup(a, b, 'office', 'neutral', shirt=EJEC, hud=H(ti='NADIE LO ESPERABA.'))),
-("En octubre de 2024, las autoridades", RM('laboratorio_microscopio', 'Laboratorio de salud: microscopio, muestras, guantes (genérico).', 'laboratory microscope samples health', text='BROTE DE E. COLI', icon='germ', co='OCTUBRE 2024')),
-("relacionado con el cuarto de libra", lambda a, b: deco(paper(a, b, 'RELACIONADO CON', 'EL CUARTO DE LIBRA', [], flash=True), [('burger', 640, 620, 260), ('germ', 1280, 620, 240)])),
-("104 personas enfermaron", lambda a, b: usmap(a, b, dots=104, dots_col='#27D36A', hud=H(c=('104', 'PERSONAS ENFERMARON'), co='EN 14 ESTADOS'))),
-("34 terminaron en el hospital", lambda a, b: deco(stage_cards(a, b, ('EN EL HOSPITAL', '34', 'PERSONAS', 'r'), ('MURIÓ', '1', 'PERSONA', 'r'), 'EL BROTE', 'OCTUBRE 2024', mascot=False), ['hospital'])),
-("La causa más probable fue la cebolla", lambda a, b: (lambda sh: (sh.layers.append(mg.HandCircle(960, 520, 230, 200, t_in=.9)), sh)[1])(deco(scene(a, b, 'kitchen', [], hud=H(lo=('CEBOLLA EN RODAJAS', 'DE UN PROVEEDOR'))), [('onion', 960, 520, 330)], [('LA CAUSA MÁS PROBABLE', 1500, 260)]))),
-("retiró el cuarto de libra de una de cada cinco", RM('restaurante_cerrado_noche', "Fachada de McDonald's o restaurante de comida rápida de noche, poca gente.", "McDonald's at night exterior", P + ' · ' + PROP, ct=('1 DE 5', 'SUCURSALES SIN CUARTO DE LIBRA'), icon='burger')),
-("Y en diciembre, la investigación", lambda a, b: deco(paper(a, b, 'DICIEMBRE 2024', 'INVESTIGACIÓN CERRADA', [(STAMP('CERRADO', 1350, 780, 100), .6, 'stamp')]), ['news', 'magnifier'])),
-("la otra cara de la fábrica", lambda a, b: film(a, b, '1948', 'LA OTRA CARA DE LA FÁBRICA', 'PLAY', 'EL MISMO SISTEMA')),
-("El mismo sistema que hace que una hamburguesa", RM('produccion_hamburguesas_serie', 'Producción en serie: muchas hamburguesas iguales en línea o bandejas (genérico).', 'burgers production line identical', text='IDÉNTICA EN TODO EL PAÍS', icon='gear')),
-("ingrediente contaminado llegue", lambda a, b: usmap(a, b, dots=70, dots_col='#27D36A', hud=H(co='14 ESTADOS AL MISMO TIEMPO'))),
-# ===================== 2025: LA CUENTA 8:37–10:05 =====================
-("Y en 2025 llegó la cuenta", lambda a, b: deco(title_card(a, b, 'Y EN 2025\nLLEGÓ LA CUENTA', 'office', flash=True), [('ticket', 230, 250, 190), ('chart_down', 1690, 840, 190)])),
-("primeros tres meses del año", lambda a, b: deco(datacard(a, b, 'ENE–MAR 2025 · EE. UU.', '−3.6 %', 'VENTAS COMPARABLES', 'SU PEOR CAÍDA DESDE LA PANDEMIA'), ['chart_down'])),
-("Y el director general Chris", RM('retrato_ceo_mcdonalds', "Foto oficial del director general de McDonald's (Chris Kempczinski) de la sala de prensa.", "Chris Kempczinski McDonald's CEO official photo", KIT, ext='jpg', lo=('CHRIS KEMPCZINSKI', 'DIRECTOR GENERAL'), icon='warning')),
-("las visitas de los clientes de bajos ingresos", lambda a, b: linechart(a, b, 'VISITAS · CLIENTES DE BAJOS INGRESOS', [.8, .62, .5, .3], ['', '', '', '2025'], 'TODA LA INDUSTRIA DE COMIDA RÁPIDA', col=CORAL, marks=((3, 'CASI DOBLE DÍGITO'),))),
-("Y la clase media también", lambda a, b: deco(scene(a, b, 'street', [WK(900, 1800, s=1.2, t1=b - a), WK(700, 1600, s=1.1, shirt='#6a4048', t1=b - a)], hud=H(co='TAMBIÉN SE ALEJA')), [], [('LA CLASE MEDIA', 400, 300)])),
-("escúchalo otra vez", lambda a, b: closeup(a, b, 'street_plain', 'focus', look=-.3, hud=H(co='ESCÚCHALO OTRA VEZ'))),
-("La comida rápida, que nació", lambda a, b: stage_cards(a, b, ('NACIÓ PARA', 'TODOS', 'LA GENTE COMÚN', 'g'), ('AHORA DEPENDE DE LOS QUE', 'MÁS GANAN', 'LOS DE MAYOR INGRESO', 'r'), 'LA COMIDA RÁPIDA', '', mascot=False)),
-("Y luego llegó la calificación", RM('calificacion_estrellas_celular', 'Persona calificando con estrellas en el celular (pantalla genérica de encuesta).', 'rating stars phone app review', text='LA CALIFICACIÓN', icon='star_empty')),
-("En el índice americano de satisfacción", lambda a, b: deco(bars(a, b, 'SATISFACCIÓN DEL CLIENTE · 2025', [('PROMEDIO DE LA INDUSTRIA', 79, TURQ, '79'), ("McDONALD'S", 70, CORAL, '70 · ÚLTIMO')], 'FUENTE: ÍNDICE AMERICANO DE SATISFACCIÓN DEL CLIENTE', flash=True), [('medal_last', 1720, 160, 150)])),
-("La gente perdona que algo sea barato", lambda a, b: stage_cards(a, b, ('BARATO', '✓', 'Y REGULAR', 'g'), ('CARO', '✓', 'Y EXCELENTE', 'g'), 'LA GENTE PERDONA', 'ESTA COMBINACIÓN ES LETAL', mascot=False)),
-("Lo que no perdona es pagar", lambda a, b: deco(mascot_scene(a, b, 'CARO + REGULAR', 'LO QUE NO PERDONA', 'angry'), ['star_empty', 'bag'])),
-("Así que McDonald's dio marcha atrás", RM('menu_ofertas_letrero', 'Menú de ofertas iluminado (comida rápida), cámara acercándose.', 'fast food value menu board', text='MARCHA ATRÁS', icon='down_arrow')),
-("Trajo de", lambda a, b: ticket(a, b, [('ROLLITOS DE POLLO', '$2.99')], '$2.99', 'OFERTA', 'REGRESAN', stamp='¡VOLVIÓ!', icons=['nuggets'])),
-("Bajó el precio de varios combos", lambda a, b: deco(scene(a, b, 'counter', [C(800, 'smile', s=1.3), G(1150, 'smile', True, s=1.2)], hud=H(lo=('MONOPOLY REGRESA', 'DESPUÉS DE CASI 10 AÑOS'))), ['down_arrow', 'star'], [('COMBOS MÁS BARATOS', 1550, 260)])),
-("En los últimos 3 meses", lambda a, b: deco(datacard(a, b, 'OCT–DIC 2025 · EE. UU.', '+6.8 %', 'VENTAS COMPARABLES', 'SU MEJOR TRIMESTRE EN 2 AÑOS', bigcol=VERDE), ['chart_up'])),
-("Cuando McDonald's volvió a sentirse", RM('restaurante_lleno_gente', 'Restaurante de comida rápida lleno de gente, fila en el mostrador (EE. UU.).', 'busy fast food restaurant crowd line', text='LA GENTE REGRESÓ', icon='people')),
-("Parecía un final feliz", lambda a, b: deco(title_card(a, b, '¿UN FINAL FELIZ?', 'street'), [('star', 230, 250, 190)])),
-("pero el karma todavía no había", lambda a, b: mascot_scene(a, b, 'EL KARMA', 'TODAVÍA NO TERMINABA', 'smug')),
-("Si esta historia te está abriendo", RM('ojos_pantalla_noticias', 'Persona leyendo en su celular de noche, luz de pantalla en la cara (sin rostro reconocible) o noticias de negocios genéricas.', 'person reading phone at night screen light', text='APENAS VAMOS A LA MITAD', icon='magnifier', sub=1.2)),
-# ===================== 2026 10:10–12:30 =====================
-("Porque lo que pasó en 2026", lambda a, b: film(a, b, '2026', 'LO MÁS REVELADOR', 'REC', 'EE. UU.', flash=True)),
-("A mediados de 2026", lambda a, b: deco(datacard(a, b, 'MEDIADOS DE 2026 · EE. UU.', '+0.8 %', 'VENTAS COMPARABLES', "APENAS · FUENTE: McDONALD'S", bigcol=LIMA), ['chart_up'])),
-("y ese crecimiento no vino", lambda a, b: stage_cards(a, b, ('LAS VISITAS', '↓', 'BAJARON', 'r'), ('EL TICKET', '↑', 'CADA UNO PAGÓ MÁS', 'g'), '¿DE DÓNDE VINO?', 'NO VINO DE MÁS GENTE', mascot=False)),
-("Según estimaciones de la firma", lambda a, b: linechart(a, b, 'TRÁFICO VS. AÑO ANTERIOR · 2026', [.5, .38, .42, .33, .36], ['MARZO', '', '', '', ''], 'FUENTE: PLACER.AI (ESTIMACIONES)', col=CORAL, marks=((0, 'POR DEBAJO CADA MES'),))),
-("La empresa lanzó un nuevo menú", RM('menu_barato_tres_dolares', 'Productos baratos de comida rápida en bandeja: hamburguesa pequeña, papas chicas (genérico).', 'cheap fast food items tray', ct=('<$3', 'NUEVO MENÚ'), icon='coin')),
-("No funcionó", lambda a, b: deco(paper(a, b, 'NO FUNCIONÓ', 'CERCA DE 1/3 NO SE SUMÓ', [(STAMP('✗', 1500, 760, 140), .7, 'stamp')]), [('store', 480, 620, 200), ('store', 760, 620, 200), ('store', 1040, 620, 200)], [('FRANQUICIATARIOS', 760, 860)])),
-("En agosto, McDonald's cambió al presidente", lambda a, b: scene(a, b, 'office', [WK(900, 1800, s=1.3, shirt=EJEC, t1=b - a), EX(500, 'smile', s=1.3)], hud=H(lo=('SALE JOE ERLINGER · ENTRA SKYE ANDERSON', 'PRESIDENTE EN EE. UU.'), co='AGOSTO 2026'))),
-("y así llegamos al 23", lambda a, b: deco(title_card(a, b, '23 DE SEPTIEMBRE', 'stage', flash=True), [('calendar', 230, 250, 190)])),
-("McDonald's presentó su nueva estrategia", RM('presentacion_escenario', 'Presentación corporativa en un escenario con pantalla grande (sin logos), público.', 'corporate presentation stage screen audience', text='ESTRATEGIA "NEXT"', icon='chart_up')),
-("Un paquete de alrededor de", lambda a, b: deco(datacard(a, b, 'ESTRATEGIA NEXT', '$8,500 M', 'DÓLARES PARA FRANQUICIATARIOS HASTA 2036', 'RENTAS CON DESCUENTO + MODERNIZAR RESTAURANTES'), ['bag', 'store'])),
-("Suena generoso", lambda a, b: closeup(a, b, 'stage', 'neutral', shirt=EJEC, hud=H(co='VISITAS ESTANCADAS'))),
-("la empresa se puso una meta", lambda a, b: stage_cards(a, b, ('CLIENTES', '=', 'ESTANCADOS', 'r'), ('MARGEN', '+50 %', 'META PARA 2030', 'g'), 'LA META', 'MÁS DE LA MITAD DE SUS INGRESOS', mascot=False)),
-("Menos clientes en el horizonte", lambda a, b: deco(mascot_scene(a, b, 'MÁS MARGEN', 'MENOS CLIENTES', 'sly'), ['bag', 'line_queue'])),
-("Sus acciones llegaron a caer", lambda a, b: linechart(a, b, 'ACCIONES · 23 DE SEPTIEMBRE', [.7, .66, .7, .3], ['', '', '', 'ESE DÍA'], '', col=CORAL, marks=((3, '−6.5 %'),))),
-("En lo que iba del año", lambda a, b: deco(datacard(a, b, 'EN LO QUE IBA DE 2026', '−22 %', 'VALOR DE SUS ACCIONES', 'ALREDEDOR DE · EN LO QUE IBA DEL AÑO'), ['chart_down'])),
-("Y el 4 de noviembre", lambda a, b: film(a, b, '4 NOV', 'LA CONFIRMACIÓN', 'REC', '2026')),
-("Entre julio y septiembre, las ventas", lambda a, b: deco(datacard(a, b, 'JUL–SEP 2026 · EE. UU.', '−0.2 %', 'VENTAS COMPARABLES', 'SU PRIMERA CAÍDA DESDE PRINCIPIOS DE 2025'), ['chart_down'])),
-("Según la agencia Associated", RM('gasolinera_precios', 'Gasolinera con precios altos en el letrero o bomba cargando (EE. UU.).', 'gas station prices sign USA', text='GASOLINA CARA', icon='down_arrow', co='FUENTE: ASSOCIATED PRESS')),
-("En detalle que lo dice todo", lambda a, b: usmap(a, b, dots=140, dots_col='#ffcb2e', hud=H(c=('~4,000', 'FRANQUICIATARIOS'), co='NO QUISIERON ESPERAR'))),
-("lanzaron sus propios paquetes", RM('cartel_promocion_local', 'Cartel o pizarrón de promoción local en la ventana de un restaurante (sin logo legible).', 'restaurant window promotion sign deal', text='POR SU CUENTA', icon='store', st='PAQUETES PROPIOS')),
-("Y la respuesta de la empresa fue volver", lambda a, b: mascot_scene(a, b, 'EL MISMO TRUCO', 'OTRA VEZ', 'smug')),
-("probar en 1.900 restaurantes", lambda a, b: ticket(a, b, [('SÁNDWICH DE POLLO', '1'), ('PAPAS CHICAS', '1')], '$3.50', 'PRECIO FIJO', 'PRUEBA', icons=['sandwich'], stamp='1,900')),
-("En noviembre lanzó en todo el país", RM('combo_hamburguesa_bandeja', 'Combo de hamburguesa grande con papas y refresco en bandeja (genérico).', 'burger combo meal tray', ct=('$8', 'COMBO CUARTO DE LIBRA'), icon='burger', st='NOVIEMBRE')),
-("y prometió nuevos paquetes", lambda a, b: deco(paper(a, b, 'PROMETIÓ', 'MÁS OFERTAS EN 2027', []), [('calendar', 600, 620, 240), ('coin', 1320, 620, 230)])),
-("Fíjate en el círculo", lambda a, b: cycle(a, b, ['SUBIR PRECIOS', 'PERDER CLIENTES', 'BAJAR PRECIOS', 'RECUPERARLOS', 'VOLVER A SUBIR', 'PERDERLOS'], 'EL CÍRCULO', flash=True)),
-("Cada vuelta un poco más", lambda a, b: deco(scene(a, b, 'street_plain', [WK(1000, 1800, s=1.25, t1=b - a)], hud=H(co='CADA VUELTA')), ['broken_heart'], [('MENOS CONFIANZA', 420, 300)])),
-("Incluso su meta de crecimiento", lambda a, b: stage_cards(a, b, ('LA META', '50,000', 'RESTAURANTES · 2027', 'g'), ('EN 2026', '2028', 'LA RECORRIÓ', 'r'), 'SU META SE MOVIÓ', 'EN EL MUNDO', mascot=False)),
-("Ojo, esto no es un derrumbe", lambda a, b: mascot_scene(a, b, 'NO ES UN DERRUMBE', 'OJO', 'neutral')),
-("Ese mismo trimestre, McDonald's ganó", lambda a, b: deco(datacard(a, b, 'JUL–SEP 2026', '$2,500 M', 'DÓLARES DE GANANCIA', 'ESE MISMO TRIMESTRE', bigcol=VERDE), ['bag', 'coin'])),
-("Pero en su propio país", RM('restaurante_comedor_vacio', 'Comedor de comida rápida casi vacío, pocas personas (EE. UU.).', 'empty fast food dining room', text='LA IMAGEN ES CLARA', icon='us_flag')),
-("El ticket se hace más largo", lambda a, b: stage_cards(a, b, ('EL TICKET', '↑', 'MÁS LARGO', 'r'), ('LA FILA', '↓', 'MÁS CORTA', 'r'), 'EN SU PROPIO PAÍS', '', mascot=False)),
-("es como una fiesta", lambda a, b: deco(scene(a, b, 'home', [EX(700, 'sly', s=1.35), G(1200, 'neutral', True, s=1.2), G(1420, 'angry', True, s=1.1)], [(bub(780, 330, '$$$', 54), .6)]), [], [('MENOS INVITADOS', 1500, 260)])),
-("Desde afuera, la caja registradora", RM('caja_registradora_dinero', 'Caja registradora abierta con billetes, o cajero cobrando (sin caras).', 'cash register drawer money', text='SE VE LLENA', icon='register')),
-("Por dentro, el salón se está vaciando", RM('sillas_vacias_restaurante', 'Restaurante vacío, sillas vacías, luz de tarde.', 'empty restaurant chairs', text='SE ESTÁ VACIANDO', icon='empty_chair')),
-# ===================== LA COMPUTADORA 13:35–15:30 =====================
-("Pero falta la parte más incómoda", lambda a, b: deco(title_card(a, b, 'LA PARTE MÁS INCÓMODA:\nLA COMPUTADORA', 'office', flash=True), [('chip', 230, 250, 190), ('robot', 1690, 840, 190)])),
-("El 29 de septiembre, la agencia", lambda a, b: deco(paper(a, b, '29 DE SEPTIEMBRE · REUTERS', 'LA INVESTIGACIÓN', []), [('news', 600, 620, 260), ('magnifier', 1320, 620, 250)])),
-("McDonald's usa una herramienta de inteligencia", RM('datos_pantalla_ia', 'Pantalla con datos, gráficas y código (abstracto, sin marcas), o servidores con luces.', 'artificial intelligence data screen abstract', text='INTELIGENCIA ARTIFICIAL', icon='chip', co='DESDE AL MENOS 2019')),
-("que le recomienda a cada restaurante", lambda a, b: deco(scene(a, b, 'office', [G(1300, 'neutral', True, s=1.3)], [(bub(600, 330, '¿CUÁNTO COBRAR?', 46), .4)]), [('robot', 560, 620, 280)], [('LOCAL POR LOCAL', 1500, 260)])),
-("Reuters encontró dos", lambda a, b: usmap(a, b, hi=[('California', '#7a1022')], pins=[('fresno', 'FRESNO, CALIFORNIA', '#ffcb2e')], hud=H(co='A UNOS 3 KM DE DISTANCIA'), cam_=(1.0, 1.4, (.5, .5), (.3, .5)))),
-("En uno, el Big Mac costaba", lambda a, b: stage_cards(a, b, ('LOCAL 1', '$5.69', 'BIG MAC', 'g'), ('LOCAL 2', '$6.89', 'BIG MAC', 'r'), 'LA MISMA HAMBURGUESA', 'FRESNO · OPERADOS POR LA EMPRESA', mascot=False)),
-("21% más", RM('hamburguesa_close_2', 'Hamburguesa clásica en close, fondo oscuro (genérica).', 'burger close up dark background', ct=('+21 %', 'LA MISMA HAMBURGUESA'), icon='burger')),
-("Reuters aclaró que no pudo confirmar", lambda a, b: deco(paper(a, b, 'REUTERS ACLARÓ', 'NO PUDO CONFIRMARLO', []), ['magnifier', 'question'])),
-("McDonald's insiste en que es solo", lambda a, b: deco(scene(a, b, 'office', [EX(820, 'neutral', s=1.4)], [(bub(900, 320, 'ES SOLO UNA RECOMENDACIÓN', 38), .4)]), ['robot'])),
-("Pero desde enero de 2026", lambda a, b: deco(paper(a, b, 'DESDE ENERO DE 2026, SUS REGLAS PIDEN', 'COLABORAR', []), [('chip', 560, 640, 220), ('people', 1360, 640, 230)], [('HERRAMIENTAS + ASESORES DE PRECIOS', 960, 880)])),
-("Cinco dueños de restaurantes", lambda a, b: deco(scene(a, b, 'counter', [G(400, 'neutral', s=1.1), G(680, 'angry', s=1.1), G(960, 'neutral', s=1.15), G(1240, 'angry', True, s=1.1), G(1520, 'neutral', True, s=1.1)], hud=H(c=('5', 'DUEÑOS SE SINTIERON PRESIONADOS', .25, 430))), ['robot'])),
-("La empresa calificó la investigación", lambda a, b: deco(scene(a, b, 'office', [EX(820, 'angry', s=1.4)], [(bub(900, 320, '¡ESPECULATIVA!', 50), .4)]), ['news'])),
-("ya enfrenta una demanda colectiva", lambda a, b: deco(scene(a, b, 'court', [EX(430, 'neutral', s=1.3), G(1490, 'angry', True, s=1.2)], [(STAMP('DEMANDA COLECTIVA', 960, 560, 90), .3, 'stamp')]), [('gavel', 1650, 820, 200)])),
-("Y hay un detalle", lambda a, b: usmap(a, b, hi=[('Connecticut', '#7a1022')], pins=[('connecticut', 'CONNECTICUT', '#ffcb2e')], hud=H(co='UN FRANQUICIATARIO CON DEMANDA'), cam_=(1.0, 1.4, (.5, .5), (.8, .35)))),
-("que la herramienta le recomendó", lambda a, b: ticket(a, b, [('COMBO BIG MAC', '?'), ('RECOMENDADO POR', 'IA')], '~$18', 'TOTAL', 'RECOMENDACIÓN', stamp='SIN VERIFICAR', icons=['robot'])),
-("Reuters no pudo verificarlo", lambda a, b: deco(paper(a, b, 'NO VERIFICADO', "McDONALD'S LO DISPUTA", []), ['magnifier', 'gavel'])),
-("y no hay ninguna prueba", lambda a, b: closeup(a, b, 'counter', 'neutral', look=.4, hud=H(co='SIN RELACIÓN PROBADA'))),
-("Pero piensa en lo que significa", lambda a, b: film(a, b, '70 AÑOS', 'SABÍAS LO QUE IBAS A PAGAR', 'PLAY', 'LA PROMESA')),
-("Hoy, el precio de tu hamburguesa", lambda a, b: deco(scene(a, b, 'street', [C(960, 'neutral', s=1.3)], hud=H(co='DEPENDE DE DÓNDE LA PIDES')), [('pin', 380, 560, 180), ('pin', 1540, 560, 180)], [('$5.69', 380, 330), ('$6.89', 1540, 330)])),
-("y de lo que una computadora", RM('esquina_noche_comida_rapida', 'Esquina de una ciudad de noche con un restaurante de comida rápida iluminado.', 'street corner night fast food restaurant lights', text='EN ESA ESQUINA', icon='chip')),
-# ===================== MÉXICO 15:15–17:30 =====================
-("eso es en Estados Unidos, y aquí", lambda a, b: deco(mexmap(a, b, pins=[('cdmx', '¿Y AQUÍ?', '#ffcb2e')], flash=True), ['mx_flag'])),
-("En casi toda Latinoamérica", lambda a, b: worldmap(a, b, hi=[(c_, '#7a1022') for c_ in ('Mexico', 'Brazil', 'Argentina', 'Colombia', 'Chile', 'Peru', 'Venezuela', 'Ecuador', 'Uruguay', 'Costa Rica', 'Panama', 'Puerto Rico')], pins=[('brasil', 'ARCOS DORADOS', '#ffcb2e'), ('cdmx', 'MÉXICO', '#ff3448')], hud=H(co='EL FRANQUICIATARIO MÁS GRANDE DEL MUNDO'))),
-("con más de 2.500", lambda a, b: deco(datacard(a, b, 'ARCOS DORADOS', '+2,500', 'RESTAURANTES EN 21 PAÍSES Y TERRITORIOS', 'FRANQUICIATARIO INDEPENDIENTE'), ['store', 'plane_world'])),
-("Y a la empresa le va bien", lambda a, b: deco(datacard(a, b, 'JUL–SEP 2026 · ARCOS DORADOS', '+15.5 %', 'VENTAS COMPARABLES', 'TICKET MÁS ALTO Y MÁS VISITAS', bigcol=VERDE), ['chart_up'])),
-("Pero México es otra historia", lambda a, b: deco(title_card(a, b, 'PERO MÉXICO ES\nOTRA HISTORIA', 'street', flash=True), [('mx_flag', 230, 250, 190)])),
-("Aquí hay alrededor de 380", lambda a, b: mexmap(a, b, pins=[('cdmx', 'CDMX', '#ffcb2e'), ('nuevo_leon', 'MONTERREY', '#ff3448')], hud=H(c=('~380', "McDONALD'S EN MÉXICO")))),
-("y la empresa usa inteligencia artificial y datos", RM('cdmx_avenida_aerea', 'Avenida de la Ciudad de México (Reforma o similar), toma aérea o timelapse.', 'Mexico City avenue aerial timelapse', P + ' · ' + PROP, text='DÓNDE ABRIR', icon='chip', co='DATOS DE CONSUMO')),
-("Según su director general, el ingreso", RM('familia_mexicana_mercado', 'Familia mexicana haciendo compras en un mercado o súper, revisando precios.', 'familia mexicana mercado compras precios', P + ' · ' + PROP, text='BAJO PRESIÓN', icon='family', st='FAMILIAS MEXICANAS')),
-("Y fíjate en lo que está haciendo aquí", lambda a, b: ticket(a, b, [('BIG MAC', '1'), ('PAPAS MEDIANAS', '1'), ('SOLO EN LA APP', '')], '$69 MXN', 'MAYO', 'PROMOCIÓN', icons=['phone'])),
-("A finales de noviembre", RM('hamburguesa_queso_close', 'Hamburguesa con queso sencilla en close (genérica).', 'cheeseburger close up', ct=('$29', 'HAMBURGUESA CON QUESO · PESOS'), icon='burger', co='NOVIEMBRE')),
-("Al mismo tiempo, lanzó paquetes", lambda a, b: deco(paper(a, b, 'PAQUETE DE COLECCIÓN', 'MENÚ NAVIDEÑO', []), [('burger', 420, 620, 200), ('fries', 780, 620, 200), ('soda', 1140, 620, 200), ('sock', 1500, 620, 220)], [('~$249 MXN', 960, 880)])),
-("Y el menú de Checo", lambda a, b: deco(paper(a, b, 'PAQUETE DE COLECCIÓN', 'MENÚ CHECO PÉREZ', []), [('f1car', 960, 600, 360)], [('$449 MXN', 960, 880), ('AUTO DE F1 DE COLECCIÓN', 1480, 560)])),
-("en México ya tienes dos", lambda a, b: stage_cards(a, b, ('EL BARATO', 'APP', 'Y PROMOCIONES', 'g'), ('EL CARO', 'MOSTRADOR', 'Y COLECCIÓN', 'r'), "DOS McDONALD'S", 'EN MÉXICO', mascot=False)),
-("dos terceras partes", lambda a, b: donut(a, b, 67, big='2/3', label='DE SUS VENTAS EN LA REGIÓN SON DIGITALES', kicker='ARCOS DORADOS · ALREDEDOR DE', icons=['phone'])),
-("Y hay un dato que lo hace", lambda a, b: mascot_scene(a, b, 'MÁS INCÓMODO', 'UN DATO', 'shock')),
-("Según el índice Big Mac", lambda a, b: deco(paper(a, b, 'THE ECONOMIST · JULIO 2026', 'ÍNDICE BIG MAC', []), [('burger', 600, 620, 260), ('news', 1320, 620, 240)])),
-("ya costaba, convertido a dólares", lambda a, b: deco(stage_cards(a, b, ('MÉXICO', '≈', 'BIG MAC EN DÓLARES', 'r'), ('EE. UU.', '≈', 'BIG MAC EN DÓLARES', 'g'), 'PRÁCTICAMENTE LO MISMO', 'JULIO 2026', mascot=False), [('mx_flag', 380, 900, 140), ('us_flag', 1540, 900, 140)])),
-("que son una fracción", RM('trabajador_mexico_salario', 'Trabajador mexicano en su jornada (obra, mercado, transporte) o manos con pocos billetes en pesos.', 'trabajador mexicano salario; pesos mexicanos billetes mano', P + ' · ' + PROP, text='UNA FRACCIÓN', icon='bills', st='SUELDOS')),
-("No estamos diciendo que aquí", lambda a, b: closeup(a, b, 'street_plain', 'focus', look=.3, hud=H(co='LA LECCIÓN'))),
-("El karma no llega con una quiebra", lambda a, b: title_card(a, b, 'EL KARMA NO LLEGA\nCON UNA QUIEBRA', 'street_plain')),
-("Llega el día en que la gente decide", RM('cliente_se_va_menu', 'Persona mirando un menú de comida rápida y dándose la vuelta para irse.', 'customer walks away from menu', PROP + ' · ' + P, text='YA NO VALE LO QUE CUESTA', icon='broken_heart')),
-("Y esa decisión no la toman", lambda a, b: deco(scene(a, b, 'counter', [C(900, 'focus', s=1.4)], hud=H(lo=('FRENTE A LA CAJA', 'CUANDO VES EL TOTAL'))), ['register'], [('LA TOMAS TÚ', 1550, 260)])),
-# ===================== CIERRE 17:30–18:42 =====================
-("Entonces, a McDonald's", lambda a, b: mascot_scene(a, b, '¿SU KARMA?', 'ENTONCES...', 'smug')),
-("Si hablamos de dinero", lambda a, b: deco(scene(a, b, 'office', [EX(900, 'smile', s=1.4)], hud=H(co='NO EXACTAMENTE')), ['bag', 'coin'], [('DINERO', 400, 300)])),
-("sigue siendo una", RM('letrero_arcos_dorados', "Letrero alto de McDonald's junto a una carretera, cielo azul.", "McDonald's sign highway sky", P + ' · ' + PROP, text='DE LAS MÁS VALIOSAS', icon='crown')),
-("Su modelo está diseñado", lambda a, b: (lambda sh: (sh.layers.append(mg.Route([(420, 620), (960, 420), (1500, 620)], t_in=.4, dur=.9)), sh)[1])(deco(scene(a, b, 'street_plain', [], hud=H(co='PASE LO QUE PASE')), [('store', 420, 640, 240), ('building', 1500, 600, 260)], [('COBRA PRIMERO', 960, 860)]))),
-("Pero el karma no siempre llega", lambda a, b: deco(paper(a, b, 'NO SIEMPRE ES BANCARROTA', 'LENTO. SILENCIOSO.', []), ['clock'])),
-("Llega cuando la marca que te alimentó", RM('nino_comiendo_papas', 'Niño comiendo papas fritas (sin marca visible), toma cálida.', 'kid eating french fries', text='PENSARLO DOS VECES', icon='fries')),
-("Llega cuando quedas en último lugar", lambda a, b: deco(film(a, b, 'ÚLTIMO', 'EN SATISFACCIÓN', 'REC', '2025'), [('medal_last', 1650, 300, 180)])),
-("Llega cuando tu propio director", lambda a, b: closeup(a, b, 'stage', 'neutral', shirt=EJEC, hud=H(co='NO ESPERA MÁS CLIENTES'))),
-("Y tus acciones caen", lambda a, b: linechart(a, b, 'EL MISMO DÍA DE SU GRAN PLAN', [.72, .7, .74, .3], ['', '', '', '23 SEP'], '', col=CORAL, marks=((3, 'CAEN'),))),
-("Y llega cuando 4.000", lambda a, b: usmap(a, b, dots=140, dots_col='#ffcb2e', hud=H(c=('4,000', 'FRANQUICIATARIOS BAJAN PRECIOS'), co='POR SU CUENTA'))),
-("porque ya no pueden esperarte", RM('dueno_local_vacio', 'Dueño de un restaurante pequeño solo en su local vacío, pensativo (de espaldas o perfil).', 'restaurant owner alone empty restaurant', text='YA NO PUEDEN ESPERAR', icon='clock')),
-("McDonald's nació con tres promesas", lambda a, b: deco(paper(a, b, 'NACIÓ CON', 'TRES PROMESAS', []), [('burger', 420, 600, 210), ('clock', 960, 600, 210), ('coin', 1500, 600, 210)], [('SABES QUÉ VAS A COMER', 420, 830), ('TE LO DAN RÁPIDO', 960, 830), ('LO PUEDES PAGAR', 1500, 830)])),
-("Hoy sigue siendo rápido", lambda a, b: deco(paper(a, b, 'HOY', 'SIGUE SIENDO...', [(STAMP('✓', 560, 650, 150, '#27D36A'), .4, 'stamp'), (STAMP('✓', 1360, 650, 150, '#27D36A'), .9, 'stamp')]), [], [('RÁPIDO', 560, 860, '#27D36A'), ('IGUAL EN TODOS LADOS', 1360, 860, '#27D36A')])),
-("Lo que cambió fue la última", lambda a, b: deco(title_card(a, b, 'LO QUE CAMBIÓ\nFUE LA ÚLTIMA', 'street_plain', flash=True), [('coin', 230, 250, 190), ('broken_heart', 1690, 840, 190)])),
-("en el próximo vídeo", RM('pizza_familia_mesa', 'Familia compartiendo una pizza en la mesa (sin marca), ambiente cálido.', 'family sharing pizza dinner table', text='PRÓXIMO VIDEO', st='LA PIZZERÍA')),
-("La del techo rojo", lambda a, b: deco(paper(a, b, 'LA DEL TECHO ROJO', 'SU DUEÑO LA ACABA DE VENDER', []), [('house', 960, 600, 300)])),
-("Suscríbete para no perdértelo", RM('pizza_close_queso', 'Rebanada de pizza con queso estirándose, cámara lenta (genérica).', 'pizza cheese pull slow motion', text='NO TE LO PIERDAS', sub=.4)),
-("Los hermanos McDonald's vendían", lambda a, b: deco(film(a, b, '15¢', 'PARA QUE NADIE LO PENSARA DOS VECES', 'PLAY', '1948'), [('burger', 1650, 300, 180)])),
-("70 años después", lambda a, b: title_card(a, b, '70 AÑOS DESPUÉS,\nTODOS LO ESTÁN PENSANDO', 'street')),
+# ===================== GANCHO 0:00–1:13 · apertura: cifra/fecha gigante + sello (McD abrió con escena, KFC con mapa) =====================
+(0.0, ST(lambda a, b: datacard(a, b, 'PRIMERO DE SEPTIEMBRE', '2026', 'EL DÍA QUE PIZZA HUT CAMBIÓ DE DUEÑO', '', flash=True), 'VENDIDA', 1430, 820, 1.1, 92)),
+("Ese día, Pizza Hut dejó de pertenecer", lambda a, b: deco(scene(a, b, 'roof', [G(420, 'neutral', s=1.05, col='#3a2a30'), EX(1480, 'sly', True, s=1.3)], hud=H(lo=('PIZZA HUT', 'DEJÓ DE PERTENECER A SU DUEÑA'))), ['pizza', 'key'])),
+("la tuvo durante casi 30 años", RM('fachada_techo_rojo_clasica', 'Restaurante Pizza Hut clásico de techo rojo, fachada exterior de día (toma estable o acercamiento lento).', 'Pizza Hut red roof restaurant exterior', P + ' · ' + PROP, text='CASI 30 AÑOS', icon='roof')),
+("Jan Brands, la misma dueña", lambda a, b: deco(paper(a, b, 'YAM BRANDS', 'LA MISMA DUEÑA DE KFC Y TACO BELL', [], flash=True), [('roof', 420, 620, 230), ('nuggets', 960, 620, 230), ('taco', 1500, 620, 230)], [('PIZZA HUT', 420, 850), ('KFC', 960, 850), ('TACO BELL', 1500, 850)])),
+("la vendió completa", lambda a, b: mascot_scene(a, b, 'LA VENDIÓ', 'COMPLETA', 'shock')),
+("Y uno de sus nuevos dueños", RM('firma_inversion_oficinas', 'Edificio de oficinas de vidrio de una firma de inversión o sala de juntas moderna (sin logos).', 'private equity office building glass; boardroom modern', text='SUS NUEVOS DUEÑOS', icon='building')),
+("de una cadena de gimnasios", lambda a, b: deco(paper(a, b, 'TAMBIÉN ES DUEÑA DE...', '', [(STAMP('✓', 560, 720, 120, '#27D36A'), .3, 'stamp'), (STAMP('✓', 1360, 720, 120, '#27D36A'), .8, 'stamp')]), [('dumbbell', 560, 560, 250), ('coffin', 1360, 560, 250)], [('GIMNASIOS', 560, 880), ('ATAÚDES', 1360, 880, '#FF3448')])),
+("y de un fabricante de ataúdes", lambda a, b: ECHO(lambda a_, b_: closeup(a_, b_, 'stage', 'focus', look=.4), 'ATAÚDES', .25)(a, b)),
+("La pizzería más famosa del mundo", RM('pizza_queso_estirandose', 'Rebanada de pizza de pepperoni levantándose con queso estirado, cámara lenta (genérica).', 'pizza cheese pull slow motion pepperoni', text='LA MÁS FAMOSA DEL MUNDO', icon='pizza')),
+("ya ni siquiera es de quienes la hicieron grande", ST(lambda a, b: scene(a, b, 'roof', [BRO(640, 'neutral', s=1.2), BRO(860, 'neutral', s=1.2), EX(1380, 'sly', True, s=1.35)], hud=H(co='YA NI SIQUIERA ES SUYA')), 'SE VENDE', 1450, 420, .7, 88)),
+("y no fue de un día para otro", lambda a, b: deco(scene(a, b, 'office', [EX(900, 'neutral', s=1.4)], hud=H(co='NO FUE DE UN DÍA PARA OTRO')), ['calendar', 'chart_down'])),
+("Pizza Hut llevaba diez trimestres", lambda a, b: linechart(a, b, 'PIZZA HUT · VENTAS EN EE. UU.', [.86, .8, .82, .74, .7, .66, .6, .55, .47, .4, .32], ['', '', '', '', '', '', '', '', '', '', ''], '', col=CORAL, marks=((10, '10 TRIMESTRES SEGUIDOS VENDIENDO MENOS'),))),
+("Cerró cientos de restaurantes", RM('restaurante_cerrado_letrero', 'Restaurante cerrado: ventanas tapadas o letrero de "closed" en la puerta (sin logos legibles).', 'closed restaurant sign door; boarded up restaurant', text='CERRÓ CIENTOS', icon='store_small')),
+("Perdió su corona contra un rival", ST(lambda a, b: deco(paper(a, b, 'PERDIÓ SU CORONA', 'ANTE UN RIVAL CON ~2,000 LOCALES MENOS', []), [('crown', 960, 600, 300)]), '✗', 1240, 560, 1.0, 120)),
+("y uno de sus operadores más grandes", lambda a, b: deco(film(a, b, 'BANCARROTA', 'UNO DE SUS OPERADORES MÁS GRANDES', 'REC', ''), [('gavel', 1650, 300, 180)])),
+("Hoy te voy a contar cómo la marca del techo rojo", RM('techo_rojo_atardecer', 'Restaurante de techo rojo inclinado al atardecer o de noche con luces encendidas.', 'Pizza Hut red roof sunset night', P + ' · ' + PROP, text='LA REINA DE LA PIZZA', icon='crown')),
+("a ser la marca que su propio dueño ya no quiso", lambda a, b: deco(scene(a, b, 'office', [EX(820, 'sly', s=1.4)], [(bub(900, 320, 'YA NO LA QUIERO', 44), .4)]), ['roof', 'broken_heart'])),
+("Te voy a contar por qué ese techo", lambda a, b: deco(scene(a, b, 'roof', [], hud=H(co='SU GRAN ORGULLO')), [('roof', 330, 300, 200)], [('ESE TECHO', 1580, 280)])),
+("terminó siendo su peor carga", lambda a, b: deco(scene(a, b, 'roof_closed', [G(600, 'angry', s=1.15)], hud=H(co='SU PEOR CARGA')), ['warning', 'bills'])),
+("Y al final, te voy a mostrar algo", lambda a, b: mascot_scene(a, b, 'AL FINAL', 'ALGO QUE CASI NADIE SABE', 'sly')),
+("que mientras Pizza Hut se encoge", lambda a, b: stage_cards(a, b, ('EE. UU.', 'SE ENCOGE', 'CIERRA RESTAURANTES', 'r'), ('MÉXICO', 'CRECE', 'JUSTO LO CONTRARIO', 'g'), 'DOS HISTORIAS', 'LA MISMA MARCA', mascot=False)),
+("en México está haciendo justo lo contrario", RM('ciudad_mexico_calle_noche', 'Avenida de una ciudad mexicana de noche con comercios y gente (sin logos dominantes).', 'Mexico city street night shops people', P + ' · ' + PROP, text='EN MÉXICO', icon='mx_flag')),
+("Pero primero, una pregunta", lambda a, b: deco(closeup(a, b, 'dining', 'focus', look=.5, hud=H(co='UNA PREGUNTA')), ['question'])),
+("Cómo pierde el primer lugar", lambda a, b: deco(title_card(a, b, '¿CÓMO PIERDE EL\nPRIMER LUGAR?', 'roof', flash=True), [('trophy', 230, 250, 190), ('question', 1690, 840, 190)])),
+("restaurantes que nadie", RM('carretera_restaurantes_aereo', 'Toma aérea de una avenida de EE. UU. con muchos restaurantes de comida rápida y estacionamientos.', 'aerial fast food restaurants strip USA', text='MÁS RESTAURANTES QUE NADIE', icon='store')),
+("Para responderla", lambda a, b: deco(scene(a, b, 'dining', [C(720, 'smile', s=1.2), G(1180, 'smile', True, s=1.05, col='#6a4048')], hud=H(co='¿QUÉ VENDÍA REALMENTE?')), ['magnifier'])),
+("Y no, no era pizza", ST(lambda a, b: deco(paper(a, b, 'Y NO...', 'NO ERA PIZZA', []), [('pizza', 960, 620, 300)]), '✗', 1080, 600, .5, 170)),
+# ===================== 1958 · WICHITA (capítulo en papel) =====================
+("Wichita, Kansas", lambda a, b: usmap(a, b, pins=[('wichita', 'WICHITA, KANSAS', '#ffcb2e')], hud=H(co='1958'), flash=True)),
+("Dos hermanos, Dan y Frank", lambda a, b: deco(scene(a, b, 'street_plain', [BRO(760, 'smile', s=1.35), BRO(1080, 'smile', True, s=1.35)], hud=H(lo=('DAN Y FRANK CARNEY', 'DOS HERMANOS'))), ['pizza', 'book'])),
+("estudiantes universitarios sin ninguna", RM('universidad_anos_50_archivo', 'Estudiantes universitarios de los años 50 en un campus (foto de archivo de dominio público).', '1950s college students campus photo public domain', ARCH, ext='jpg', text='ESTUDIANTES', icon='book', st='CERO EXPERIENCIA')),
+("deciden abrir una pizzería", lambda a, b: deco(paper(a, b, 'DECIDEN ABRIR', 'UNA PIZZERÍA', []), [('store_small', 640, 610, 260), ('pizza', 1280, 610, 260)])),
+("Frank tiene 19 años", lambda a, b: stage_cards(a, b, ('FRANK', '19', 'AÑOS', 'g'), ('DAN', '26', 'AÑOS', 'g'), 'LOS HERMANOS', '', mascot=False)),
+("Su madre les presta 600 dólares", lambda a, b: deco(datacard(a, b, 'SU MADRE LES PRESTA', '$600', 'DÓLARES', 'WICHITA · 1958', bigcol=VERDE), ['bills', 'family'])),
+("Con eso compran equipo usado", RM('horno_pizza_antiguo', 'Horno de pizza antiguo o equipo de cocina viejo de metal (archivo o genérico).', 'old pizza oven vintage kitchen equipment', text='EQUIPO USADO', icon='gear')),
+("un pequeño local de ladrillo", RM('local_ladrillo_esquina', 'Pequeño local de ladrillo en una esquina de una ciudad de EE. UU. (estilo antiguo).', 'small brick building corner old town USA', text='UN LOCAL DE LADRILLO', icon='store_small', lo=('WICHITA, KANSAS', 'UN CRUCE MUY TRANSITADO'))),
+("El nombre salió casi por accidente", lambda a, b: mascot_scene(a, b, 'POR ACCIDENTE', 'ASÍ NACIÓ EL NOMBRE', 'shock')),
+("El letrero sólo tenía espacio", lambda a, b: paper(a, b, 'EL LETRERO', 'SOLO 8 LETRAS', LETTERS() + [(STAMP('✓', 1640, 820, 110, '#27D36A'), 2.2, 'stamp')], flash=True)),
+("El negocio funcionó tan rápido", RM('pizza_saliendo_horno', 'Pizza saliendo del horno con pala, close (genérica).', 'pizza coming out of oven peel close up', text='FUNCIONÓ', icon='chart_up')),
+("ya tenían varios locales", lambda a, b: usmap(a, b, pins=[('wichita', 'VARIOS LOCALES', '#ffcb2e')], dots=14, dots_col='#ffcb2e', hud=H(co='EN MENOS DE UN AÑO'))),
+("la decisión que lo cambiaría todo", lambda a, b: deco(title_card(a, b, 'LA DECISIÓN QUE\nLO CAMBIÓ TODO', 'street_plain', flash=True), [('key', 230, 250, 190), ('store', 1690, 840, 190)])),
+("Vender franquicias", lambda a, b: deco(paper(a, b, 'VENDER', 'FRANQUICIAS', []), [('key', 520, 610, 250), ('store', 1000, 610, 250), ('store', 1440, 610, 220)])),
+("Otros emprendedores podían abrir", lambda a, b: deco(scene(a, b, 'street_plain', [G(520, 'smile', s=1.2), C(900, 'smile', s=1.3), G(1300, 'smile', True, s=1.2)], [(bub(980, 320, 'RECETA · NOMBRE · SISTEMA', 38), .5)], hud=H(lo=('OTROS EMPRENDEDORES', 'SU PROPIO PIZZA HUT'))), ['pizza'])),
+("poniendo su propio dinero", RM('manos_dinero_contrato', 'Manos firmando un contrato y entregando dinero sobre una mesa (sin caras).', 'signing contract money hands table', text='SU PROPIO DINERO', icon='bills')),
+("Y para que la reconocieran desde la carretera", RM('carretera_pov_auto', 'Carretera de EE. UU. vista desde un auto en movimiento (POV), de día.', 'driving highway POV USA', text='DESDE LA CARRETERA', icon='car')),
+("la marca adoptó un edificio inconfundible", lambda a, b: deco(scene(a, b, 'roof', [WK(200, 700, s=1.2, t1=b - a)], hud=H(co='INCONFUNDIBLE')), ['roof'])),
+("un techo rojo inclinado", RM('techo_rojo_close', 'Close del techo rojo inclinado de un Pizza Hut clásico (paneo de lado a lado).', 'Pizza Hut red roof close up', P + ' · ' + PROP, text='UN TECHO ROJO', icon='roof')),
+("No necesitabas leer el letrero", lambda a, b: deco(scene(a, b, 'roof', [C(520, 'smile', s=1.3)], [(bub(600, 330, '¡AHÍ ESTÁ!', 50), .5)], hud=H(co='VEÍAS EL TECHO Y SABÍAS')), ['car'])),
+("Con los años, ese techo se convirtió en el logo", RM('logo_techo_rojo_kit', 'Logo del techo rojo de Pizza Hut en caja, letrero o vaso (foto del kit de prensa).', 'Pizza Hut logo red roof press kit', KIT, ext='jpg', text='EL LOGO', icon='pizza_box')),
+("Y hay un recuerdo que millones", lambda a, b: deco(scene(a, b, 'dining', [G(600, 'smile', s=.95, col='#6a4048'), G(820, 'smile', s=.9, col='#5a3a40'), C(1200, 'smile', True, s=1.25)], hud=H(co='UN RECUERDO')), ['family', 'star'])),
+("programa escolar llamado Bookit", lambda a, b: deco(paper(a, b, 'UN PROGRAMA ESCOLAR', 'BOOK IT!', [], flash=True), [('book', 620, 620, 260), ('certificate', 1300, 620, 260)])),
+("Si un niño cumplía su meta de lectura", RM('nino_leyendo_libro', 'Niño leyendo un libro con atención (genérico, de lado).', 'kid reading book', text='META DE LECTURA', icon='book')),
+("ganaba una pizza personal gratis", lambda a, b: deco(datacard(a, b, 'SU PREMIO', 'GRATIS', 'UNA PIZZA PERSONAL', 'BOOK IT · DESDE MEDIADOS DE LOS 80', bigcol=VERDE), ['slice', 'certificate'])),
+("Generaciones enteras de niños", RM('ninos_comiendo_pizza_mesa', 'Niños comiendo pizza en una mesa, alegres (genérico).', 'kids eating pizza table happy', text='GENERACIONES ENTERAS', icon='certificate')),
+("La marca no sólo estaba en la calle", lambda a, b: paper(a, b, 'NO SOLO ESTABA...', '', [(STAMP('✓', 560, 640, 150, '#27D36A'), .4, 'stamp'), (STAMP('✓', 1360, 640, 150, '#27D36A'), 1.2, 'stamp'),
+    (f'<text x="560" y="880" text-anchor="middle" font-family="YLT Display" font-size="76" fill="#141414">EN LA CALLE</text>', .5, 'pop'), (f'<text x="1360" y="880" text-anchor="middle" font-family="YLT Display" font-size="76" fill="#C4142A">EN LA INFANCIA</text>', 1.3, 'pop')])),
+("Debajo de ese techo, Pizza Hut no vendía", lambda a, b: strike_list(a, b, '¿QUÉ VENDÍA?', ['SOLO PIZZA'], 'UN LUGAR', 'DEBAJO DE ESE TECHO')),
+("un comedor familiar con mesas", lambda a, b: deco(scene(a, b, 'dining', [C(700, 'smile', s=1.2), G(1220, 'smile', True, s=1.15, col='#5a3a40')], hud=H(lo=('UN COMEDOR FAMILIAR', 'MESAS · JARRAS · VASOS ROJOS'))), ['soda'])),
+("manteles acuadros", RM('mantel_cuadros_vasos_rojos', 'Mesa con mantel a cuadros rojos, jarra de refresco y vasos de plástico rojo (estilo pizzería clásica).', 'red checkered tablecloth red plastic cups pitcher pizza', text='MANTELES A CUADROS', icon='soda')),
+("El lugar de los cumpleaños", RM('cumpleanos_infantil_pizza', 'Fiesta de cumpleaños infantil con pizza y pastel en un restaurante (genérico).', 'kids birthday party pizza restaurant', text='EL LUGAR DE LOS CUMPLEAÑOS', icon='family')),
+("El lugar al que ibas a sentarte", lambda a, b: closeup(a, b, 'dining', 'smug', hud=H(co='SENTARTE Y QUEDARTE'))),
+("Esa experiencia era su gran ventaja", lambda a, b: deco(stage_cards(a, b, ('SU GRAN VENTAJA', 'LA EXPERIENCIA', 'EL COMEDOR', 'g'), ('PERO...', 'UN COSTO', 'MUY ALTO', 'r'), 'EL COMEDOR FAMILIAR', '', mascot=False), [])),
+("Edificios amplios, terrenos más grandes", lambda a, b: deco(paper(a, b, 'EL COSTO', '', []), [('building', 330, 580, 210), ('house', 760, 580, 210), ('people', 1180, 580, 210), ('bills', 1600, 580, 210)], [('EDIFICIOS AMPLIOS', 330, 820), ('TERRENOS GRANDES', 760, 820), ('MÁS EMPLEADOS', 1180, 820), ('MÁS GASTOS FIJOS', 1600, 820, '#FF3448')])),
+("Mientras la gente quisiera salir a cenar", RM('familia_cenando_pizzeria', 'Familia cenando pizza en un restaurante, ambiente cálido.', 'family dinner pizza restaurant warm', text='VALÍA LA PENA', icon='pizza')),
+# ===================== PEPSICO 1977–1997 (capítulo en película) =====================
+("En 1977 llegó un comprador gigante", lambda a, b: deco(film(a, b, '1977', 'LLEGÓ UN COMPRADOR GIGANTE', 'PLAY', 'PEPSICO', flash=True), [('bag', 1650, 300, 180)])),
+("Pepsico compró Pizza Hut", lambda a, b: deco(datacard(a, b, 'PEPSICO COMPRÓ PIZZA HUT', '$300 M', 'ALREDEDOR DE · DÓLARES', '1977'), ['bag', 'roof'])),
+("Para Pepsico tenía sentido", lambda a, b: deco(scene(a, b, 'office', [EX(820, 'sly', s=1.4)], [(bub(900, 320, '¡MÁS REFRESCOS!', 46), .4)]), ['soda', 'chart_up'])),
+("Miles de mesas donde", RM('refresco_vaso_hielo', 'Refresco sirviéndose en un vaso con hielo, close (sin marca).', 'soda pouring glass ice close up', text='SUS REFRESCOS', icon='soda')),
+("después compró también Taco Bell y KFC", lambda a, b: deco(paper(a, b, 'DESPUÉS COMPRÓ TAMBIÉN', '', []), [('roof', 420, 600, 230), ('taco', 960, 600, 230), ('nuggets', 1500, 600, 230)], [('PIZZA HUT', 420, 840), ('TACO BELL', 960, 840), ('KFC', 1500, 840)])),
+("En 1997, Pepsico decidió salirse", lambda a, b: film(a, b, '1997', 'PEPSICO SE SALE DE LOS RESTAURANTES', 'REC', 'SEPARA A LAS 3')),
+("la que hoy conocemos como Jam Brands", lambda a, b: deco(scene(a, b, 'office', [EX(960, 'smile', s=1.45)], hud=H(lo=('YAM BRANDS', 'UNA EMPRESA INDEPENDIENTE'))), [('roof', 300, 300, 180), ('taco', 1640, 300, 180), ('nuggets', 1680, 760, 180)])),
+("Para entonces, la mayoría de los Pizza Hut", RM('dueno_pizzeria_local', 'Dueño de un restaurante de pizza en su local, revisando la cocina (sin logos, de espaldas o perfil).', 'pizza restaurant owner inside shop', text='FRANQUICIATARIOS', icon='store')),
+("que pagan por usar la marca", lambda a, b: deco(paper(a, b, 'PAGAN POR LA MARCA...', 'PERO PONEN SU DINERO EN', []), [('store', 420, 620, 220), ('pizza', 960, 620, 220), ('people', 1500, 620, 220)], [('EL LOCAL', 420, 850), ('LOS HORNOS', 960, 850), ('LOS EMPLEADOS', 1500, 850)])),
+("Ese modelo permite crecer muy rápido", lambda a, b: usmap(a, b, dots=180, dots_col='#ffcb2e', hud=H(co='CRECER MUY RÁPIDO'))),
+("pero tiene una trampa", lambda a, b: deco(mascot_scene(a, b, 'UNA TRAMPA', 'EL MODELO DE FRANQUICIAS', 'sly'), ['warning'])),
+("Cuando el mercado cambia", lambda a, b: deco(scene(a, b, 'office', [EX(600, 'angry', s=1.35), G(1150, 'neutral', True, s=1.15), G(1400, 'neutral', True, s=1.15), G(1640, 'neutral', True, s=1.1)], [(bub(680, 320, '¡CAMBIEN TODO!', 44), .4)], hud=H(lo=('NO PUEDE ORDENARLO', 'TIENE QUE CONVENCER')))))
+,
+("Tiene que convencer a miles de dueños", RM('reunion_empresarios', 'Reunión de empresarios en una sala, de espaldas o fuera de foco (sin logos).', 'business meeting room people discussing', text='CONVENCER A MILES', icon='handshake')),
+("Y el mercado estaba a punto de cambiar", lambda a, b: deco(title_card(a, b, 'EL MERCADO ESTABA\nA PUNTO DE CAMBIAR', 'street_plain', flash=True), [('chart_down', 230, 250, 190), ('scooter', 1690, 840, 190)])),
+("porque había otra cadena", lambda a, b: deco(scene(a, b, 'delivery', [G(1000, 'sly', s=1.25)], hud=H(co='NO QUERÍA QUE ENTRARAS')), ['scooter'])),
+("Quería llegar a tu casa", RM('repartidor_moto_noche', 'Repartidor de pizza en moto de noche en la ciudad (sin logos).', 'pizza delivery scooter night city', text='LLEGAR A TU CASA', icon='scooter')),
+# ===================== EL RIVAL (capítulo en película) =====================
+("Dóminos nació alrededor del reparto", lambda a, b: deco(film(a, b, 'EL RIVAL', 'NACIÓ PARA EL REPARTO', 'REC', 'DÓMINOS', flash=True), [('scooter', 1650, 300, 180)])),
+("Locales pequeños, pensados para cocinar", lambda a, b: deco(scene(a, b, 'delivery', [WK(1200, 400, s=1.2, t1=b - a)], hud=H(lo=('LOCALES PEQUEÑOS', 'COCINAR RÁPIDO · DESPACHAR'))), ['clock', 'pizza_box'])),
+("eso parecía una desventaja", lambda a, b: stage_cards(a, b, ('PIZZA HUT', 'COMEDOR', 'AMBIENTE FAMILIAR', 'g'), ('DÓMINOS', 'REPARTO', '¿UNA DESVENTAJA?', 'r'), 'DURANTE AÑOS', '', mascot=False)),
+("Y Dóminos tampoco fue", lambda a, b: mascot_scene(a, b, 'TAMPOCO', 'FUE SIEMPRE ADMIRADA', 'sly')),
+("A finales de los 2000", lambda a, b: linechart(a, b, 'DÓMINOS · FINALES DE LOS 2000', [.78, .7, .62, .5, .36], ['', '', '', '', ''], '', col=CORAL, marks=((4, 'SUS VENTAS CAÍAN'),))),
+("en sus propios estudios de mercado", RM('estudio_mercado_grupo', 'Grupo de personas probando comida en una mesa de estudio de mercado (de espaldas o sin caras claras).', 'focus group tasting food table', text='COSAS MUY DURAS', icon='magnifier')),
+("Uno llegó a comparar su masa", lambda a, b: deco(paper(a, b, 'SU MASA', '= CARTÓN', [(STAMP('✗', 1500, 820, 100), 1.0, 'stamp')]), [('slice', 640, 610, 260), ('cardboard', 1280, 610, 260)])),
+("En diciembre de 2009, Dóminos hizo algo", lambda a, b: film(a, b, '2009', 'ALGO QUE CASI NINGUNA MARCA SE ATREVE', 'REC', 'DICIEMBRE', flash=True)),
+("Lanzó una campaña nacional", RM('camara_grabando_set', 'Cámara de video profesional grabando en un set (sin logos ni personas reconocibles).', 'professional video camera filming set', text='FRENTE A LA CÁMARA', icon='tv')),
+("Y anunció que había cambiado por completo", lambda a, b: paper(a, b, 'CAMBIÓ SU RECETA', 'POR COMPLETO', [(STAMP('✓', 420, 640, 130, '#27D36A'), .5, 'stamp'), (STAMP('✓', 960, 640, 130, '#27D36A'), 1.0, 'stamp'), (STAMP('✓', 1500, 640, 130, '#27D36A'), 1.5, 'stamp'),
+    ('<text x="420" y="860" text-anchor="middle" font-family="YLT Display" font-size="80" fill="#141414">LA MASA</text>', .55, 'pop'), ('<text x="960" y="860" text-anchor="middle" font-family="YLT Display" font-size="80" fill="#141414">LA SALSA</text>', 1.05, 'pop'), ('<text x="1500" y="860" text-anchor="middle" font-family="YLT Display" font-size="80" fill="#141414">EL QUESO</text>', 1.55, 'pop')])),
+("Funcionó", lambda a, b: deco(datacard(a, b, 'PRIMEROS 3 MESES DE 2010', '+14.3 %', 'VENTAS COMPARABLES · EE. UU.', 'DÓMINOS', bigcol=VERDE, flash=True), ['chart_up', 'star'])),
+("Y luego aplicó esa misma mentalidad", RM('app_pedido_pizza_celular', 'Mano pidiendo pizza en una app del celular (pantalla genérica, sin marcas).', 'ordering pizza app phone hand', text='LA FORMA DE PEDIR', icon='phone')),
+("Su aplicación, su página", lambda a, b: deco(paper(a, b, 'PEDIR DESDE...', 'TODO', []), [('phone', 330, 600, 200), ('tv', 760, 600, 200), ('watch', 1180, 600, 200), ('car', 1600, 600, 200)], [('APP Y PÁGINA', 330, 830), ('TELEVISORES', 760, 830), ('RELOJES', 1180, 830), ('AUTOMÓVILES', 1600, 830)])),
+("Cada opción hacía más fácil", RM('boton_pedir_otra_vez', 'Dedo tocando el botón de "pedir otra vez" en una app de comida (pantalla genérica).', 'reorder button food app phone tap', text='MÁS FÁCIL VOLVER A PEDIR', icon='phone')),
+("Lanzó su programa de", RM('app_puntos_recompensas', 'Celular mostrando puntos o recompensas en una app genérica.', 'loyalty rewards app phone points', text='PROGRAMA DE LEALTAD', icon='star')),
+("Y convenció a sus franquiciatarios de remodelar", RM('remodelacion_local_pequeno', 'Remodelación de un local comercial pequeño (obreros, herramientas, sin logos).', 'small shop renovation construction', text='REMODELAR PARA EL REPARTO', icon='gear')),
+("Pizza Hut también tenía reparto", lambda a, b: paper(a, b, 'PIZZA HUT TAMBIÉN TENÍA', '', [(STAMP('✓', 420, 620, 120, '#27D36A'), .3, 'stamp'), (STAMP('✓', 960, 620, 120, '#27D36A'), .7, 'stamp'), (STAMP('✓', 1500, 620, 120, '#27D36A'), 1.1, 'stamp'),
+    ('<text x="420" y="840" text-anchor="middle" font-family="YLT Display" font-size="72" fill="#141414">REPARTO</text>', .35, 'pop'), ('<text x="960" y="840" text-anchor="middle" font-family="YLT Display" font-size="72" fill="#141414">APLICACIÓN</text>', .75, 'pop'), ('<text x="1500" y="840" text-anchor="middle" font-family="YLT Display" font-size="72" fill="#141414">PROMOCIONES</text>', 1.15, 'pop')])),
+("Pero cargaba con miles de comedores", lambda a, b: deco(scene(a, b, 'roof', [], hud=H(co='MILES DE COMEDORES')), ['empty_chair', 'roof'], [('PARA OTRA ÉPOCA', 1560, 860)])),
+("Edificios pensados para que", RM('comedor_restaurante_vacio', 'Comedor de restaurante vacío con mesas y sillas (luz tenue).', 'empty restaurant dining room tables', text='PARA SENTARSE', icon='empty_chair')),
+("en un mundo que cada vez más pedía", RM('sillon_pidiendo_celular', 'Persona en el sillón pidiendo comida desde el celular (sin caras claras).', 'person couch ordering food phone', text='DESDE EL SILLÓN', icon='phone')),
+("Piénsalo como dos negocios", lambda a, b: stage_cards(a, b, ('NEGOCIO 1', 'UN SALÓN', 'TERRENO · MESAS · MESEROS', 'r'), ('NEGOCIO 2', 'UN CUARTO', 'HORNOS Y UNA PUERTA', 'g'), 'MISMA PIZZA', 'DISTINTA RENTA', mascot=False)),
+("Uno paga por un terreno grande", lambda a, b: deco(scene(a, b, 'dining', [G(700, 'neutral', s=1.15, col='#1c1c22'), G(1250, 'neutral', True, s=1.15, col='#1c1c22')], hud=H(lo=('NEGOCIO 1', 'TERRENO · ESTACIONAMIENTO · MESEROS'))), ['house', 'bills'])),
+("El otro paga por un cuarto con", lambda a, b: deco(scene(a, b, 'delivery', [], hud=H(lo=('NEGOCIO 2', 'UN CUARTO CON HORNOS'))), ['scooter', 'pizza_box'])),
+("Cuando la gente come en el salón", ST(lambda a, b: scene(a, b, 'dining', [C(500, 'smile', s=1.15), G(800, 'smile', s=1.05), G(1200, 'smile', True, s=1.1), G(1500, 'smile', True, s=1.05)], hud=H(co='EL PRIMERO GANA')), '✓', 1650, 300, .5, 110, '#27D36A')),
+("Cuando la gente pide desde su casa", lambda a, b: deco(scene(a, b, 'dining', [], hud=H(co='PAGANDO POR UN SALÓN VACÍO')), ['empty_chair', 'bills'], [('SALÓN VACÍO', 960, 300, '#FF3448')])),
+("Y Dóminos fue todavía más lejos", lambda a, b: mascot_scene(a, b, 'MÁS LEJOS', 'DÓMINOS NO SE DETUVO', 'shock')),
+("Empezó a abrir tiendas muy cerca", lambda a, b: usmap(a, b, dots=260, dots_col='#ff3448', hud=H(co='TIENDAS MUY CERCA UNAS DE OTRAS'))),
+("La idea era simple", lambda a, b: (lambda sh: (sh.layers.append(mg.Route([(420, 620), (960, 520), (1500, 620)], t_in=.4, dur=.8)), sh)[1])(deco(paper(a, b, 'LA IDEA ERA SIMPLE', 'MÁS CERCA = MÁS RÁPIDO', []), [('store_small', 420, 640, 220), ('clock', 960, 520, 160), ('house', 1500, 640, 220)]))),
+("caliente llega tu pizza", RM('caja_pizza_vapor', 'Caja de pizza abriéndose con vapor saliendo (genérica).', 'pizza box opening steam hot', text='MÁS CALIENTE', icon='pizza_box')),
+("Y menos razones tienes", RM('pizza_entregada_puerta', 'Pizza entregada en la puerta de una casa (manos recibiendo la caja).', 'pizza delivered front door hands box', text='MENOS RAZONES PARA CAMBIAR', icon='house')),
+("Y luego llegó otro golpe", lambda a, b: deco(title_card(a, b, 'OTRO GOLPE', 'street_plain', flash=True), [('warning', 230, 250, 190), ('phone', 1690, 840, 190)])),
+("Las aplicaciones de entrega", RM('repartidor_app_mochila', 'Repartidor de app con mochila térmica en bicicleta o moto (sin logos visibles).', 'food delivery rider thermal backpack', text='APPS DE ENTREGA', icon='phone')),
+("cualquier pizzería de", lambda a, b: deco(scene(a, b, 'street', [WK(300, 1500, s=1.2, t1=b - a)], hud=H(lo=('CUALQUIER PIZZERÍA DE BARRIO', 'SIN UN SOLO REPARTIDOR PROPIO'))), ['store_small', 'scooter'])),
+("La ventaja de entregar a domicilio", lambda a, b: deco(paper(a, b, 'LA VENTAJA DE UNOS CUANTOS', 'SE VOLVIÓ DE TODOS', []), [('scooter', 600, 620, 240), ('people', 1320, 620, 240)])),
+("Y Pizza Hut quedó en medio", lambda a, b: stage_cards(a, b, ('EL COMEDOR', 'YA NO', 'LA COMODIDAD DE ANTES', 'r'), ('EL REPARTO', 'NO ERA', 'LA MÁS RÁPIDA', 'r'), 'QUEDÓ EN MEDIO', '', mascot=False)),
+("En febrero de 2018 llegó la respuesta", lambda a, b: film(a, b, '2018', 'LLEGÓ LA RESPUESTA', 'REC', 'FEBRERO', flash=True)),
+("Dóminos anunció que con ventas mundiales", lambda a, b: deco(datacard(a, b, 'DÓMINOS · VENTAS MUNDIALES 2017', '$12,200 M', 'ALREDEDOR DE · DÓLARES', ''), ['crown', 'pizza_box'])),
+("era la cadena de pizzas más grande", lambda a, b: deco(mascot_scene(a, b, 'LA MÁS GRANDE', 'DEL MUNDO · DÓMINOS', 'shock'), ['crown', 'trophy'])),
+("Pizza Hut había vendido unos", lambda a, b: bars(a, b, 'VENTAS MUNDIALES · 2017', [('DÓMINOS', 12.2, TURQ, '~$12,200 M'), ('PIZZA HUT', 12.03, CORAL, '~$12,030 M')], 'MILLONES DE DÓLARES')),
+("Y aquí está el detalle más brutal", lambda a, b: ECHO(lambda a_, b_: closeup(a_, b_, 'stage', 'angry', hud=H(co='EL DETALLE MÁS BRUTAL')), 'BRUTAL', .3)(a, b)),
+("Pizza Hut seguía teniendo más restaurantes", lambda a, b: bars(a, b, 'RESTAURANTES · FIN DE 2017', [('PIZZA HUT', 16.7, CORAL, '+16,700'), ('DÓMINOS', 14.8, TURQ, '~14,800')], '', flash=True)),
+("Pizza Hut perdió la corona teniendo", lambda a, b: deco(datacard(a, b, 'PERDIÓ LA CORONA CON', '~2,000', 'RESTAURANTES MÁS QUE SU RIVAL', ''), ['crown', 'broken_heart'])),
+("Si te gusta ver cómo caen los gigantes", RM('pizza_rebanada_camara_lenta', 'Rebanada de pizza cayendo o girando en cámara lenta (genérica).', 'pizza slice falling slow motion', text='¿TE GUSTA ESTO?', sub=.5)),
+("Ser el número uno no es solo orgullo", lambda a, b: deco(paper(a, b, 'SER EL NÚMERO UNO', 'ES PODER', []), [('trophy', 960, 470, 180), ('factory', 420, 690, 190), ('tv', 960, 740, 170), ('store', 1500, 690, 190)], [('PROVEEDORES', 420, 900), ('PUBLICIDAD', 960, 920), ('FRANQUICIATARIOS', 1500, 900)])),
+("Y Pizza Hut lo acababa de perder", lambda a, b: closeup(a, b, 'roof', 'angry', hud=H(co='LO ACABABA DE PERDER'))),
+("Pero lo que vino después fue peor", lambda a, b: deco(title_card(a, b, 'LO QUE VINO\nDESPUÉS FUE PEOR', 'roof_closed', flash=True), [('chart_down', 230, 250, 190), ('warning', 1690, 840, 190)])),
+("los primeros en sentirlo", lambda a, b: strike_list(a, b, '¿QUIÉN LO SIENTE PRIMERO?', ['LOS EJECUTIVOS'], 'LOS DUEÑOS DE LOS RESTAURANTES', 'CUANDO UNA MARCA PIERDE FUERZA')),
+("Y ahora te quiero preguntar", lambda a, b: mascot_scene(a, b, 'UNA PREGUNTA', 'PARA TI', 'smug')),
+("Cuando pides pizza", lambda a, b: W(lambda a_, b_: deco(paper(a_, b_, 'CUANDO PIDES PIZZA', '¿QUÉ ELIGES?', [], flash=True), [('roof', 330, 560, 200), ('pizza_box', 760, 560, 200), ('coin', 1180, 560, 200), ('store_small', 1600, 560, 200)], [('PIZZA HUT', 330, 780), ('DÓMINOS', 760, 780), ('LITTLE CAESARS', 1180, 780), ('LA DE TU COLONIA', 1600, 780)]), COM(2.2))(a, b)),
+("Escríbelo en los comentarios", RM('amigos_compartiendo_pizza', 'Amigos compartiendo pizza en casa (manos tomando rebanadas, sin caras claras).', 'friends sharing pizza home hands', text='¿CUÁL ELIGES TÚ?', icon='pizza', com=.3)),
+("repetida millones de veces", lambda a, b: deco(scene(a, b, 'street_plain', [G(320, 'neutral', s=1.0), C(620, 'smile', s=1.15), G(920, 'neutral', s=1.05), G(1240, 'smile', True, s=1.1), G(1560, 'neutral', True, s=1.0)], hud=H(co='MILLONES DE VECES')), ['people'])),
+# ===================== NPC · EL GIGANTE DENTRO DEL GIGANTE =====================
+("Durante décadas, uno de los", lambda a, b: deco(paper(a, b, 'DURANTE DÉCADAS', 'NPC INTERNATIONAL', [], flash=True), [('building', 960, 640, 280)])),
+("Empezó en 1962 con un solo", lambda a, b: deco(datacard(a, b, '1962', '1', 'UN SOLO RESTAURANTE FRANQUICIADO', 'NPC INTERNATIONAL'), ['store_small', 'calendar'])),
+("y con los años se convirtió en el franquiciatario", RM('oficinas_corporativas_medianas', 'Edificio de oficinas corporativo mediano en EE. UU. (toma desde abajo, sin logos).', 'corporate office building low angle USA', text='EL MÁS GRANDE', icon='building', st='FRANQUICIATARIO')),
+("Llegó a operar 1.227", lambda a, b: usmap(a, b, dots=150, dots_col='#ff3448', hud=H(c=('1,227', 'PIZZA HUT OPERADOS POR NPC')))),
+("alrededor de una quinta parte", lambda a, b: donut(a, b, 20, 'DE TODOS LOS DE EE. UU.', 'ALREDEDOR DE', icons=['roof'], big='1/5')),
+("Además, operaba cientos de restaurantes", RM('hamburguesa_restaurante_generico', 'Hamburguesa con papas en una charola de restaurante de comida rápida (genérica, sin logo).', 'burger fries tray fast food generic', text="Y CIENTOS DE WENDY'S", icon='burger')),
+("Un gigante dentro del gigante", lambda a, b: deco(title_card(a, b, 'UN GIGANTE DENTRO\nDEL GIGANTE', 'roof', flash=True), [('building', 230, 250, 190), ('roof', 1690, 840, 190)])),
+("El 1 de julio de 2020", ST(lambda a, b: deco(paper(a, b, '1 DE JULIO DE 2020', 'NPC SE DECLARA EN', []), [('gavel', 960, 560, 230)]), 'BANCARROTA', 960, 830, .9, 110)),
+("con alrededor de 903 millones", lambda a, b: deco(datacard(a, b, 'DEUDAS DE NPC', '$903 M', 'ALREDEDOR DE · DÓLARES', '2020'), ['bills', 'chart_down'])),
+("Ojo, la deuda era del operador", lambda a, b: stage_cards(a, b, ('EL OPERADOR', 'DEUDA', 'NPC', 'r'), ('LA MARCA', 'SIN DEUDA', 'PIZZA HUT', 'g'), 'OJO', '', mascot=False)),
+("Y las causas fueron varias", lambda a, b: deco(paper(a, b, 'LAS CAUSAS', '', []), [('bills', 330, 580, 200), ('people', 760, 580, 200), ('down_arrow', 1180, 580, 200), ('germ', 1600, 580, 200)], [('DEUDA ENORME', 330, 810), ('COSTOS LABORALES', 760, 810), ('MENOS CLIENTES', 1180, 810), ('LA PANDEMIA', 1600, 810)])),
+("Pero dentro de esa mezcla", RM('pizzeria_interior_pocos_clientes', 'Interior de un restaurante de pizza con muy pocos clientes (sin logos).', 'empty pizza restaurant interior few customers', text='BAJO DESEMPEÑO', icon='chart_down')),
+("En agosto de ese año", lambda a, b: deco(datacard(a, b, 'AGOSTO DE 2020 · HASTA', '300', 'RESTAURANTES A CERRAR', 'PIZZA HUT Y NPC'), ['roof', 'down_arrow'])),
+("la gran mayoría eran locales con comedor", lambda a, b: deco(scene(a, b, 'roof_closed', [], hud=H(lo=('LOCALES CON COMEDOR', 'LA GRAN MAYORÍA'))), ['empty_chair'])),
+("Y la prensa especializada reportó", RM('techo_rojo_abandonado', 'Edificio con el clásico techo rojo abandonado o convertido en otro negocio.', 'abandoned Pizza Hut building red roof', P + ' · ' + PROP, text='EL CLÁSICO TECHO ROJO', icon='roof')),
+("Lo que pasó después lo dice todo", lambda a, b: mascot_scene(a, b, 'LO DICE TODO', 'LO QUE PASÓ DESPUÉS', 'smug')),
+("Flynn Restaurant Group", lambda a, b: ticket(a, b, [('COMPRADOR: FLYNN', '2021'), ('PIZZA HUT', '937')], '~$522 M', 'PRECIO', 'LA COMPRA', stamp='937', icons=['roof'])),
+("Y su director general lo explicó", lambda a, b: deco(scene(a, b, 'office', [EX(820, 'sly', s=1.4)], [(bub(900, 300, 'EL SUEÑO DE CUALQUIER RESTAURANTERO', 34), .4)], hud=H(co='SIN RODEOS')), ['store'])),
+("Y la única forma de lograrlo", lambda a, b: ECHO(lambda a_, b_: closeup(a_, b_, 'stage', 'smug', shirt=EJEC, hud=H(co='LA ÚNICA FORMA')), 'BANCARROTA', .4)(a, b)),
+("y aquí aparece la contradicción", lambda a, b: deco(title_card(a, b, 'LA CONTRADICCIÓN\nMÁS REVELADORA', 'roof_night', flash=True), [('question', 230, 250, 190), ('roof', 1690, 840, 190)])),
+("Apenas un año antes, en 2019", lambda a, b: film(a, b, '2019', 'REGRESA EL LOGO DEL TECHO ROJO', 'PLAY', 'NOSTALGIA')),
+("apostando por la nostalgia", RM('caja_pizza_logo_retro', 'Caja de pizza con el logo retro del techo rojo (kit de prensa de Pizza Hut).', 'Pizza Hut retro logo box 2019', KIT, ext='jpg', text='NOSTALGIA', icon='pizza_box')),
+("El techo volvía a las cajas", lambda a, b: deco(paper(a, b, 'EL TECHO VOLVÍA', '', []), [('pizza_box', 420, 600, 230), ('tv', 960, 600, 230), ('people', 1500, 600, 230)], [('A LAS CAJAS', 420, 840), ('A LOS ANUNCIOS', 960, 840), ('A LOS UNIFORMES', 1500, 840)])),
+("Y al mismo tiempo, en la vida real", ST(lambda a, b: scene(a, b, 'roof_closed', [], hud=H(lo=('EN LA VIDA REAL', 'LOS TECHOS ROJOS CERRABAN POR CIENTOS'))), 'CERRADO', 1500, 330, .6, 90)),
+("Era como pintar de nuevo la fachada", RM('pintando_fachada_rodillo', 'Persona pintando la fachada de una casa con rodillo (de espaldas).', 'painting house facade roller', text='PINTAR LA FACHADA', icon='house')),
+("mientras por dentro se están vendiendo", RM('mudanza_muebles_saliendo', 'Muebles saliendo de una casa (mudanza), cajas y sillas en la banqueta.', 'moving furniture out of house', text='VENDIENDO LOS MUEBLES', icon='empty_chair')),
+("Por fuera, la nostalgia", lambda a, b: stage_cards(a, b, ('POR FUERA', 'NOSTALGIA', 'EL LOGO', 'g'), ('POR DENTRO', 'CIERRES', 'LOS EDIFICIOS', 'r'), 'LA CONTRADICCIÓN', '', mascot=False)),
+("Y no fue un caso aislado", lambda a, b: mascot_scene(a, b, 'NO FUE UN', 'CASO AISLADO', 'angry')),
+("En 2024, otro franquiciatario", lambda a, b: deco(datacard(a, b, '2024 · OTRO FRANQUICIATARIO', '~140', 'PIZZA HUT · EN BANCARROTA', 'EE. UU.'), ['gavel', 'roof'])),
+("En 2025, el operador de sus restaurantes en Reino Unido", lambda a, b: worldmap(a, b, hi=[('United Kingdom', '#7a1022')], pins=[('uk', 'REINO UNIDO', '#ffcb2e')], hud=H(co='2025'))),
+("y 68 locales cerraron", RM('calle_reino_unido_locales', 'Calle comercial de Reino Unido con locales cerrados o con letreros de "to let".', 'UK high street closed shops to let', text='68 LOCALES CERRARON', icon='uk_flag')),
+("Mientras tanto, en Estados Unidos", lambda a, b: deco(scene(a, b, 'roof_closed', [G(1300, 'angry', True, s=1.2)], hud=H(co='LAS VENTAS SEGUÍAN CAYENDO')), ['chart_down', 'us_flag'])),
+("las ventas comparables de Pizza Hut bajaron", lambda a, b: bars(a, b, 'PIZZA HUT · VENTAS COMPARABLES EE. UU.', [('2024', 3, CORAL, '−3 %'), ('2025', 5, CORAL, '−5 %')], '', flash=True)),
+("Y la cifra más incómoda", lambda a, b: closeup(a, b, 'office', 'focus', look=-.5, hud=H(co='LA CIFRA MÁS INCÓMODA'))),
+("Taco Bell, de la misma empresa", lambda a, b: bars(a, b, '2025 · VENTAS COMPARABLES EE. UU.', [('TACO BELL', 7, VERDE, '+7 %'), ('PIZZA HUT', 5, CORAL, '−5 %')], 'LA MISMA EMPRESA DUEÑA')),
+("Mismo dueño", lambda a, b: deco(paper(a, b, 'TODO IGUAL...', '', []), [('building', 420, 600, 220), ('up_arrow', 960, 600, 220), ('people', 1500, 600, 220)], [('MISMO DUEÑO', 420, 840), ('MISMA INFLACIÓN', 960, 840), ('MISMOS CLIENTES', 1500, 840)])),
+("Una marca crecía con fuerza", lambda a, b: stage_cards(a, b, ('TACO BELL', 'CRECÍA', 'CON FUERZA', 'g'), ('PIZZA HUT', 'PERDÍA', 'TERRENO', 'r'), '¿POR QUÉ?', '', mascot=False)),
+("Y qué tenía Taco Bell", lambda a, b: deco(title_card(a, b, '¿QUÉ TENÍA TACO BELL\nQUE PIZZA HUT NO?', 'street_plain', flash=True), [('taco', 230, 250, 190), ('roof', 1690, 840, 190)])),
+("Restaurantes pequeños con ventanilla", RM('autoservicio_ventanilla_noche', 'Ventanilla de autoservicio (drive-thru) de noche con un auto pidiendo (sin logos).', 'drive thru window night car', text='VENTANILLA DE AUTOSERVICIO', icon='car')),
+("Un menú lleno de productos baratos", RM('tacos_comida_rapida_baratos', 'Tacos o burritos de comida rápida en charola (genéricos).', 'fast food tacos burritos tray', text='PRODUCTOS BARATOS', icon='taco')),
+("Clientes jóvenes que llegan en la noche", RM('jovenes_auto_noche_comida', 'Jóvenes en un auto de noche comiendo comida rápida (sin caras claras).', 'young people car night fast food', text='EN LA NOCHE, SIN BAJARSE', icon='car')),
+("Es decir, todo lo contrario", ST(lambda a, b: scene(a, b, 'dining', [], hud=H(co='TODO LO CONTRARIO')), '✗', 1640, 320, .4, 120)),
+("Bajo el mismo techo corporativo", lambda a, b: stage_cards(a, b, ('LA VIDA DE HOY', 'GANABA', 'TACO BELL', 'g'), ('LA VIDA DE ANTES', 'PERDÍA', 'PIZZA HUT', 'r'), 'BAJO EL MISMO TECHO', '', mascot=False)),
+("Si esta historia te está gustando", RM('pizza_entrando_horno_pala', 'Pizza entrando a un horno con pala, llamas al fondo (genérica).', 'pizza into oven peel flames', text='ES GRATIS', icon='star', sub=.3)),
+("y lo que viene es el momento exacto", lambda a, b: mascot_scene(a, b, 'EL MOMENTO EXACTO', 'EN QUE SU PROPIO DUEÑO SE RINDIÓ', 'shock')),
+# ===================== LA VENTA (capítulo en título oscuro) =====================
+("En noviembre de 2025", lambda a, b: deco(film(a, b, '2025', 'REVISIÓN DE OPCIONES ESTRATÉGICAS', 'REC', 'NOVIEMBRE', flash=True), [('magnifier', 1650, 300, 180)])),
+("En el lenguaje de las grandes empresas", lambda a, b: strike_list(a, b, '"REVISIÓN DE OPCIONES"', ['REVISAR', 'MEJORAR'], 'ESTAMOS PENSANDO EN VENDER', 'EN EL LENGUAJE DE LAS EMPRESAS')),
+("Y la propia compañía dejó ver por qué", lambda a, b: deco(scene(a, b, 'office', [EX(820, 'neutral', s=1.4)], [(bub(900, 320, 'OTRO TIPO DE DUEÑO', 44), .4)]), ['key', 'roof'])),
+("En febrero de 2026 llegó otra señal", lambda a, b: usmap(a, b, dots=110, dots_col='#ff3448', hud=H(c=('~250', 'PIZZA HUT A CERRAR · 1.ª MITAD DE 2026'), co='FEBRERO 2026'))),
+("Y los documentos oficiales de franquicia", RM('documentos_hojas_close', 'Documentos impresos pasando página o pila de hojas, close (sin texto legible).', 'documents paperwork close up pages', text='DOCUMENTOS OFICIALES', icon='news')),
+("En 2025 Pizza Hut cerró 261", lambda a, b: stage_cards(a, b, ('CERRÓ', '261', 'RESTAURANTES', 'r'), ('ABRIÓ', '55', 'RESTAURANTES', 'g'), 'EE. UU. · 2025', '', mascot=False)),
+("Dos años antes había abierto", lambda a, b: bars(a, b, 'APERTURAS DE PIZZA HUT EN EE. UU.', [('2023', 155, TURQ, '155'), ('2024', 89, TURQ, '89'), ('2025', 55, CORAL, '55')], 'DOCUMENTOS DE FRANQUICIA')),
+("Cada año menos", lambda a, b: deco(paper(a, b, 'CADA AÑO', 'MENOS APERTURAS · MÁS CIERRES', []), [('down_arrow', 640, 620, 240), ('up_arrow', 1280, 620, 240)], [('APERTURAS', 640, 860), ('CIERRES', 1280, 860, '#FF3448')])),
+("Y en 2026, los cierres se aceleraron", lambda a, b: deco(title_card(a, b, '2026: LOS CIERRES\nSE ACELERAN', 'roof_closed', flash=True), [('chart_down', 230, 250, 190), ('roof', 1690, 840, 190)])),
+("Hasta el 6 de marzo", lambda a, b: stage_cards(a, b, ('HASTA EL 6 DE MARZO', '127', 'CERRADOS', 'r'), ('5 MESES DESPUÉS', '+148', 'CERRADOS', 'r'), '2026', '', mascot=False)),
+("10 trimestres seguidos de caída", lambda a, b: film(a, b, '10', 'TRIMESTRES SEGUIDOS DE CAÍDA', 'REC', '2 AÑOS Y MEDIO')),
+("cada vez que la empresa presentaba", RM('pantalla_graficas_rojo', 'Pantalla con gráficas financieras en rojo (genérica, sin logos).', 'financial charts red screen stock', text='MENOS QUE EL AÑO ANTERIOR', icon='chart_down')),
+("Y una pregunta flotaba", lambda a, b: closeup(a, b, 'office', 'focus', shirt=EJEC, neural=True, hud=H(co='¿QUIÉN COMPRA UNA MARCA ASÍ?'))),
+("El 16 de junio de", lambda a, b: deco(film(a, b, '16 JUN', 'YAM BRANDS VENDERÍA PIZZA HUT', 'REC', '2026', flash=True), [('roof', 1650, 300, 180)])),
+("Y la partió en dos", lambda a, b: worldmap(a, b, hi=[('China', '#7a1022'), ('United States of America', '#5a1a26')], pins=[('china', 'CHINA', '#ffcb2e'), ('usa', 'TODO LO DEMÁS', '#ff3448')], hud=H(co='LA PARTIÓ EN DOS'))),
+("Todo lo demás, incluido Estados Unidos", lambda a, b: deco(datacard(a, b, 'TODO LO DEMÁS → LONG RANGE CAPITAL', '$1,500 M', 'ALREDEDOR DE · DÓLARES', 'FIRMA DE INVERSIÓN PRIVADA'), ['us_flag', 'building'])),
+("total, unos 2.700", lambda a, b: ticket(a, b, [('CHINA', '$1,200 M'), ('TODO LO DEMÁS', '$1,500 M')], '$2,700 M', 'EN TOTAL', 'LA VENTA', stamp='VENDIDA', icons=['roof'])),
+("Y después de impuestos y comisiones", lambda a, b: deco(datacard(a, b, 'DESPUÉS DE IMPUESTOS Y COMISIONES', '$2,300 M', 'LO QUE YAM ESPERABA QUEDARSE', 'ALREDEDOR DE'), ['bag', 'coin'])),
+("Ojo, esa cifra no es una pérdida", lambda a, b: strike_list(a, b, 'ESA CIFRA...', ['UNA PÉRDIDA'], 'ES LO QUE PAGARON POR LA MARCA', 'OJO')),
+("La cadena de pizzas que durante años", lambda a, b: stage_cards(a, b, ('PIZZA HUT', 'UNA FRACCIÓN', 'LO QUE PAGARON', 'r'), ('DÓMINOS', 'MUCHO MÁS', 'LO QUE VALE EN LA BOLSA', 'g'), 'LA MÁS GRANDE DEL PLANETA', 'DURANTE AÑOS', mascot=False)),
+("en la bolsa", RM('bolsa_pantalla_cotizaciones', 'Pantalla de cotizaciones de bolsa en verde (genérica, sin logos).', 'stock market ticker screen green', text='EN LA BOLSA', icon='chart_up')),
+("según la agencia Reuters", lambda a, b: donut(a, b, 12, 'DE LOS INGRESOS DE YAM · 2025', 'PIZZA HUT ERA ALREDEDOR DEL', 'FUENTE: REUTERS', icons=['news'])),
+("Y una analista de la firma", lambda a, b: deco(paper(a, b, 'GLOBALDATA', '"EL ESLABÓN DÉBIL"', []), [('magnifier', 420, 640, 220), ('broken_heart', 1500, 640, 220)], [('DE LA EMPRESA', 960, 860, '#FF3448')])),
+("Y entonces pasó algo que casi nadie", lambda a, b: mascot_scene(a, b, 'CASI NADIE', 'LO NOTÓ', 'sly')),
+("En agosto, el director general de Pizza Hut", lambda a, b: deco(scene(a, b, 'office', [EX(900, 'neutral', s=1.45)], hud=H(lo=('AARON POWELL', 'DIRECTOR GENERAL DE PIZZA HUT'), co='AGOSTO')), ['roof'])),
+("los nuevos dueños le ofrecieron quedarse", lambda a, b: scene(a, b, 'office', [EX(600, 'smile', s=1.35, extra=tie('#ffcb2e')), EX(1300, 'neutral', True, s=1.35)], [(bub(680, 320, '¿TE QUEDAS?', 48), .4)], hud=H(co='LE OFRECIERON QUEDARSE'))),
+("Y él dijo que no", ST(lambda a, b: closeup(a, b, 'office', 'neutral', shirt=EJEC), 'NO', 1500, 420, .35, 130)),
+("Imagínalo", RM('oficina_ejecutiva_vacia', 'Oficina ejecutiva vacía con escritorio y silla, luz de ventana.', 'empty executive office desk chair', text='PREFIERES IRTE', icon='empty_chair')),
+("Él escribió que dejaba el negocio", lambda a, b: deco(paper(a, b, '"EN MEJOR ESTADO', 'DEL QUE LO ENCONTRÉ"', []), [('news', 960, 640, 260)])),
+("Pero la decisión habla sola", lambda a, b: deco(title_card(a, b, 'LA DECISIÓN\nHABLA SOLA', 'street_plain'), [('empty_chair', 230, 250, 190), ('key', 1690, 840, 190)])),
+("El 1 de septiembre se cerró la venta", ST(lambda a, b: film(a, b, '1 SEP', 'SE CERRÓ LA VENTA', 'REC', '2026', flash=True), 'VENDIDA', 1450, 820, .8, 86)),
+("con un director general interino", lambda a, b: deco(scene(a, b, 'office', [EX(900, 'neutral', s=1.45)], hud=H(lo=('EDUARDO LUZ', 'DIRECTOR GENERAL INTERINO'))), ['key'])),
+("cadena de restaurantes asiáticos", RM('restaurante_asiatico_interior', 'Interior de un restaurante asiático moderno (sin logos).', 'modern asian restaurant interior', text="ANTES: P.F. CHANG'S", icon='store')),
+("Y sus nuevos dueños son una firma", lambda a, b: deco(paper(a, b, 'SEGÚN LA REVISTA SALON', 'LA FIRMA TAMBIÉN TIENE', []), [('dumbbell', 640, 600, 240), ('coffin', 1280, 600, 240)], [('GIMNASIOS', 640, 840), ('ATAÚDES Y URNAS', 1280, 840, '#FF3448')])),
+("Longrange dice que invierte", RM('ejecutivo_planos_mesa', 'Manos de ejecutivo revisando documentos o gráficas en una mesa de juntas.', 'executive reviewing documents charts table hands', text='A LARGO PLAZO', icon='calendar')),
+("El tiempo dirá si lo logra", RM('reloj_arena_cayendo', 'Reloj de arena con la arena cayendo, close.', 'hourglass sand falling close up', text='EL TIEMPO DIRÁ', icon='clock')),
+("Pero piensa en el simbolismo", lambda a, b: mascot_scene(a, b, 'EL SIMBOLISMO', 'PIÉNSALO', 'smug')),
+("que durante décadas fue el orgullo", lambda a, b: deco(datacard(a, b, 'DURANTE DÉCADAS', 'ORGULLO', 'DE LA EMPRESA DE RESTAURANTES MÁS GRANDE DEL MUNDO', '', bigcol=VERDE), ['crown', 'roof'])),
+("el mismo portafolio que un fabricante", lambda a, b: paper(a, b, 'EL MISMO PORTAFOLIO', '', [(f'<g transform="translate(560,610)">{_icon_svg("roof")}</g>', .3, 'pop'),
+    ('<text x="960" y="680" text-anchor="middle" font-family="YLT Display" font-size="200" fill="#C4142A">=</text>', .7, 'pop'), (f'<g transform="translate(1360,610)">{_icon_svg("coffin")}</g>', 1.0, 'stamp')])),
+("Sin Pizza Hut, John Brands", lambda a, b: deco(datacard(a, b, 'YAM BRANDS SIN PIZZA HUT', '+44,000', 'RESTAURANTES · KFC · TACO BELL · HABIT BURGER', ''), ['nuggets', 'taco'])),
+("Y su director general, Chris Turner", lambda a, b: deco(scene(a, b, 'office', [EX(820, 'smile', s=1.4)], [(bub(900, 320, 'DE LOS MÁS ICÓNICOS DEL MUNDO', 36), .5)], hud=H(lo=('CHRIS TURNER', 'DIRECTOR GENERAL DE YAM BRANDS'))), ['roof'])),
+# ===================== MÉXICO (capítulo en título + mapa) =====================
+("Ahora, la pregunta que muchos se hicieron", lambda a, b: deco(mexmap(a, b, pins=[('cdmx', '¿Y AQUÍ?', '#ffcb2e')], hud=H(co='LA PREGUNTA EN MÉXICO'), flash=True), ['mx_flag'])),
+("se va del país", lambda a, b: deco(title_card(a, b, '¿PIZZA HUT SE VA\nDE MÉXICO?', 'street', flash=True), [('mx_flag', 230, 250, 190), ('question', 1690, 840, 190)])),
+("No. Y aquí la historia da un giro", ST(lambda a, b: mascot_scene(a, b, 'UN GIRO', 'QUE NADIE ESPERA', 'shock'), 'NO', 1560, 330, .1, 120)),
+("En México, Pizza Hut la opera", lambda a, b: (lambda sh: (sh.layers.append(mg.Route([(1040, 420), (560, 560)], t_in=.5, dur=.9)), sh)[1])(deco(worldmap(a, b, pins=[('spain', 'ESPAÑA', '#ffcb2e'), ('mexico', 'MÉXICO', '#27D36A')], hud=H(lo=('FOOD DELIVERY BRANDS', 'GRUPO ESPAÑOL · TAMBIÉN MANEJA TELEPIZZA'))), ['es_flag']))),
+("El primer Pizza Hut del país", lambda a, b: mexmap(a, b, pins=[('guadalajara', 'PLAZA DEL SOL · GUADALAJARA', '#ffcb2e')], hud=H(co='FINALES DE LOS 60'))),
+("Hoy tiene más de 300", lambda a, b: stage_cards(a, b, ('LA MITAD', 'PROPIOS', '', 'g'), ('LA OTRA MITAD', 'FRANQUICIADOS', '', 'g'), 'MÁS DE 300 RESTAURANTES', 'MÉXICO · HOY', mascot=False)),
+("Y según la revista Expansión", RM('familia_mexicana_pizza', 'Familia mexicana comiendo pizza en casa o en un restaurante.', 'familia mexicana comiendo pizza', P + ' · ' + PROP, text='DE SUS MERCADOS MÁS IMPORTANTES', icon='mx_flag', st='SEGÚN EXPANSIÓN')),
+("se come muchísima pizza", RM('muchas_pizzas_mesa', 'Varias pizzas sobre una mesa de fiesta (vista desde arriba, genérico).', 'many pizzas table top view party', text='MUCHÍSIMA PIZZA', icon='slice')),
+("Estados Unidos cerraba cientos", lambda a, b: stage_cards(a, b, ('EE. UU.', 'CERRABA', 'CIENTOS DE LOCALES', 'r'), ('MÉXICO', 'CRECÍA', 'AL MISMO TIEMPO', 'g'), 'MIENTRAS TANTO', '', mascot=False)),
+("En 2025 abrió 10 restaurantes", lambda a, b: deco(datacard(a, b, 'MÉXICO · 2025', '10', 'RESTAURANTES NUEVOS', '', bigcol=VERDE), ['store', 'chart_up'])),
+("Y para 2026 anunció entre", lambda a, b: deco(datacard(a, b, 'MÉXICO · 2026 · ANUNCIÓ', '15–20', 'RESTAURANTES MÁS', '', bigcol=VERDE), ['store', 'mx_flag'])),
+("incluidos dos en el Aeropuerto", RM('aeropuerto_cdmx_terminal', 'Aeropuerto Internacional de la Ciudad de México: terminal o aviones en pista.', 'aeropuerto Ciudad de México terminal aviones', P + ' · ' + PROP, text='AEROPUERTO DE LA CDMX', icon='airport', st='PARA EL MUNDIAL')),
+("en lo que hizo diferente", lambda a, b: deco(paper(a, b, 'FÍJATE', 'EN LO QUE HIZO DIFERENTE', [], flash=True), [('magnifier', 960, 640, 260)])),
+("Pizza Hut mantiene un equilibrio", lambda a, b: stage_cards(a, b, ('COMER EN EL', 'RESTAURANTE', '', 'g'), ('PEDIR A', 'DOMICILIO', '', 'g'), 'EN EQUILIBRIO', 'MÉXICO', mascot=False)),
+("En abril de 2026 estrenó director", lambda a, b: deco(scene(a, b, 'office', [EX(820, 'smile', s=1.4)], [(bub(900, 320, 'TRANSFORMAR LA CADENA', 42), .5)], hud=H(lo=('JESÚS HERNÁNDEZ', 'DIRECTOR GENERAL · ABRIL 2026'))), ['mx_flag'])),
+("promociones agresivas", RM('cartel_promocion_pizza_mx', 'Cartel o pantalla de promoción de pizza con precios en pesos en un local de México.', 'promoción pizza cartel pesos México', PROP + ' · ' + P, text='PROMOCIONES AGRESIVAS', icon='percent')),
+("En Cuaresma, por ejemplo", lambda a, b: deco(datacard(a, b, 'CUARESMA · OPCIONES DESDE', '$149', 'PESOS', 'MÉXICO'), ['slice', 'calendar'])),
+("mundial de la pizza dio 50", lambda a, b: ticket(a, b, [('DÍA MUNDIAL DE LA PIZZA', ''), ('COMPRA DESDE', '$249')], '−$50', 'DESCUENTO', 'PROMO', icons=['pizza'])),
+("Pero no te confundas", lambda a, b: mascot_scene(a, b, 'NO TE CONFUNDAS', 'TAMPOCO ES LA REINA AQUÍ', 'sly')),
+("Según la firma estatista", lambda a, b: bars(a, b, 'RELEVANCIA EN MÉXICO', [('DÓMINOS', 3, TURQ, '1.°'), ('LITTLE CAESARS', 2.3, TURQ, '2.°'), ('PIZZA HUT', 1.6, CORAL, '3.°')], 'FUENTE: STATISTA', flash=True)),
+("Y en un mercado donde las pizzerías", RM('pizzeria_barrio_mexico', 'Pizzería de barrio independiente en México (fachada o mostrador).', 'pizzería de barrio México local', PROP + ' · ' + P, text='PIZZERÍAS LOCALES', icon='store_small')),
+("Y hay un detalle que explica mucho", lambda a, b: closeup(a, b, 'counter', 'focus', look=.3, hud=H(co='UN DETALLE'))),
+("el día a día lo maneja un operador", lambda a, b: deco(paper(a, b, 'UN OPERADOR QUE CONOCE', 'EL MERCADO', []), [('pin', 420, 600, 220), ('percent', 960, 600, 220), ('trophy', 1500, 600, 220)], [('DÓNDE ABRIR', 420, 840), ('QUÉ PROMOCIONES', 960, 840), ('CÓMO COMPETIR', 1500, 840)])),
+("Es justo lo que Pizza Hut no", lambda a, b: deco(title_card(a, b, 'MOVERSE RÁPIDO', 'street_plain', flash=True), [('clock', 230, 250, 190), ('scooter', 1690, 840, 190)])),
+("Es decir, aquí Pizza Hut está jugando", RM('futbol_cancha_barrio', 'Partido de futbol en una cancha de barrio (genérico, sin caras claras).', 'futbol cancha barrio partido', P + ' · ' + PROP, text='EL PARTIDO QUE NO SUPO JUGAR', icon='trophy')),
+("Más pequeña, más ágil", lambda a, b: paper(a, b, 'AQUÍ ES', '', [(STAMP('✓', 420, 620, 120, '#27D36A'), .2, 'stamp'), (STAMP('✓', 960, 620, 120, '#27D36A'), .8, 'stamp'), (STAMP('✓', 1500, 620, 120, '#27D36A'), 1.5, 'stamp'),
+    ('<text x="420" y="840" text-anchor="middle" font-family="YLT Display" font-size="74" fill="#141414">MÁS PEQUEÑA</text>', .25, 'pop'), ('<text x="960" y="840" text-anchor="middle" font-family="YLT Display" font-size="74" fill="#141414">MÁS ÁGIL</text>', .85, 'pop'), ('<text x="1500" y="840" text-anchor="middle" font-family="YLT Display" font-size="74" fill="#141414">CUIDA EL PRECIO</text>', 1.55, 'pop')])),
+("Llegó tarde allá", lambda a, b: stage_cards(a, b, ('ALLÁ', 'TARDE', 'EE. UU.', 'r'), ('AQUÍ', 'A TIEMPO', 'MÉXICO', 'g'), '¿TODAVÍA?', '', mascot=False)),
+("Y si nos ves desde otro país", lambda a, b: W(lambda a_, b_: worldmap(a_, b_, hi=[(c_, '#7a1022') for c_ in ('Mexico', 'Colombia', 'Argentina', 'Chile', 'Peru', 'Brazil', 'Venezuela', 'Ecuador', 'Guatemala', 'Bolivia')], pins=[('colombia', '', '#ffcb2e'), ('argentina', '', '#ffcb2e'), ('chile', '', '#ffcb2e')], hud=H(co='¿DESDE OTRO PAÍS?')), COM(.8))(a, b)),
+("En tu ciudad todavía hay un Pizza Hut", lambda a, b: deco(scene(a, b, 'roof_night', [C(520, 'smile', s=1.2)], [(bub(600, 330, '¿TODAVÍA HAY UNO?', 44), .4)]), ['roof', 'question'])),
+# ===================== CIERRE =====================
+("qué le pasó realmente a Pizza Hut", lambda a, b: deco(title_card(a, b, '¿QUÉ LE PASÓ\nREALMENTE?', 'roof', flash=True), [('question', 230, 250, 190), ('roof', 1690, 840, 190)])),
+("Su fórmula la hizo invencible", lambda a, b: deco(paper(a, b, 'SU FÓRMULA', 'LA HIZO INVENCIBLE', []), [('family', 420, 620, 220), ('roof', 960, 620, 220), ('store', 1500, 620, 220)], [('COMEDOR FAMILIAR', 420, 850), ('TECHO ROJO', 960, 850), ('FRANQUICIAS', 1500, 850)])),
+("Pero construir miles de restaurantes", lambda a, b: stage_cards(a, b, ('CONSTRUIRLOS', 'FÁCIL', '', 'g'), ('TRANSFORMARLOS', 'DIFÍCIL', '', 'r'), 'MILES DE RESTAURANTES', '', mascot=False)),
+("Mientras Pizza Hut cuidaba a sus comedores", RM('repartidor_moto_ciudad_dia', 'Repartidor en moto avanzando por la ciudad de día (sin logos).', 'delivery scooter city day', text='LE QUITÓ LA CORONA', icon='crown')),
+("Sus operadores más grandes cayeron", ST(lambda a, b: deco(paper(a, b, 'SUS OPERADORES', 'MÁS GRANDES', []), [('building', 640, 600, 220), ('store', 1280, 600, 220)]), 'CAYERON', 960, 840, .6, 110)),
+("Y la empresa que las sostuvo", lambda a, b: deco(scene(a, b, 'office', [EX(820, 'sly', s=1.4)], [(bub(900, 320, 'QUE OTRO LA RESCATE', 44), .4)]), ['roof', 'key'])),
+("Y hay algo más profundo", lambda a, b: mascot_scene(a, b, 'ALGO MÁS', 'PROFUNDO', 'neutral')),
+("Si hoy le preguntas a cualquiera", RM('letrero_techo_rojo_noche', 'Letrero de Pizza Hut con el techo rojo iluminado de noche.', 'Pizza Hut sign night lit', P + ' · ' + PROP, text='TODOS LO RECONOCEN', icon='roof')),
+("El problema es que ser reconocida", lambda a, b: stage_cards(a, b, ('RECONOCIDA', 'SÍ', '', 'g'), ('ELEGIDA', 'NO', '', 'r'), 'NO ES LO MISMO', '', mascot=False)),
+("La gente sabía perfectamente", RM('gente_pasando_frente_restaurante', 'Gente caminando frente a un restaurante de techo rojo sin entrar.', 'people walking past restaurant', P + ' · ' + PROP, text='SABÍAN QUIÉN ERA', icon='people')),
+("Simplemente, cada viernes en la noche", RM('familia_sala_caja_pizza', 'Familia en la sala con caja de pizza viendo la TV (viernes en la noche).', 'family living room pizza box tv night', text='ELIGIÓ A ALGUIEN MÁS', icon='pizza_box')),
+("Para ser justos, Pizza Hut no está muerta", lambda a, b: deco(datacard(a, b, 'NO ESTÁ MUERTA · EN EL MUNDO', '+19,000', 'RESTAURANTES', 'PIZZA HUT HOY', bigcol=VERDE), ['roof', 'plane_world'])),
+("Pero el karma no siempre llega", lambda a, b: deco(paper(a, b, 'EL KARMA NO SIEMPRE', 'LLEGA EN FORMA DE QUIEBRA', [], flash=True), ['gavel'])),
+("A veces llega cuando tu propio dueño", lambda a, b: deco(title_card(a, b, 'A VECES LLEGA CUANDO\nTU DUEÑO YA NO TE QUIERE', 'roof_closed', flash=True), [('key', 230, 250, 190), ('broken_heart', 1690, 840, 190)])),
+("Y hay un edificio que lo resume", lambda a, b: deco(scene(a, b, 'street_plain', [], hud=H(co='UN EDIFICIO')), [('store_small', 960, 560, 300)], [('LO RESUME TODO', 960, 860)])),
+("aquel cuartito del ladrillo", RM('primer_pizza_hut_museo_wichita', 'El primer Pizza Hut (edificio de ladrillo) en el campus de Wichita State University (foto con licencia CC en Wikimedia).', 'First Pizza Hut museum Wichita State', WM, ext='jpg', text='EL PRIMER PIZZA HUT', icon='museum', lo=('WICHITA, KANSAS', 'HOY ES UN MUSEO'))),
+("Lo trasladaron al campus", lambda a, b: usmap(a, b, pins=[('wichita', 'CAMPUS · WICHITA STATE', '#ffcb2e')], hud=H(co='HOY ES UN MUSEO'))),
+("Ahí adentro ya no huele a pizza", RM('museo_interior_fotos_antiguas', 'Interior de un pequeño museo con fotos y letreros antiguos (genérico).', 'small museum interior old photos signs', text='YA NO HUELE A PIZZA', icon='museum')),
+("Es el único Pizza Hut del mundo", lambda a, b: title_card(a, b, 'NADIE VA A PEDIR NADA.\nSOLO A VER LO QUE FUE.', 'roof_night')),
+("Y en el próximo vídeo", RM('impresora_casera_imprimiendo', 'Impresora casera imprimiendo una hoja o cartucho de tinta en la mano (sin marcas).', 'home printer printing ink cartridge', text='PRÓXIMO VIDEO', icon='question')),
+("impresora casi regalada", lambda a, b: stage_cards(a, b, ('LA IMPRESORA', 'REGALADA', 'CASI', 'g'), ('LA TINTA', 'ORO', 'COMO SI FUERA', 'r'), 'EL PRÓXIMO VIDEO', '', mascot=False)),
+("Suscríbete para no perdértelo", lambda a, b: W(lambda a_, b_: mascot_scene(a_, b_, 'NO TE LO PIERDAS', '', 'smug'), SUB(.3))(a, b)),
+("Dos hermanos empezaron con 600", lambda a, b: deco(film(a, b, '$600', 'DOS HERMANOS Y UN TECHO ROJO', 'PLAY', '1958'), [('roof', 1650, 300, 180)])),
+("Casi 70 años después", lambda a, b: title_card(a, b, 'CASI 70 AÑOS DESPUÉS,\nLA CASA YA ES DE OTRO', 'roof')),
 ("Porque ninguna marca es demasiado", lambda a, b: title_card(a, b, 'NINGUNA MARCA ES\nDEMASIADO GRANDE…', 'street_plain')),
-("para que algún día le toque", lambda a, b: title_card(a, b, 'YA LES TOCÓ.', 'street_rent', flash=True)),
+("para que algún día le toque", lambda a, b: title_card(a, b, 'YA LES TOCÓ.', 'roof_closed', flash=True)),
 ]
 
-# ---- material real extra (meta: ~40 % del video). Se ancla a mitad de frase para partir planos animados largos ----
+def _icon_svg(name, s=1.0):
+    import iconos as _I
+    return f'<g transform="translate(-130,-150) scale(.9)"><circle cx="150" cy="150" r="150" fill="#fff1e0" opacity=".0"/>{_I.I[name]}</g>'
 
-
-# ---- material real extra (meta del usuario: 40 % real). Ancla a mitad de frase + tiempo aproximado (orig) para buscar ----
 REAL_EXTRA = [
-("el precio promedio de todo su menú", 80, RM('menu_precios_paneo', 'Menú de comida rápida con precios, paneo lento de izquierda a derecha (sin logo legible).', 'fast food menu prices pan', ct=('+40 %', 'MENÚ EN EE. UU. · 2019 → 2024'), icon='ticket')),
-("la inflación general fue de alrededor", 105, RM('supermercado_precios', 'Etiquetas de precios en un supermercado de EE. UU., mano tomando un producto.', 'supermarket price tags USA', text='INFLACIÓN', ct=('~21 %', 'INFLACIÓN GENERAL'))),
-("les compra el negocio completo", 230, RM('documentos_firma_vintage', 'Firma de documentos con pluma antigua o papeles de contrato (estilo antiguo, sin logos).', 'vintage contract signing pen', text='$2.7 MILLONES', icon='key')),
-("Te lo dan en minutos", 245, RM('bandeja_servida_rapido', 'Empleado entregando una bandeja de comida rápida en el mostrador (manos).', 'fast food tray served counter', text='EN MINUTOS', icon='clock')),
-("lo resumió en una idea", 295, RM('terrenos_aereo_ciudad', 'Toma aérea de terrenos o locales comerciales en una ciudad de EE. UU.', 'aerial commercial real estate lots', text='BIENES RAÍCES', icon='house')),
-("casi la mitad fue ganancia", 345, RM('dinero_billetes_contando', 'Máquina contadora de billetes o fajos de dólares (sin caras).', 'money counter machine dollars', text='CASI LA MITAD', icon='bag')),
-("los clientes de bajos ingresos venían cada", 435, RM('monedas_mano_contando', 'Mano contando monedas o pocos billetes sobre una mesa.', 'counting coins hand table', text='CADA VEZ MENOS', icon='coin')),
-("Cambió de proveedor", 485, RM('camion_reparto_verduras', 'Camión de reparto o cajas de verduras en un almacén.', 'produce delivery truck warehouse', text='NUEVO PROVEEDOR', icon='factory')),
-("su peor caída desde la pandemia", 515, RM('autoservicio_vacio', 'Carril de autoservicio (drive-thru) vacío, sin autos.', 'empty drive thru lane', text='SU PEOR CAÍDA', icon='chart_down')),
-("último lugar entre las grandes cadenas", 548, RM('cliente_molesto_comida', 'Cliente molesto con su comida en un restaurante (gesto, sin marcas).', 'unhappy customer restaurant food', ct=('70 / 100', 'ÚLTIMO LUGAR · 2025'), icon='star_empty')),
-("su mejor trimestre en 2 años", 590, RM('autoservicio_lleno_autos', 'Fila de autos en un autoservicio de comida rápida (EE. UU.).', 'drive thru line cars busy', text='SU MEJOR TRIMESTRE', icon='chart_up')),
-("Vino de que cada persona que todavía", 615, RM('total_ticket_pantalla', 'Pantalla de cobro con el total, o ticket con total alto (close).', 'checkout screen total price close', text='UN TICKET MÁS ALTO', icon='ticket')),
-("el tráfico en los McDonald's de Estados Unidos estuvo", 630, RM('estacionamiento_vacio', 'Estacionamiento de restaurante de comida rápida con pocos autos.', 'empty parking lot fast food', text='MENOS TRÁFICO', icon='down_arrow')),
-("en parte porque cerca de un tercio", 645, RM('dueno_brazos_cruzados', 'Dueño de restaurante con los brazos cruzados (de cuello para abajo o de espaldas).', 'restaurant owner arms crossed', text='NO SE SUMARON', icon='store')),
-("con descuentos en rentas", 668, RM('remodelacion_restaurante', 'Remodelación de un local comercial: obreros, andamios (sin logos).', 'restaurant renovation construction', text='MODERNIZAR RESTAURANTES', icon='gear')),
-("espera que las visitas en la industria", 675, RM('mostrador_pocos_clientes', 'Mostrador de comida rápida con muy pocos clientes.', 'fast food counter few customers', text='VISITAS ESTANCADAS', icon='line_queue')),
-("Fue su primera caída desde principios", 710, RM('pantalla_bolsa_rojo', 'Pantalla de bolsa de valores con números en rojo (genérica, sin logos).', 'stock market screen red numbers', text='PRIMERA CAÍDA', icon='chart_down')),
-("ya no quisieron esperar a la empresa", 728, RM('cartel_oferta_hecho_mano', 'Cartel de oferta hecho a mano en la ventana de un restaurante.', 'handwritten deal sign window restaurant', text='~4,000 DUEÑOS', icon='store')),
-("Por ejemplo, un sandwich de pollo", 745, RM('sandwich_pollo_papas', 'Sándwich de pollo con papas chicas (genérico), close.', 'chicken sandwich fries close', ct=('$3.50', 'SÁNDWICH + PAPAS CHICAS'), icon='sandwich')),
-("McDonald's prometió llegar a 50.000", 778, RM('ciudades_mundo_timelapse', 'Timelapse de una gran ciudad (cualquier país) con mucho movimiento.', 'big city timelapse night', ct=('50,000', 'RESTAURANTES · META'), icon='plane_world')),
-("sobre algo que casi nadie conocía", 818, RM('periodista_escribiendo', 'Persona escribiendo en laptop en una redacción (manos), o rotativa de periódico.', 'journalist typing laptop newsroom', text='CASI NADIE LO SABÍA', icon='news')),
-("a unos tres kilómetros", 835, RM('fresno_calle', 'Calle de Fresno, California, o avenida suburbana de California con comercios.', 'Fresno California street', text='A UNOS 3 KM', icon='pin')),
-("sus ventas comparables crecieron 15.5", 930, RM('ciudad_latam_calle', 'Calle comercial de una ciudad de Latinoamérica (São Paulo, Buenos Aires, Bogotá) con gente.', 'Sao Paulo street people; Buenos Aires street', ct=('+15.5 %', 'ARCOS DORADOS · VENTAS'), icon='chart_up')),
-("y la propia Arcos Dorados lo atribuyó", 960, RM('mexico_calle_comercio', 'Calle comercial en México con gente caminando, puestos y tiendas.', 'calle comercial México gente', P + ' · ' + PROP, text='CONSUMO MÁS DÉBIL', icon='down_arrow')),
-("pero solo en su aplicación", 975, RM('app_comida_celular', 'Celular con una app genérica de pedidos de comida (sin marcas legibles).', 'food ordering app phone', text='SOLO EN LA APP', icon='phone')),
-("unos calcetines", 985, RM('calcetines_navidenos', 'Calcetines navideños sobre una mesa o colgando (genéricos, sin personajes).', 'christmas socks', text='CALCETINES', icon='sock')),
-("El barato, que vive en la aplicación", 1002, RM('pedido_app_mano', 'Mano pidiendo comida desde el celular (pantalla genérica).', 'ordering food phone hand', text='EL BARATO', icon='phone')),
-("Y el caro, que vive en el mostrador", 1006, RM('mostrador_menu_colgante', 'Mostrador de comida rápida con menús arriba, cliente pidiendo.', 'fast food counter ordering menu board', text='EL CARO', icon='register')),
-("prácticamente lo mismo que en Estados Unidos", 1025, RM('casa_cambio_pesos_dolares', 'Pizarra de casa de cambio pesos/dólares o billetes de pesos y dólares juntos.', 'casa de cambio pesos dolares', text='PRÁCTICAMENTE LO MISMO', icon='bills')),
-("revivió su promoción", 578, RM('dados_juego_mesa', 'Dados y fichas de un juego de mesa cayendo sobre un tablero (genérico, sin marca).', 'board game dice falling slow motion', text='LA PROMOCIÓN REGRESA', icon='star', st='CASI 10 AÑOS DESPUÉS')),
-("Eso lo hacen otros", 280, RM('empleados_cocina_manos', 'Empleados de cocina de comida rápida trabajando (manos, sin caras ni logos).', 'fast food kitchen workers hands', text='LO HACEN OTROS', icon='people')),
-("La tomas tú, frente a la caja", 1045, RM('cliente_pagando_caja', 'Cliente pagando en la caja con tarjeta o efectivo (manos).', 'customer paying cashier hands', text='CUANDO VES EL TOTAL', icon='register')),
-("apenas habían crecido", 615, RM('cajero_cobrando', 'Cajero cobrando en un restaurante de comida rápida (manos, pantalla de cobro).', 'cashier fast food checkout', ct=('+0.8 %', 'VENTAS · MEDIADOS DE 2026'), icon='chart_up')),
-("En el segundo trimestre de 2026", 955, RM('familia_mexico_comida_rapida', 'Familia mexicana en un restaurante de comida rápida en México.', 'familia mexicana comida rápida restaurante', P + ' · ' + PROP, ct=('−2.2 %', 'DIVISIÓN QUE INCLUYE A MÉXICO'), icon='mx_flag')),
-("ofreció un Big", 970, RM('combo_hamburguesa_papas_mx', 'Hamburguesa con papas medianas en charola (genérico), close.', 'burger and fries tray close', ct=('$69', 'BIG MAC + PAPAS · PESOS'), icon='phone')),
-("Una persona murió", 485, RM('pasillo_hospital', 'Pasillo de hospital, luz fría, sin personas reconocibles.', 'hospital corridor empty', text='UNA PERSONA MURIÓ', icon='hospital')),
-("y mucho más peligroso", 430, RM('persona_pasa_de_largo', 'Persona caminando frente a un restaurante de comida rápida sin entrar.', 'person walks past fast food restaurant', text='MÁS PELIGROSO', icon='warning')),
-("Salió Joe Erlinger", 650, RM('edificio_corporativo', 'Edificio corporativo de oficinas (Chicago o genérico), toma desde abajo.', 'corporate office building Chicago', text='CAMBIO DE PRESIDENTE', icon='building')),
-("la promesa fue que sabías exactamente", 900, RM('menu_vintage_archivo', 'Menú antiguo de hamburguesas de los años 50 (foto de archivo de dominio público).', 'vintage 1950s hamburger menu public domain', ARCH, ext='jpg', text='SABÍAS LO QUE IBAS A PAGAR', icon='lock_price')),
-("A veces llega lento", 1062, RM('calle_atardecer_lento', 'Calle tranquila al atardecer en cámara lenta (genérica).', 'quiet street sunset slow motion', text='LENTO. SILENCIOSO.', icon='clock')),
-("llamado Ray Kroc", 222, RM('maquina_malteadas_vintage', 'Máquina antigua para malteadas o malteada en vaso de metal (estilo años 50).', 'vintage milkshake mixer machine', text='MÁQUINAS PARA MALTEADAS', icon='soda')),
-("se sintieron presionados", 865, RM('dueno_estresado_papeles', 'Dueño de negocio estresado revisando papeles (manos en la cabeza, sin cara clara).', 'stressed business owner paperwork', text='PRESIONADOS', icon='robot')),
-("el franquiciatario independiente más grande", 920, RM('ciudad_latam_aerea', 'Toma aérea de una gran ciudad de Latinoamérica (Bogotá, Buenos Aires, São Paulo).', 'Latin America city aerial', text='ARCOS DORADOS', icon='plane_world')),
-("lanzó en Estados Unidos un combo de 5", 450, RM('combo_cinco_dolares', 'Combo económico (hamburguesa, papas chicas, nuggets, bebida) en bandeja (genérico).', 'value combo meal tray', ct=('$5', 'COMBO · JUNIO 2024'), icon='coin')),
-("podía subir precios así sin miedo", 160, RM('etiqueta_precio_sube', 'Etiqueta o letrero de precio cambiándose por uno más alto (close).', 'price sign change higher close up', text='SIN MIEDO', icon='up_arrow')),
-("Más margen para la corporación", 693, RM('bolsa_valores_edificio', 'Fachada de la bolsa de valores de Nueva York o pantalla de cotizaciones (genérica).', 'stock exchange building New York', text='MÁS MARGEN', icon='bag')),
-("pero el anfitrión le cobra", 805, RM('fiesta_vacia_globos', 'Salón de fiesta casi vacío con globos y mesas sin gente.', 'empty party room balloons', text='MENOS INVITADOS', icon='people')),
+("vendiendo menos en Estados Unidos", 30, RM('caja_registradora_pocos_clientes', 'Caja de cobro de un restaurante sin clientes, o pantalla de ventas (sin logos).', 'empty restaurant cash register no customers', text='VENDIENDO MENOS', icon='chart_down')),
+("con la receta, el nombre y el sistema", 116, RM('manos_estirando_masa', 'Manos estirando masa de pizza en una cocina, close.', 'hands stretching pizza dough close up', text='LA RECETA', icon='pizza')),
+("Desde mediados de los 80", 140, RM('salon_clases_ninos_archivo', 'Salón de clases antiguo con niños leyendo (archivo de dominio público o genérico).', 'classroom kids reading 1980s', text='DESDE LOS 80', icon='book')),
+("más empleados, más gastos fijos", 180, RM('cocina_pizzeria_empleados', 'Empleados trabajando en la cocina de una pizzería (manos, sin caras ni logos).', 'pizzeria kitchen staff working hands', text='MÁS EMPLEADOS', icon='people')),
+("y separó a las tres cadenas", 208, RM('edificio_corporativo_cristal', 'Edificio corporativo de oficinas con fachada de cristal (sin logos).', 'corporate headquarters glass building', text='UNA EMPRESA INDEPENDIENTE', icon='building')),
+("pero que ponen su propio dinero", 224, RM('hornos_pizzeria_comercial', 'Hornos de una pizzería comercial funcionando (cinta o piedra).', 'commercial pizza oven conveyor', text='SU PROPIO DINERO', icon='bills')),
+("no puede simplemente ordenar", 234, RM('fachadas_cadena_montaje', 'Varias fachadas de restaurantes de cadena en distintas calles (montaje rápido, sin logos dominantes).', 'chain restaurants exteriors montage', text='MILES DE RESTAURANTES', icon='store')),
+("y despachar al repartidor", 254, RM('entrega_caja_mostrador', 'Pizza en caja entregándose al repartidor en un mostrador (manos).', 'pizza box handed to delivery driver counter', text='DESPACHAR', icon='pizza_box')),
+("La masa, la salsa y el queso", 287, RM('salsa_queso_masa_close', 'Salsa de tomate untándose y queso cayendo sobre masa de pizza, close.', 'pizza sauce spreading cheese falling close up', text='NUEVA RECETA', icon='slice')),
+("sus ventas comparables en Estados Unidos crecieron 14", 294, RM('repartidor_cajas_apiladas', 'Repartidor cargando varias cajas de pizza apiladas (sin logos).', 'delivery driver stack pizza boxes', ct=('+14.3 %', 'PRIMEROS 3 MESES DE 2010'), icon='chart_up')),
+("un salón lleno de mesas y meseros", 337, RM('mesero_llevando_pizza', 'Mesero llevando una pizza a una mesa en un restaurante.', 'waiter serving pizza table restaurant', text='MESAS Y MESEROS', icon='people')),
+("aunque parecieran competir entre ellas", 357, RM('calle_tiendas_juntas', 'Calle comercial de EE. UU. con varias tiendas de comida juntas.', 'strip mall restaurants next to each other', text='MUY CERCA', icon='pin')),
+("se volvió de todos", 382, RM('repartidores_esperando_pedidos', 'Varios repartidores esperando pedidos afuera de restaurantes (sin logos).', 'delivery riders waiting outside restaurant', text='DE TODOS', icon='people')),
+("sin la comodidad de antes en el comedor", 386, RM('pizzeria_comedor_vacio_noche', 'Restaurante de pizza con comedor vacío de noche, visto desde afuera por la ventana.', 'empty pizza restaurant night window', text='EN MEDIO', icon='empty_chair')),
+("Terminó ese año con más de 16", 411, RM('letrero_alto_carretera', 'Letrero alto de Pizza Hut junto a una carretera.', 'Pizza Hut pole sign highway', P + ' · ' + PROP, ct=('16,700+', 'RESTAURANTES PIZZA HUT · 2017'), icon='roof')),
+("Dóminos tenía alrededor de 14", 415, RM('fachada_dominos_dia', "Fachada de un restaurante Domino's de día (grabado por el editor o banco con licencia).", "Domino's pizza store exterior", P + ' · ' + PROP, ct=('~14,800', 'RESTAURANTES DÓMINOS'), icon='pizza_box')),
+("para pagar publicidad", 433, RM('espectacular_avenida', 'Espectacular o valla publicitaria en una avenida (sin marca legible).', 'billboard avenue city', text='PUBLICIDAD', icon='tv')),
+("son los dueños de los restaurantes", 447, RM('dueno_revisando_cuentas', 'Dueño de restaurante revisando cuentas preocupado (de espaldas o manos).', 'restaurant owner worried bills', text='LOS DUEÑOS', icon='store')),
+("fue una empresa llamada NPC", 469, RM('pizzeria_fachada_anos_90', 'Fachada de una pizzería de techo rojo de los años 80–90 (archivo o banco).', '1990s Pizza Hut restaurant exterior archive', P + ' · ' + ARCH, text='NPC INTERNATIONAL', icon='building')),
+("menos clientes y el golpe de la pandemia", 510, RM('restaurante_cerrado_pandemia', 'Restaurante cerrado en la pandemia: sillas sobre las mesas, letrero en la puerta.', 'restaurant closed pandemic chairs on tables', text='LA PANDEMIA', icon='germ')),
+("En 2021, otro gran operador", 536, RM('oficinas_operador_restaurantes', 'Edificio de oficinas corporativo (genérico, sin logos).', 'corporate office building generic', text='OTRO GRAN OPERADOR', icon='building')),
+("por unos 522 millones de dólares", 543, RM('firma_contrato_compra', 'Firma de contrato de compra entre empresarios (manos, pluma).', 'business contract signing hands pen', ct=('~$522 M', 'FLYNN · 937 PIZZA HUT'), icon='handshake')),
+("Deshacerse de golpe de los peores locales", 550, RM('local_vacio_se_renta', 'Local comercial vacío con letrero de "se renta" / "for lease".', 'empty retail space for lease sign', text='LOS PEORES LOCALES', icon='store_small')),
+("los edificios con techo rojo cerraban por cientos", 575, RM('techo_rojo_otro_negocio', 'Edificio de techo rojo convertido en otro negocio (tienda, iglesia, oficina).', 'former Pizza Hut building repurposed', P + ' · ' + PROP, text='CERRABAN POR CIENTOS', icon='roof')),
+("se declaró en bancarrota", 590, RM('mazo_juez_documentos', 'Mazo de juez sobre documentos (genérico).', 'judge gavel documents', text='BANCARROTA', icon='gavel')),
+("creció 7", 623, RM('autoservicio_fila_noche', 'Fila de autos en un autoservicio de comida rápida de noche.', 'drive thru line cars night', ct=('+7 %', 'TACO BELL · 2025'), icon='chart_up')),
+("Mismos clientes cuidando su dinero", 630, RM('cartera_contando_billetes', 'Persona revisando su cartera o contando billetes (manos).', 'wallet counting cash hands', text='CUIDANDO SU DINERO', icon='coin')),
+("Y la marca diseñada para la vida de antes", 656, RM('comedor_estilo_antiguo', 'Comedor de restaurante con estilo antiguo: lámparas colgantes y gabinetes.', 'retro restaurant booths hanging lamps', text='LA VIDA DE ANTES', icon='empty_chair')),
+("Dijo que tal vez Pizza Hut necesitaba", 682, RM('sala_juntas_ejecutivos', 'Sala de juntas con ejecutivos de espaldas (sin logos).', 'boardroom executives meeting back', text='OTRO TIPO DE DUEÑO', icon='key')),
+("en la primera mitad del año", 694, RM('pizzeria_cerrada_ventanas', 'Restaurante Pizza Hut cerrado: ventanas tapadas o letrero de cerrado.', 'closed Pizza Hut restaurant', P + ' · ' + PROP, ct=('~250', 'CIERRES ANUNCIADOS · 2026'), icon='roof')),
+("y abrió apenas 55", 705, RM('obra_local_nuevo', 'Construcción de un local comercial nuevo (obreros, estructura).', 'new restaurant construction site', ct=('55', 'APERTURAS · 2025'), icon='store')),
+("En los cinco meses siguientes", 726, RM('letrero_cerrado_permanente', 'Letrero de "cerrado permanentemente" pegado en una puerta.', 'permanently closed sign door', ct=('+148', 'CIERRES EN 5 MESES'), icon='down_arrow')),
+("Jam Brands vendería Pizza Hut", 749, RM('pluma_firmando_documento', 'Pluma firmando un documento, close.', 'pen signing document close up', text='LA VENTA', icon='handshake')),
+("La empresa que ya operaba la marca", 757, RM('shanghai_noche_letreros', 'Ciudad de China de noche (Shanghái) con letreros luminosos.', 'Shanghai night street neon', ct=('~$1,200 M', 'YUM CHINA'), icon='cn_flag')),
+("Una firma de inversión privada por alrededor", 767, RM('rascacielos_distrito_financiero', 'Rascacielos de un distrito financiero (Nueva York), toma desde abajo.', 'financial district skyscrapers New York', ct=('~$1,500 M', 'LONG RANGE CAPITAL'), icon='building')),
+("de los ingresos de Jam en 2025", 801, RM('reporte_financiero_impreso', 'Reporte financiero impreso con gráficas sobre un escritorio (sin logos).', 'annual report printed charts desk', ct=('~12 %', 'INGRESOS DE YAM · 2025'), icon='news')),
+("Pizza Hut llevaba mucho tiempo siendo", 809, RM('cadena_eslabon_roto', 'Cadena de metal con un eslabón débil o roto, close.', 'broken chain link close up', text='EL ESLABÓN DÉBIL', icon='broken_heart')),
+("anunció que se iba", 818, RM('ejecutivo_saliendo_caja', 'Ejecutivo saliendo de un edificio de oficinas con una caja de cartón (de espaldas).', 'executive leaving office with box', text='SE IBA', icon='empty_chair')),
+("también tiene una cadena de gimnasios", 852, RM('gimnasio_pesas_maquinas', 'Gimnasio con pesas y máquinas (genérico).', 'gym weights machines', text='GIMNASIOS', icon='dumbbell')),
+("y un fabricante de ataudes", 854, RM('taller_madera_pulida', 'Taller de carpintería con madera pulida (sin mostrar ataúdes de forma explícita).', 'woodworking workshop polished wood', text='ATAÚDES Y URNAS', icon='coffin')),
+("restaurantes de KFC, Taco Bell", 878, RM('comida_rapida_variada_mesa', 'Pollo frito, tacos y hamburguesas en una mesa (genérico).', 'fried chicken tacos burgers table', ct=('+44,000', 'RESTAURANTES DE YAM'), icon='taco')),
+("despidió a la marca llamándola", 886, RM('letrero_atardecer_techo', 'Letrero de Pizza Hut al atardecer.', 'Pizza Hut sign sunset', P + ' · ' + PROP, text='DE LOS MÁS ICÓNICOS', icon='roof')),
+("el mismo que maneja telepizza", 903, RM('calle_comercial_madrid', 'Calle comercial de Madrid o de otra ciudad española.', 'Madrid shopping street', text='GRUPO ESPAÑOL', icon='es_flag')),
+("en Guadalajara, a finales de los 60", 908, RM('guadalajara_centro', 'Centro de Guadalajara, Jalisco (catedral o avenida principal).', 'Guadalajara Jalisco centro catedral', P + ' · ' + PROP, text='GUADALAJARA', icon='mx_flag', lo=('PLAZA DEL SOL', 'FINALES DE LOS 60'))),
+("la mitad propios y la mitad franquiciados", 914, RM('pizza_hut_mexico_fachada', 'Fachada de un Pizza Hut en México (grabado por el editor).', 'Pizza Hut México sucursal fachada', PROP + ' · ' + P, ct=('300+', 'RESTAURANTES EN MÉXICO'), icon='store')),
+("con un plan para transformar la cadena", 954, RM('oficina_cdmx_equipo', 'Oficina moderna en Ciudad de México con equipo trabajando (sin caras claras).', 'oficina moderna Ciudad de México equipo', text='UN PLAN', icon='gear')),
+("Va en tercer lugar en relevancia", 975, RM('pizzerias_varias_calle_mx', 'Calle en México con varias pizzerías de distintas marcas.', 'pizzerías calle México', PROP + ' · ' + P, text='TERCER LUGAR', icon='medal_last')),
+("qué promociones lanzar", 992, RM('mostrador_pizzeria_mx_promos', 'Mostrador de una pizzería en México con promociones a la vista.', 'mostrador pizzería promociones México', PROP, text='CONOCE EL MERCADO', icon='percent')),
+("un techo rojo visible desde la carretera", 1023, RM('techo_rojo_desde_auto', 'Restaurante de techo rojo visto desde un auto que pasa por la carretera.', 'Pizza Hut red roof from car highway', P + ' · ' + PROP, text='VISIBLE DESDE LA CARRETERA', icon='roof')),
+("decidió que otro intentara el rescate", 1046, RM('salvavidas_agua', 'Salvavidas flotando en el agua (genérico).', 'life buoy floating water', text='EL RESCATE', icon='handshake')),
+("Sigue teniendo más de 19", 1068, RM('pizza_hut_ciudad_extranjera', 'Pizza Hut en una ciudad de otro país (Asia, Medio Oriente o Europa).', 'Pizza Hut restaurant abroad city', P + ' · ' + PROP, ct=('19,000+', 'RESTAURANTES EN EL MUNDO'), icon='plane_world')),
+("Y en mercados como México sigue creciendo", 1072, RM('familia_restaurante_pizza_mx', 'Familia en un restaurante de pizza en México.', 'familia restaurante pizza México', P + ' · ' + PROP, text='SIGUE CRECIENDO', icon='chart_up')),
+("Pero la casa ya es de otro", 1125, RM('casa_letrero_vendida', 'Casa con letrero de "vendida" en el jardín.', 'house sold sign yard', text='YA ES DE OTRO', icon='key')),
+("Veías el techo y sabías", 131, RM('techo_rojo_desde_lejos', 'Restaurante de techo rojo visto de lejos al otro lado de la calle.', 'Pizza Hut red roof across street', P + ' · ' + PROP, text='SABÍAS DÓNDE ESTABAS', icon='pin')),
+("Es poder para negociar con proveedores", 431, RM('almacen_proveedor_cajas', 'Almacén con cajas de ingredientes o camión de proveedor descargando.', 'food supplier warehouse boxes truck', text='PROVEEDORES', icon='factory')),
+("su viejo logo del techo rojo", 564, RM('logo_clasico_letrero_antiguo', 'Logo clásico del techo rojo en un letrero antiguo (kit de prensa o foto con licencia).', 'Pizza Hut classic logo old sign', KIT + ' · ' + P, ext='jpg', text='SU VIEJO LOGO', icon='roof')),
+("entró en un proceso parecido a la quiebra", 599, RM('calle_comercial_londres', 'Calle comercial de Londres o de otra ciudad del Reino Unido (de día).', 'London high street shops', text='REINO UNIDO', icon='uk_flag')),
+("En ese mismo 2025", 619, RM('restaurante_tacos_noche', 'Restaurante de tacos de comida rápida iluminado de noche (EE. UU.).', 'Taco Bell restaurant night exterior', P + ' · ' + PROP, text='EN ESE MISMO 2025', icon='taco')),
+("anunció que iniciaba una revisión", 668, RM('comunicado_pantalla_laptop', 'Pantalla de laptop con un comunicado de prensa o correo corporativo (sin texto legible).', 'press release laptop screen corporate', text='REVISIÓN ESTRATÉGICA', icon='news')),
+("Pizza Hut nunca dejó de ser conocida", 1051, RM('caja_pizza_logo_close', 'Caja de Pizza Hut con el logo del techo rojo, close.', 'Pizza Hut box logo close up', P + ' · ' + PROP, text='NUNCA DEJÓ DE SER CONOCIDA', icon='roof')),
+("el techo sigue en el logo", 1123, RM('logo_techo_letrero_close', 'Letrero con el logo del techo rojo de Pizza Hut, close.', 'Pizza Hut logo sign close up', P + ' · ' + PROP, text='EL TECHO SIGUE EN EL LOGO', icon='roof')),
 ]
 
 import json as _json
@@ -395,23 +450,28 @@ def plan():
     return ded
 
 # palabras del guion -> ícono (si se dice "hamburguesa", aparece la hamburguesa)
-KW = [('hamburguesa', 'burger'), ('big', 'burger'), ('mac', 'burger'), ('papas', 'fries'), ('refresco', 'soda'), ('malteada', 'soda'),
-      ('ticket', 'ticket'), ('dolares', 'bills'), ('pesos', 'bills'), ('precio', 'coin'), ('precios', 'coin'), ('barato', 'coin'), ('caro', 'bag'),
-      ('clientes', 'people'), ('gente', 'people'), ('familia', 'family'), ('ventas', 'chart_up'), ('cayeron', 'chart_down'), ('acciones', 'chart_down'),
-      ('renta', 'house'), ('terreno', 'house'), ('franquiciatarios', 'store'), ('restaurante', 'store'), ('restaurantes', 'store'),
-      ('computadora', 'chip'), ('inteligencia', 'robot'), ('herramienta', 'robot'), ('bacteria', 'germ'), ('cebolla', 'onion'),
-      ('hospital', 'hospital'), ('satisfaccion', 'star_empty'), ('mexico', 'mx_flag'), ('unidos', 'us_flag'), ('caja', 'register'),
-      ('fila', 'line_queue'), ('demanda', 'gavel'), ('reuters', 'news'), ('fabrica', 'factory'), ('sistema', 'gear'), ('mundo', 'plane_world'),
-      ('aplicacion', 'phone'), ('foto', 'phone'), ('redes', 'phone'), ('confianza', 'broken_heart'), ('meta', 'calendar'), ('pandemia', 'warning'),
-      ('rapido', 'clock'), ('minutos', 'clock'), ('pollo', 'nuggets'), ('sandwich', 'sandwich'), ('gasolina', 'down_arrow'), ('inflacion', 'up_arrow')]
+KW = [('pizza', 'pizza'), ('pizzas', 'pizza'), ('techo', 'roof'), ('reparto', 'scooter'), ('repartidor', 'scooter'), ('entrega', 'scooter'),
+      ('refresco', 'soda'), ('refrescos', 'soda'), ('dolares', 'bills'), ('pesos', 'bills'), ('millones', 'bag'), ('precio', 'coin'), ('barato', 'coin'), ('baratos', 'coin'),
+      ('clientes', 'people'), ('gente', 'people'), ('familia', 'family'), ('familiar', 'family'), ('ventas', 'chart_up'), ('cayendo', 'chart_down'), ('caida', 'chart_down'),
+      ('bancarrota', 'gavel'), ('deuda', 'bills'), ('franquiciatarios', 'store'), ('franquicias', 'store'), ('restaurante', 'store'), ('restaurantes', 'store'),
+      ('comedor', 'empty_chair'), ('comedores', 'empty_chair'), ('mexico', 'mx_flag'), ('unidos', 'us_flag'), ('china', 'cn_flag'), ('aplicacion', 'phone'),
+      ('casa', 'house'), ('carretera', 'car'), ('corona', 'crown'), ('dueno', 'key'), ('duenos', 'key'), ('vender', 'bag'), ('vendio', 'bag'), ('cierres', 'down_arrow'),
+      ('cerro', 'down_arrow'), ('aperturas', 'up_arrow'), ('mundo', 'plane_world'), ('ninos', 'certificate'), ('lectura', 'book'), ('ataudes', 'coffin'), ('gimnasios', 'dumbbell')]
 ALIAS = {'stage_cards': 'cards', 'usmap': 'map', 'mexmap': 'map', 'worldmap': 'map', 'title_card': 'title', 'bars': 'chart', 'linechart': 'chart',
          'neon': 'chart', 'mascot_scene': 'mascot', 'ticket': 'board', 'cycle': None, 'donut': 'datacard'}
 def _words(a, b):
     from anchors import W as AW
     return [t for (x, y, t) in AW if a <= x < b]
 
-def build():
+class Dummy:
+    """Plano fuera de la ventana de render: no se construye (ahorra memoria), solo conserva tiempos y numeración."""
+    def __init__(self, t0, t1, real=None, kind='dummy', name=''):
+        self.t0, self.t1, self.real, self.kind, self.name = t0, t1, real, kind, name
+        self.screen, self.layers, self.hud, self.flash = [], [], {}, False
+
+def build(window=None):
     entries = plan(); shots = []; n = 0
+    def inside(a_, b_): return window is None or (b_ > window[0] - .5 and a_ < window[1] + .5)
     global MATERIAL; MATERIAL = []
     for i, (t0, ph, fn) in enumerate(entries):
         t1 = entries[i + 1][0] if i + 1 < len(entries) else END
@@ -424,37 +484,46 @@ def build():
             for k, (a_, b_) in enumerate(parts):
                 n += 1; num = f'{n:03d}'
                 key = sp['key'] + ('_b' if k else '')
+                if not inside(a_, b_):
+                    shots.append(Dummy(a_, b_, real=(num, f'{num}_{key}.{sp["ext"]}'), kind='real_slot', name=str(ph))); continue
                 ov = dict(sp['ov'])
                 if k:  # el segundo clip: solo una etiqueta corta, sin repetir el texto grande
+                    main = ov.get('text') or (ov.get('ct') or ('',))[0]
                     ov = {kk: vv for kk, vv in ov.items() if kk in ('icon', 'co', 'sub', 'com')}
+                    if main and 'st' not in ov: ov['st'] = main
                     if 'icon' in ov: ov['icon'] = ov['icon']
                 if 'icon' not in ov:
                     ws = _words(a_, b_)
                     for kw, ic in KW:
                         if kw in ws: ov['icon'] = ic; break
+                R.seed(int(a_ * 1000))
                 sh = real_rich(a_, b_, num, f'{num}_{key}.{sp["ext"]}', sp['desc'] + (' (SEGUNDA TOMA: otro ángulo o detalle del mismo tema)' if k else ''), **ov)
                 MATERIAL.append(dict(num=num, fname=f'{num}_{key}.{sp["ext"]}', t0=a_, dur=b_ - a_, phrase=ph, **{kk: vv for kk, vv in sp.items() if kk != 'ov'}, ov=ov))
                 sh.name = str(ph); sh.anchor = ph; shots.append(sh)
             continue
+        if not inside(t0, t1):
+            shots.append(Dummy(t0, t1, name=str(ph))); continue
+        R.seed(int(t0 * 1000))
         sh = fn(t0, t1)
         sh.name = sh.name or str(ph); sh.anchor = ph
         # íconos automáticos por palabra clave (si el plano no tiene ya íconos)
         kind = getattr(sh, 'kind', 'scene'); k2 = ALIAS.get(kind, kind)
         have = sum(1 for L in sh.layers if type(L).__name__ == 'Layer' and getattr(L, 'anim', '') == 'popbob')
-        if k2 and have == 0 and kind not in ('bars', 'linechart', 'title_card', 'cycle', 'closeup'):
+        if k2 and have == 0 and kind not in ('bars', 'linechart', 'title_card', 'cycle', 'closeup', 'paper', 'strike_list'):
             ws = _words(t0, t1); got = []
             for kw, ic in KW:
                 if kw in ws and ic not in got: got.append(ic)
             if got: deco(sh, got[:2], kind=k2)
         shots.append(sh)
     apply_mg(shots)
+    brand_pass(shots, _words)
     return shots
 
 BUG = mg.brand_bug()
 def apply_mg(shots):
     """Motion graphics: transiciones animadas en casi todos los cortes, números que cuentan, pulsos, palabras que vuelan."""
     k = 0
-    TR = [mg.tr_zoom, mg.tr_glitch, mg.tr_whip, mg.tr_fog, mg.tr_zoom, mg.tr_whip, mg.tr_glitch, mg.tr_fog]   # orden distinto a KFC
+    TR = mg.TRANS3   # barrido de luz → zoom → rebanadas → látigo → humo → glitch (distinto a KFC y McD)
     for sh in shots:
         real = getattr(sh, 'real', None); kind = getattr(sh, 'kind', '')
         if not real:
@@ -476,8 +545,9 @@ def apply_mg(shots):
         if kind == 'title_card':
             sh.layers.insert(0, mg.Rays(960, 540, t_in=.05, amt=.2, r=1000))
         d = sh.t1 - sh.t0
-        if not real and sh.t0 < 480 and d > 4.6:
+        if not real and d > (4.0 if sh.t0 < 480 else 5.2):
             import math as _m
-            n_ = int(_m.ceil(d / 3.5)); bounds = [d / n_ * i for i in range(1, n_)]
+            n_ = int(_m.ceil(d / (3.0 if sh.t0 < 480 else 3.6))); bounds = [d / n_ * i for i in range(1, n_)]
             sh.screen.append(Fn(lambda fr, lt, dd, b=bounds: mg.punch_fx(fr, lt, b), world=False))
+        if real: sh.screen.append(mg.LightStreak())
         sh.screen.append(BUG)
