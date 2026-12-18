@@ -73,7 +73,7 @@ def material_list(shots, said, REAL, out, title):
     with open(out, 'w', newline='') as fh:
         c = csv.writer(fh)
         c.writerow([title])
-        c.writerow(['REGLAS: nada de noticieros, programas de TV, entrevistas de otros creadores ni comerciales de marcas. Solo grabado propio, bancos con licencia (Pexels/Pixabay/Mixkit), kits de prensa oficiales (Dacia/Renault media) o Wikimedia con licencia. Nada de material real hecho con IA. 1920x1080, 30 fps, sin texto quemado. Toda toma llena el cuadro; fotos con zoom lento.'])
+        c.writerow(['REGLAS: nada de noticieros, programas de TV, entrevistas de otros creadores ni comerciales de marcas. Solo grabado propio, bancos con licencia (Pexels/Pixabay/Mixkit), salas de prensa oficiales de la marca (fotos de prensa, no anuncios) o Wikimedia con licencia. Nada de material real hecho con IA. 1920x1080, 30 fps, sin texto quemado. Toda toma llena el cuadro; fotos con zoom lento.'])
         c.writerow([])
         c.writerow(['Nº', 'Nombre de archivo', 'Inicio (mm:ss)', 'Duración (s)', 'Narración en ese momento (FR)', 'Qué debe verse (exacto)', 'Lo que ya va encima (pista única de overlays)',
                     'Extra que puedes agregar tú', 'Palabras de búsqueda (FR/EN)', 'Dónde buscar', 'Prioridad'])

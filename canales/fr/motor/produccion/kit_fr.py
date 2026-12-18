@@ -22,7 +22,7 @@ class BrandFrame:
         return self._cache[k]
     def draw(self, img, lt, d):
         A = (255,) if img.shape[2] == 4 else ()
-        logo, labs = self._tiles(); a = ease(lt / .3) if lt < .3 else 1.0
+        logo, labs = self._tiles(); a = (ease(lt / .3) if lt < .3 else 1.0) if self.t0 < .05 else 1.0  # sin parpadeo en los cortes
         x = W - 60 - logo.shape[1]; g = self.t0 + lt
         r = 8 + 2.5 * max(0.0, math.sin(g * 2 * math.pi / 1.6)) ** 4
         cv2.circle(img, (x - 18, 52), int(round(r)), (127, 61, 255) + A, -1, cv2.LINE_AA)

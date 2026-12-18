@@ -54,3 +54,16 @@ Títulos: misma fórmula como máximo en 2 de cada 5 y nunca en dos videos segui
 - **7. Comentarios:** pregunta y botón COMMENTER en ~93 %. **Suscribirse:** ~17 %, ~58 % y ~95 %.
 - **8. Música:** Re menor (Dm–B♭–Gm–A) a 104 BPM, pulso tipo motor (bombo suave + hi-hat a contratiempo) y colchón por acorde, sintetizada.
 - **9. Gráficas nuevas:** mapa de Europa con rutas y pines, autos ilustrados con etiqueta de precio que cae, VS de autos sobre cuadrícula, barras de precio y de caballos de fuerza, línea de ventas, contador 35 → 1 809, 11 563 € → 22 063 €, fábrica/concesionario/gasolinera/puerto 2D.
+
+### 2026-12-20 — Doritos (formato v4 "dopamínico")
+- **Título (estructura):** frase de karma «Le KARMA rattrape (enfin) Doritos…» (la decide el usuario). Tercera vez seguida con esa fórmula: conviene cambiarla en Gillette.
+- **Gancho del guion:** escena con fecha (jueves 8 de octubre, presentación de resultados) + contraste (−15 % en febrero, vuelve a subir en octubre) + promesa de una frase al final (tarjeta de cita que se escribe sola).
+- **1. Apertura:** tablero de bolsa animado + cuenta 3-2-1 + fecha cinética → sede de PepsiCo (toma) → titular «presque inaperçue» con círculo → paquete «LE PRIX VA REMONTER» con flash. Ni mapa del mundo (McDonald's) ni fábrica (Dacia).
+- **Duración final:** 24:21 (narración 24:18). 288 planos.
+- **2. Proporción:** ~61 % Claude / ~39 % editor (115 tomas a pantalla completa con paquete v4 encima).
+- **3. Orden de bloques:** gancho → promesa de la frase → Disneyland 1955 → Arch West → nombre y saborizante → Francia → Erreur 1 (precios) → Erreur 2 (réduflation, la frase prometida en medio del capítulo) → Erreur 3 (Carrefour) → Karma (EE. UU., Elliott, Super Bowl, el aveu, el círculo, la demanda) → balance → Francia 2027 → comentarios → teaser → cierre en 1955.
+- **4. Ritmo:** algo nuevo cada ~1 s dentro de cada plano; destello diagonal en 2 de cada 3 cortes; etiquetas de tema en las dos esquinas de cada plano.
+- **5. Capítulos:** Erreur 1 = papel crema con sello · Erreur 2 = cuadrícula synthwave con el paquete · Erreur 3 = negro con rayos · Karma = cifra + cuenta atrás · Verdict = escenario con mascota.
+- **7. Comentarios:** ~93 %; **Suscribirse:** ~14 %, ~57 % y ~95 %.
+- **8. Música:** Fa# menor (F#m–D–A–E) a 112 BPM, arpegio pizzicato + clave 3-2 + shaker.
+- **9. Gráficas nuevas:** paquete que se encoge con gramos, botellas, recorte de periódico con círculo rojo, cita que se escribe sola, pasillo de súper con y sin huecos + affichette, étiquette orange, mapa de EE. UU. que se pinta, parque de atracciones, estadio, bolsa, restaurante mexicano, círculo vicioso.
