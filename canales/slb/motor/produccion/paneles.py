@@ -99,7 +99,7 @@ def panel_compare(t0, t1, kicker, left, right, foot='', acc='#a646ff'):
     """Dos tarjetas lado a lado (izq. buena / der. mala)."""
     def card(x, lab, big, small, col):
         return (frame(x, 330, 560, 380, col) + pill(x + 280, 315, lab, col) +
-                f'<text x="{x+280}" y="{560}" text-anchor="middle" font-family="SLB Display" font-size="120" fill="#f5eeff">{big}</text>'
+                f'<text x="{x+280}" y="{560}" text-anchor="middle" font-family="SLB Display" font-size="{min(120, int(500 / max(1, len(str(big)) * .56)))}" fill="#f5eeff">{big}</text>'
                 f'<text x="{x+280}" y="{640}" text-anchor="middle" font-family="SLB Mono" font-size="24" letter-spacing="2" fill="#cbb8ec">{small}</text>')
     items = [(f'<text x="960" y="200" text-anchor="middle" font-family="SLB UI" font-size="28" letter-spacing="6" fill="#8f86a8">{kicker}</text>', 0, 'fade'),
              (card(300, *left, '#2ce5c3'), .2, 'pop'), (card(1060, *right, '#ff2d95'), .9, 'pop'),
@@ -109,9 +109,10 @@ def panel_compare(t0, t1, kicker, left, right, foot='', acc='#a646ff'):
     return sh
 
 def panel_quote(t0, t1, kicker, line1, line2='', acc='#a646ff'):
+    f1 = min(60, int(1120 / max(1, len(line1) * .6))); f2 = min(38, int(1500 / max(1, len(line2) * .62))); cw = f2 * .9
     items = [(frame(360, 380, 1200, 300, acc), 0, 'fade'), (pill(960, 365, kicker, acc), .1, 'pop'),
-             (f'<text x="960" y="{520 if line2 else 550}" text-anchor="middle" font-family="SLB UI" font-size="60" letter-spacing="3" fill="#f5eeff">{line1}</text>', .2, 'focus')]
-    if line2: items.append((f'<g><rect x="{960 - len(line2)*17 - 30}" y="565" width="{len(line2)*34 + 60}" height="66" rx="8" fill="#ff2d95"/><text x="960" y="611" text-anchor="middle" font-family="SLB UI" font-size="38" letter-spacing="3" fill="#ffffff">{line2}</text></g>', .9, 'stamp'))
+             (f'<text x="960" y="{520 if line2 else 550}" text-anchor="middle" font-family="SLB UI" font-size="{f1}" letter-spacing="3" fill="#f5eeff">{line1}</text>', .2, 'focus')]
+    if line2: items.append((f'<g><rect x="{960 - len(line2)*cw/2 - 30}" y="565" width="{len(line2)*cw + 60}" height="66" rx="8" fill="#ff2d95"/><text x="960" y="611" text-anchor="middle" font-family="SLB UI" font-size="{f2}" letter-spacing="3" fill="#ffffff">{line2}</text></g>', .9, 'stamp'))
     return panel_shot(t0, t1, items, name='cita')
 
 def panel_map_mx(t0, t1, lab, acc='#a646ff'):

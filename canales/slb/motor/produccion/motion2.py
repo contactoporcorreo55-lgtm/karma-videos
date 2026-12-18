@@ -177,7 +177,7 @@ def neon(t0, t1, title='', icons=(), tag_l='', tag_r='', items=(), name='neon'):
     n = len(icons); gap = 400 if n <= 3 else 330
     for k, (kind, lab, x_, t) in enumerate(icons):
         cx = 960 + (k - (n - 1) / 2) * gap
-        it.append((line_icon(kind, cx, 540, 1.75) + f'<text x="{cx}" y="760" text-anchor="middle" font-family="SLB UI" font-size="42" letter-spacing="3" fill="#ffffff">{lab}</text>', t, 'pop'))
+        it.append((line_icon(kind, cx, 540, 1.75) + f'<text x="{cx}" y="760" text-anchor="middle" font-family="SLB UI" font-size="{min(42, int(gap * .86 / max(1, len(lab) * .68)))}" letter-spacing="2" fill="#ffffff">{lab}</text>', t, 'pop'))
         if x_: it.append((cross(cx, 540, 120), t + .45, 'stamp'))
     it += list(items)
     sh = Shot(t0, t1, neon_bg(), [LS(s, t, a) for s, t, a in it], cam=(1.0, 1.05, (.5, .52), (.5, .5)), name=name)
