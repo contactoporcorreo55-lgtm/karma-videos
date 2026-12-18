@@ -309,7 +309,7 @@ def can_svg(x, y, s=1.0, col='#1d4fb8', label='PEPSI'):
             f'<rect x="-70" y="-150" width="22" height="300" rx="10" fill="#ffffff" opacity=".22"/>'
             f'<text x="0" y="20" text-anchor="middle" font-family="Anton" font-size="70" fill="#ffffff" transform="rotate(-90)">{label}</text></g>')
 def badge_svg(x, y, s=1.0, label='PepsiCo', col='#0b2a2e', ink='#ffffff', acc='#3DFFB0'):
-    w = max(380, len(label) * 46)
+    w = max(380, len(label) * 60 + 90)
     return (f'<g transform="translate({x},{y}) scale({s})"><rect x="{-w/2}" y="-110" width="{w}" height="220" rx="28" fill="{col}" stroke="{acc}" stroke-width="6"/>'
             f'<text x="0" y="30" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="84" fill="{ink}">{label}</text></g>')
 SD_PROD = {

@@ -439,6 +439,8 @@ def real_slot(t0, t1, num, fname, desc, overlay=None, name=''):
 # ------------------------------------------------------------------ overlays (screen space) para material real
 def ov_text(txt, y=540, size=190, col='#f4fff9', t_in=.1, anim='stamp', font_='anton', glow=0, shadow=14):
     t = text_tile(txt, font_, size, col, 2, glow=glow, shadow=shadow)
+    if t.shape[1] > 1640:
+        t = text_tile(txt, font_, int(size * 1640 / t.shape[1]), col, 2, glow=glow, shadow=shadow)
     return Layer({'img': t, 'x': 960 - t.shape[1] / 2, 'y': y - t.shape[0] / 2}, t_in, anim, .35, world=False)
 def ov_sticker(txt, x, y, bg=LIMA, col='#0b1f17', t_in=.6, rot=-6, size=58):
     t = text_tile(txt, 'pm', size, col)

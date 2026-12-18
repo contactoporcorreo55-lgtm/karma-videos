@@ -79,3 +79,13 @@ Antes de construir cada video, leer las últimas 5 fichas. Ningún punto se repi
 - Textos centrados y sin amontonar, 1080p.
 - Material del editor siempre "vestido": marco con esquinas, título grande encima, sticker, ícono/flecha, etiqueta y logo BEM FEITO abajo a la derecha. Todo va en la pista única de overlays.
 - Reparto 60% Claude / 40% editor.
+
+## Polishop (publica 20-dic-2026) — ficha
+- Narración 17:57 → video 17:59 (1079 s). 280 planos, 111 tomas reales (~41%) / ~59% Claude.
+- Estilo dinámico ref. Prime: `polkit.py` nuevo (side_cards con escenario + tarjetas laterales, prop_scene, TV con anuncio "LIGUE JÁ!", tienda POLISHOP abierta/cerrada, shopping, celular comparando precios, sillas de jurado, monedas, calendario).
+- Variación vs Doritos: apertura en hero "MAIO 2024" + contador R$ 30; capítulos con tarjetas laterales en vez de pasillo; acordes Em-C-G-D a 104 bpm; CTA comentarios en 7:16 y 17:06, suscripción 2:49, 10:58 y 17:28.
+- Tomas extra: lista `EXTRA` anclada a frases internas (plan() la busca con after=0) para llegar al 40% sin tocar la secuencia principal.
+- SFX nuevo: teclado (typing) en citas, neón, títulos y textos de tomas reales.
+- Correcciones: ov_text se reduce solo si pasa de 1640 px; badge_svg más ancho; cuidado con "<" dentro de textos SVG (rompe rsvg).
+- Tono sección fundador: sin foto ni bienes; citas atribuidas y "cabe recurso"; afirmaciones del fundador como tarjetas atribuidas, no como cita textual.
+- Con dos renders + audio a la vez el kernel mató un proceso (memoria): correr audio.py después de los trozos.

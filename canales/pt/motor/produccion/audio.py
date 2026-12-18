@@ -1,7 +1,7 @@
 import numpy as np, wave, json, subprocess
-from shotlist_dor import build
+from shotlist_pol import build
 from engine import split_long, Layer, SubShot
-SR = 48000; DUR = 1123.0
+SR = 48000; DUR = 1079.0
 rng = np.random.default_rng(3)
 def env(n, a=.005, r=.2):
     t = np.arange(n) / SR; e = np.minimum(1, t / a) * np.exp(-t / r); return e
@@ -71,6 +71,8 @@ def crunch(d=1.0, vol=.08):
 def tick(f, vol=.12):
     n = int(.05 * SR); t = np.arange(n) / SR
     return (np.sin(2 * np.pi * f * t) + .3 * bandnoise(n, 3000, 9000)) * env(n, .0008, .012) * vol
+def typing(t0, n=9, gap=.055, vol=.07):
+    for j in range(n): add(t0 + j * gap + rng.uniform(0, .015), tick(rng.choice([2400, 2700, 3100]), vol))
 trk = np.zeros(int(DUR * SR) + SR * 3, np.float32)
 _last = {}
 def add2(kind, t, sig, gap=.09):
@@ -106,6 +108,8 @@ for s in subs:
             elif L.anim == 'up': add2('up', t, sweep(.25, 2500, 9000, .05), .25)
         elif L.__class__.__name__ == 'Fn' and getattr(s, 'kind', '') == 'datacard' and 'counter_sfx' not in (s.hud or {}):
             add2('crunch', s.t0 + .1, crunch(1.0, .06), 1)
+    if getattr(s, 'typing', False) or getattr(s, 'kind', '') in ('neon', 'title_card'): typing(s.t0 + .35, 12)
+    elif getattr(s, 'real', None): typing(s.t0 + .3, 7, .05, .05)
     h = s.hud or {}
     for k in ('counter', 'counter2', 'counter_sfx'):
         if k in h:
@@ -116,9 +120,9 @@ for s in subs:
     if 'lower' in h: add2('low', s.t0 + .3, sweep(.35, 1000, 6000, .07))
 # assinatura final
 from anchors import find
-add(find('Bem feito', 1110)[0] - .05, sting(.38))
+add(find('Bem feito', 1060)[0] - .05, sting(.38))
 # cama musical suave (pad) — trilha própria sintetizada
-chords = [(73.4, 146.8, 174.6, 220.0), (58.3, 116.5, 174.6, 233.1), (87.3, 130.8, 174.6, 261.6), (65.4, 130.8, 196.0, 261.6)]  # Dm-Bb-F-C (Doritos)
+chords = [(82.4, 164.8, 196.0, 246.9), (65.4, 130.8, 164.8, 196.0), (98.0, 146.8, 196.0, 246.9), (73.4, 146.8, 185.0, 220.0)]  # Em-C-G-D (Polishop)
 pad = np.zeros(len(trk), np.float32)
 seg = int(10 * SR)
 for i in range(0, len(trk), seg):
@@ -129,7 +133,7 @@ for i in range(0, len(trk), seg):
 
 pad = pad / np.abs(pad).max() * .06
 # pulso suave (tique abafado a 96 bpm) — diferencia a cama do Doritos
-beat = int(SR * 60 / 96); tk = np.sin(2 * np.pi * 60 * np.arange(int(.12 * SR)) / SR) * env(int(.12 * SR), .003, .05)
+beat = int(SR * 60 / 104); tk = np.sin(2 * np.pi * 60 * np.arange(int(.12 * SR)) / SR) * env(int(.12 * SR), .003, .05)
 for i in range(0, len(pad) - len(tk), beat): pad[i:i + len(tk)] += tk * .035
 def ks(f, d=.7):
     n = int(d * SR); N = int(SR / f); buf = rng.uniform(-1, 1, N); out = np.zeros(n)
@@ -137,7 +141,7 @@ def ks(f, d=.7):
         out[i] = buf[i % N]; buf[i % N] = .5 * (buf[i % N] + buf[(i + 1) % N]) * .996
     return out * env(n, .002, .35)
 plk = {}
-step = 60 / 96 / 2
+step = 60 / 104 / 2
 for i in range(int(DUR / step)):
     t = i * step; ch = chords[int(t * SR) // seg % 4]; f = ch[1:][i % 3] * (2 if (i // 3) % 2 else 1)
     if f not in plk: plk[f] = ks(f)
