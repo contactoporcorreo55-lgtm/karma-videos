@@ -21,28 +21,29 @@ def enc(path, frames_iter, n):
 def blank(path, n):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=black@0.0:s={W}x{H}:r={FPS},format=argb', '-frames:v', str(n),
                     '-c:v', 'qtrle', '-pix_fmt', 'argb', path], check=True)
-parts = []; cur = 0; k = 0
-reals = [s for s in shots if getattr(s, 'real', None)]
-for s in reals:
-    f0, f1 = int(round(s.t0 * FPS)), int(round(s.t1 * FPS))
-    if f0 > cur:
-        pth = f'{OUT}/g_{k:03d}.mov'; blank(pth, f0 - cur); parts.append(pth); k += 1
-    n = f1 - f0
-    def gen(s=s, n=n):
-        for i in range(n):
-            fr = np.zeros((H, W, 4), np.uint8)
-            lt = i / FPS
-            for L in s.screen: L.draw(fr, lt, s.t1 - s.t0)
-            yield fr
-    pth = f'{OUT}/r_{k:03d}.mov'; enc(pth, gen(), n); parts.append(pth); k += 1
-    cur = f1
-if NF > cur:
-    pth = f'{OUT}/g_{k:03d}.mov'; blank(pth, NF - cur); parts.append(pth)
-with open(f'{OUT}/lista.txt', 'w') as fh:
-    for p_ in parts: fh.write(f"file '{os.path.basename(p_)}'\n")
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/lista.txt', '-c', 'copy',
-                'out/TEXTOS_ENCIMA_transparencia_PizzaHut.mov'], check=True)
-print('overlay track ok', len(parts))
+if not os.environ.get('SKIP_OV'):
+    parts = []; cur = 0; k = 0
+    reals = [s for s in shots if getattr(s, 'real', None)]
+    for s in reals:
+        f0, f1 = int(round(s.t0 * FPS)), int(round(s.t1 * FPS))
+        if f0 > cur:
+            pth = f'{OUT}/g_{k:03d}.mov'; blank(pth, f0 - cur); parts.append(pth); k += 1
+        n = f1 - f0
+        def gen(s=s, n=n):
+            for i in range(n):
+                fr = np.zeros((H, W, 4), np.uint8)
+                lt = i / FPS
+                for L in s.screen: L.draw(fr, lt, s.t1 - s.t0)
+                yield fr
+        pth = f'{OUT}/r_{k:03d}.mov'; enc(pth, gen(), n); parts.append(pth); k += 1
+        cur = f1
+    if NF > cur:
+        pth = f'{OUT}/g_{k:03d}.mov'; blank(pth, NF - cur); parts.append(pth)
+    with open(f'{OUT}/lista.txt', 'w') as fh:
+        for p_ in parts: fh.write(f"file '{os.path.basename(p_)}'\n")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/lista.txt', '-c', 'copy',
+                    'out/TEXTOS_ENCIMA_transparencia_PizzaHut.mov'], check=True)
+    print('overlay track ok', len(parts))
 
 # ---------- 2) mapa de tiempos ----------
 KIND = _S.KIND_ES if hasattr(_S, 'KIND_ES') else {}
@@ -70,7 +71,7 @@ with open('out/mapa_de_tiempos.csv', 'w', newline='') as fh:
     c = csv.writer(fh)
     c.writerow([f'MAPA DE TIEMPOS — Ya Les Tocó · Pizza Hut · {int(END//60)}:{int(END%60):02d} · 30 fps · 1920x1080 · ~40 % material real / ~60 % animación'])
     c.writerow(['CÓMO ARMAR EN FILMORA: V1 = video completo en 00:00. V2 = tus tomas reales (pantalla completa, inicio y duración exactos de cada fila TOMA REAL). '
-                'V3 = TEXTOS_ENCIMA_transparencia_PizzaHut.mov en 00:00 (un solo archivo: ya trae todos los textos, stickers y botones de tus tomas, sincronizados).'])
+                'V3 = PISTA_UNICA_OVERLAYS_PizzaHut_1080p.webm en 00:00 (un solo archivo: ya trae todos los textos, stickers, marco y botones de tus tomas, sincronizados).'])
     c.writerow([])
     c.writerow(['Nº', 'Inicio (mm:ss.cc)', 'Fin', 'Duración (s)', 'Qué va', 'Qué debe verse', 'Lo que ya va encima (pista V3)', 'Puedes agregar', 'Narración'])
     c.writerows(rows)

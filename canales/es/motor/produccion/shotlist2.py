@@ -503,7 +503,7 @@ def build(window=None):
             continue
         if not inside(t0, t1):
             shots.append(Dummy(t0, t1, name=str(ph))); continue
-        R.seed(int(t0 * 1000))
+        R.seed(int(t0 * 1000)); import scenes as _sc; _sc._ci[0] = int(t0 * 7)
         sh = fn(t0, t1)
         sh.name = sh.name or str(ph); sh.anchor = ph
         # íconos automáticos por palabra clave (si el plano no tiene ya íconos)

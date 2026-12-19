@@ -148,7 +148,8 @@ LAYOUTS = ['A', 'B', 'C', 'D']
 _li = [0]
 def real_rich(t0, t1, num, fname, desc, text=None, icon=None, lo=None, ct=None, st=None, co=None, sub=None, com=None, layout=None):
     """Toma real a pantalla completa (sin recuadros que tapar). Encima: texto + ícono + etiqueta, con 4 composiciones que rotan."""
-    lay = layout or LAYOUTS[_li[0] % 4]; _li[0] += 1
+    # determinista por número de espacio (igual en el render por partes y en la pista de overlays)
+    lay = layout or (LAYOUTS[(int(num) - 1) % 4] if str(num).isdigit() else LAYOUTS[_li[0] % 4]); _li[0] += 1
     ov = []
     if ct: ov.append(ov_hud(counter=(ct[0], ct[1], .25, 170)))
     if text:
