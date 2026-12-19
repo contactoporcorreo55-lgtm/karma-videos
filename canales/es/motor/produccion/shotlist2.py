@@ -354,10 +354,10 @@ S = [
 ("Y en el próximo vídeo", RM('impresora_casera_imprimiendo', 'Impresora casera imprimiendo una hoja o cartucho de tinta en la mano (sin marcas).', 'home printer printing ink cartridge', text='PRÓXIMO VIDEO', icon='question')),
 ("impresora casi regalada", lambda a, b: stage_cards(a, b, ('LA IMPRESORA', 'REGALADA', 'CASI', 'g'), ('LA TINTA', 'ORO', 'COMO SI FUERA', 'r'), 'EL PRÓXIMO VIDEO', '', mascot=False)),
 ("Suscríbete para no perdértelo", lambda a, b: W(lambda a_, b_: mascot_scene(a_, b_, 'NO TE LO PIERDAS', '', 'smug'), SUB(.3))(a, b)),
-("Dos hermanos empezaron con 600", lambda a, b: deco(film(a, b, '$600', 'DOS HERMANOS Y UN TECHO ROJO', 'PLAY', '1958'), [('roof', 1650, 300, 180)])),
-("Casi 70 años después", lambda a, b: title_card(a, b, 'CASI 70 AÑOS DESPUÉS,\nLA CASA YA ES DE OTRO', 'roof')),
-("Porque ninguna marca es demasiado", lambda a, b: title_card(a, b, 'NINGUNA MARCA ES\nDEMASIADO GRANDE…', 'street_plain')),
-("para que algún día le toque", lambda a, b: title_card(a, b, 'YA LES TOCÓ.', 'roof_closed', flash=True)),
+("Dos hermanos empezaron con 600", lambda a, b: deco(paper(a, b, '1958', '$600 PRESTADOS Y UN TECHO ROJO', []), [('bills', 620, 620, 240), ('roof', 1300, 620, 260)])),
+("Casi 70 años después", lambda a, b: deco(scene(a, b, 'roof', []), [], [('CASI 70 AÑOS DESPUÉS', 960, 300)])),
+("Porque ninguna marca es demasiado", lambda a, b: deco(scene(a, b, 'roof_closed', []), [], [('NINGUNA MARCA ES DEMASIADO GRANDE…', 960, 290, '#FF3448')])),
+("para que algún día le toque", ST(lambda a, b: mascot_scene(a, b, 'YA LES TOCÓ.', '', 'smug', flash=True), 'VENDIDA', 1450, 420, .9, 96)),
 ]
 
 def _icon_svg(name, s=1.0):

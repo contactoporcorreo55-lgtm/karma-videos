@@ -71,5 +71,7 @@ Ficha de variación (distinta a KFC y McDonald's):
 7. Música: pulso oscuro en sol menor, 104 bpm (McD fa menor 96, KFC re menor 88).
 8. Gráficas: lista tachada (nueva, protagonista), letrero de 8 letras, barras de ventas y restaurantes 2017, barras de aperturas 2023–2025, dona 1/5 y 12 %, ticket de la venta y de la compra de Flynn, mapas EE. UU./mundo/México/España.
 9. Motion graphic protagonista: lista tachada + techo rojo dibujado (escenarios nuevos: restaurante de techo rojo, comedor familiar, local de reparto).
+10. Cierre (corregido el 19-dic con la guía anti-desmonetización): KFC y McD cerraban igual (película con precio → títulos "70 años después" / "ninguna marca…" / "YA LES TOCÓ."). Pizza Hut cierra con papel 1958 → techo rojo encendido → techo rojo cerrado con etiqueta → mascota + sello VENDIDA. No volver a cerrar con títulos.
+11. Título: estructura fuera de la fórmula "A [Marca] (por fin) le está llegando su KARMA…" (usada en KFC y McD). Opciones entregadas al dueño: «[Marca] se lo buscó (y …)», contraste antes/ahora, el error concreto.
 Novedades v3 (referencia "Prime", solo el dinamismo): marco de marca + destello rojo al entrar en cada toma real, etiqueta de sección arriba a la izquierda, palabras eco en primeros planos, 18 cortes por minuto, sonido en cada etiqueta, tachado y transición.
 Narración: se recortaron 9 fallas de la voz (6:47, 8:15, 9:51, 12:40, 12:59, 13:10, 15:52, 18:13 y 18:27 aprox. del audio original) y una frase repetida ("un gigante dentro del gigante").
