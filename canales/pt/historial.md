@@ -89,3 +89,25 @@ Antes de construir cada video, leer las últimas 5 fichas. Ningún punto se repi
 - Correcciones: ov_text se reduce solo si pasa de 1640 px; badge_svg más ancho; cuidado con "<" dentro de textos SVG (rompe rsvg).
 - Tono sección fundador: sin foto ni bienes; citas atribuidas y "cabe recurso"; afirmaciones del fundador como tarjetas atribuidas, no como cita textual.
 - Con dos renders + audio a la vez el kernel mató un proceso (memoria): correr audio.py después de los trozos.
+
+### 2026-12-20 · Polishop — v2 (19-dic) tras la desmonetización del canal principal en español
+Se rehízo la estructura de edición porque la v1 repetía patrones de Doritos. La narración no se tocó.
+- **Título:** propuesto "A Polishop tinha 280 lojas… o que deu errado?" (cifra + pregunta, fuera de la familia karma). Lo decide el usuario.
+- **1. Apertura:** toma real del fórum de São Paulo con "MAIO DE 2024", luego sello "JUSTIÇA DE SÃO PAULO / COBRANÇA" en papel. (Doritos: fecha gigante sobre película; Garoto: escena HUMANO de calle.)
+- **2. Proporción:** ~45 % material real (126 tomas) / ~55 % Claude. (Doritos ~40/60.)
+- **3. Bloques:** origen 1:22 · Erro 1 2:59 · Erro 2 5:18 · Erro 3 7:35 · karma 9:46 · fundador 11:02 · consumidor 13:06 · otro lado 14:28 · los dos números 15:50 · adelanto 17:16.
+- **4. Duración de planos:** sorteada, entre 1,3 y 4,8 s (seed 2012), con zonas de 2,2 s (0–5 min), 2,9 s (5–10), 3,6 s (10–15) y 3,2 s (final). Cámara sorteada por subplano: acercamiento, alejamiento, paneo izq./der., tilt, deriva; nunca dos iguales seguidos. (Doritos: 2,5 s fijos hasta el min 8 y 3,5 s después, PUNCH en ciclo.)
+- **5. Capítulos:** Erro 1 = cuadrícula, Erro 2 = papel, Erro 3 = película (Doritos: película, cuadrícula, papel). "Aqui começa o karma" = tienda apagada en escenario + whip (Doritos: tarjeta en cuadrícula + glitch).
+- **6. Transiciones:** sorteadas (~16 % whip, ~8 % glitch, nunca dos seguidas); Doritos: whip fijo cada 3 cortes.
+- **7. Interacción:** comentarios 7:16 (40 %) y 17:06; suscribirse 2:49, 10:58 y 17:28. Las marca la narración: los guiones nuevos deben moverlas.
+- **8. Música:** Em–C–G–D cada 6 s, pad con trémolo, bombo en 1 y 3 + shaker, marimba sincopada, 104 bpm (Doritos: Dm–Bb–F–C cada 10 s, tique cada tiempo y arpegio Karplus-Strong, 96 bpm).
+- **9. Gráficas y recursos nuevos:** tarjetas laterales con escenario, TV "LIGUE JÁ!", tienda abierta/cerrada, sillas de jurado, celular comparando precios, monedas.
+- **Cierre:** tienda con persianas bajadas + "BEM FEITO." (Doritos: tarjeta en cuadrícula).
+
+## Títulos del canal (19-dic, propuesta al usuario)
+| Video | Título | Estructura |
+|---|---|---|
+| Garoto (publicado) | A Garoto (finalmente) está recebendo o seu KARMA… | karma llegando (se queda: es el único publicado) |
+| Doritos | Doritos pediu por isso (e agora está pagando)… | se lo buscó |
+| Polishop | A Polishop tinha 280 lojas… o que deu errado? | cifra + pregunta (fuera de karma) |
+| Gillette | O karma alcançou a Gillette (até no Brasil)… | el karma alcanzó a |

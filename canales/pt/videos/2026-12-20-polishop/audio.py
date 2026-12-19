@@ -124,29 +124,38 @@ add(find('Bem feito', 1060)[0] - .05, sting(.38))
 # cama musical suave (pad) — trilha própria sintetizada
 chords = [(82.4, 164.8, 196.0, 246.9), (65.4, 130.8, 164.8, 196.0), (98.0, 146.8, 196.0, 246.9), (73.4, 146.8, 185.0, 220.0)]  # Em-C-G-D (Polishop)
 pad = np.zeros(len(trk), np.float32)
-seg = int(10 * SR)
+seg = int(6 * SR)  # Polishop: acorde muda a cada 6 s (Doritos: 10 s)
 for i in range(0, len(trk), seg):
     ch = chords[(i // seg) % 4]; n = min(seg + SR, len(trk) - i); tt = np.arange(n) / SR
-    s = sum(np.sin(2 * np.pi * f * tt + k) * (0.5 if k else 1) for k, f in enumerate(ch))
-    e = np.minimum(1, tt / 1.5) * np.minimum(1, (n / SR - tt) / 1.5)
+    trem = 1 + .25 * np.sin(2 * np.pi * .35 * tt)
+    s = sum((np.sin(2 * np.pi * f * tt + k) + .3 * np.sin(4 * np.pi * f * tt) + .12 * np.sin(6 * np.pi * f * tt)) * (0.5 if k else 1) for k, f in enumerate(ch)) * trem
+    e = np.minimum(1, tt / 1.0) * np.minimum(1, (n / SR - tt) / 1.0)
     pad[i:i + n] += s * e
-
-pad = pad / np.abs(pad).max() * .06
-# pulso suave (tique abafado a 96 bpm) — diferencia a cama do Doritos
-beat = int(SR * 60 / 104); tk = np.sin(2 * np.pi * 60 * np.arange(int(.12 * SR)) / SR) * env(int(.12 * SR), .003, .05)
-for i in range(0, len(pad) - len(tk), beat): pad[i:i + len(tk)] += tk * .035
-def ks(f, d=.7):
-    n = int(d * SR); N = int(SR / f); buf = rng.uniform(-1, 1, N); out = np.zeros(n)
-    for i in range(n):
-        out[i] = buf[i % N]; buf[i % N] = .5 * (buf[i % N] + buf[(i + 1) % N]) * .996
-    return out * env(n, .002, .35)
-plk = {}
-step = 60 / 104 / 2
+pad = pad / np.abs(pad).max() * .055
+# Polishop: bumbo grave só nos tempos 1 e 3 + chocalho nos contratempos (Doritos: tique a cada tempo)
+beat = 60 / 104
+kn = int(.18 * SR); kt = np.arange(kn) / SR
+kick = np.sin(2 * np.pi * (55 + 60 * np.exp(-kt * 30)) * kt) * env(kn, .002, .12)
+shn = int(.05 * SR); shaker = rng.uniform(-1, 1, shn) * env(shn, .002, .03)
+for i in range(int(DUR / beat)):
+    j = int(i * beat * SR)
+    if j + kn >= len(pad): break
+    if i % 2 == 0: pad[j:j + kn] += kick * .045
+    k = int((i + .5) * beat * SR)
+    if k + shn < len(pad): pad[k:k + shn] += shaker * (.010 if i * beat < 480 else .006)
+# marimba sincopada (Doritos: arpejo Karplus-Strong em colcheias)
+def marimba(f, d=.5):
+    n = int(d * SR); tt = np.arange(n) / SR
+    return (np.sin(2 * np.pi * f * tt) * np.exp(-tt * 7) + .35 * np.sin(2 * np.pi * 4 * f * tt) * np.exp(-tt * 22)) * env(n, .001, .3)
+mar = {}
+pattern = [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0]
+step = beat / 4
 for i in range(int(DUR / step)):
-    t = i * step; ch = chords[int(t * SR) // seg % 4]; f = ch[1:][i % 3] * (2 if (i // 3) % 2 else 1)
-    if f not in plk: plk[f] = ks(f)
-    v = .018 * (1.0 if t < 480 else .75) * (1 if i % 2 == 0 else .6)
-    j = int(t * SR); x = plk[f]; pad[j:j + len(x)] += x[:len(pad) - j] * v
+    if not pattern[i % 16]: continue
+    t = i * step; ch = chords[int(t * SR) // seg % 4]; f = ch[1:][(i // 3) % 3] * 2
+    if f not in mar: mar[f] = marimba(f)
+    v = .02 * (1.0 if t < 480 else .7)
+    j = int(t * SR); x = mar[f]; pad[j:j + len(x)] += x[:len(pad) - j] * v
 def wr(name, x):
     x = np.clip(x, -1, 1); y = (x * 32767).astype(np.int16); st = np.stack([y, y], 1)
     w = wave.open(name, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(st.tobytes()); w.close()

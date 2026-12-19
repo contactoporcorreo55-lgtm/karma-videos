@@ -426,19 +426,57 @@ PUNCH = [(1.10, 1.14, (.48, .51), (.49, .51)), (1.14, 1.10, (.52, .5), (.51, .5)
          (1.12, 1.16, (.5, .52), (.5, .52)), (1.10, 1.06, (.47, .5), (.48, .5)), (1.12, 1.15, (.53, .48), (.52, .49))]
 
 DENSE_UNTIL = 0.0
+# Variação por vídeo (anti "conteúdo repetitivo"): durações com dispersão real e câmera sorteada.
+# VARY = None mantém o comportamento antigo. Ex.: VARY = dict(seed=20, zones=[(360, 2.3), (720, 3.0), (9999, 3.8)], lo=1.3, hi=4.8)
+VARY = None
+def _cam_random(r):
+    kind = r.choice(['push', 'pull', 'panL', 'panR', 'tiltU', 'tiltD', 'drift', 'push'])
+    z = 1.04 + r.random() * .10; dz = .03 + r.random() * .05
+    c = (.5, .5)
+    if kind == 'push': return (z, min(1.16, z + dz), c, (.5 + r.uniform(-.02, .02), .5 + r.uniform(-.02, .02)))
+    if kind == 'pull': return (min(1.16, z + dz), z, c, c)
+    if kind == 'panL': return (1.12, 1.12, (.54, .5), (.46, .5))
+    if kind == 'panR': return (1.12, 1.12, (.46, .5), (.54, .5))
+    if kind == 'tiltU': return (1.12, 1.13, (.5, .54), (.5, .47))
+    if kind == 'tiltD': return (1.12, 1.13, (.5, .46), (.5, .53))
+    return (1.06, 1.08, (.49, .5), (.51, .5))
+def _durs(d, tg, lo, hi, r):
+    n = max(1, int(round(d / tg)))
+    if n == 1: return [d]
+    w = [r.lognormvariate(0, .38) for _ in range(n)]; sw = sum(w)
+    ds = [d * x / sw for x in w]
+    for _ in range(6):
+        ds = [min(hi, max(lo, x)) for x in ds]; k = d / sum(ds); ds = [x * k for x in ds]
+    return ds
 def split_long(shots, maxd=4.6, target=3.5):
     out = []; k = 0
+    r = random.Random(VARY['seed']) if VARY else None
+    lastcam = None
     for s in shots:
         d = s.t1 - s.t0
-        md, tg = (3.3, 2.5) if s.t0 < DENSE_UNTIL else (maxd, target)
+        if VARY:
+            tg = next(t for until, t in VARY['zones'] if s.t0 < until); md = min(VARY['hi'], tg * 1.45)
+        else:
+            md, tg = (3.3, 2.5) if s.t0 < DENSE_UNTIL else (maxd, target)
         if d <= md or getattr(s, 'real', None) or getattr(s, 'nosplit', False):
             out.append(s); continue
-        n = int(math.ceil(d / tg)); step = d / n
+        if VARY:
+            ds = _durs(d, tg, VARY['lo'], VARY['hi'], r)
+            bounds = [s.t0]
+            for x in ds: bounds.append(bounds[-1] + x)
+            bounds[-1] = s.t1
+        else:
+            n = int(math.ceil(d / tg)); step = d / n; bounds = [s.t0 + i * step for i in range(n + 1)]
         s.t1_full = s.t1; prev = None
-        for i in range(n):
-            a, b = s.t0 + i * step, s.t0 + (i + 1) * step
+        for i in range(len(bounds) - 1):
+            a, b = bounds[i], bounds[i + 1]
             if i == 0:
                 sub = SubShot(s, a, b, s.cam, None, 0.6); sub.flash = s.flash
+            elif VARY:
+                cam = _cam_random(r)
+                while lastcam is not None and cam[2:] == lastcam[2:]: cam = _cam_random(r)
+                lastcam = cam
+                sub = SubShot(s, a, b, cam, prev, 1.0)
             else:
                 sub = SubShot(s, a, b, PUNCH[k % len(PUNCH)] if i % 2 == 1 else s.cam, prev, 1.0); k += 1
             prev = sub.endstate(); out.append(sub)

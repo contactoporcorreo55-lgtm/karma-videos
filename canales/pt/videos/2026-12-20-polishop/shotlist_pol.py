@@ -8,6 +8,7 @@ from mgkit import *
 from polkit import *
 counter_card = counter_hero; stamps_should_be = None
 engine.DENSE_UNTIL = 480.0
+engine.VARY = dict(seed=2012, zones=[(300, 2.2), (600, 2.9), (900, 3.6), (99999, 3.2)], lo=1.3, hi=4.8)
 
 P = "Pexels/Pixabay (licencia libre)"; PROP = "Grabación propia del editor"; WM = "Wikimedia Commons (revisar licencia CC)"
 KIT = "Sala de prensa Polishop (crédito 'Polishop/Divulgação')"
@@ -160,8 +161,8 @@ def thousands(v): return f'{int(v):,}'.replace(',', '.') + '+'
 
 S = [
 # ================= GANCHO 0:00–1:22 (máxima densidad) =================
-("Maio de 2024", lambda a, b: hero(a, b, 'MAIO 2024', 'SÃO PAULO', 'calendar' if False else 'clock', AMAR_, flash=True)),
-("Segundo o Portal Metrópoles", RM('forum_justica_sp', 'jpg', 'Fachada de un fórum / tribunal de justicia en São Paulo (foto libre, sin personas identificables).', 'Fórum João Mendes Júnior São Paulo fachada', WM, IMP, LO('JUSTIÇA DE SÃO PAULO', 'PROCESSO DE COBRANÇA'), T('MAIO DE 2024', 540, 170, col='#FFD23F'))),
+("Maio de 2024", RM('forum_justica_sp', 'jpg', 'Fachada de un fórum / tribunal de justicia en São Paulo (foto libre, sin personas identificables).', 'Fórum João Mendes Júnior São Paulo fachada', WM, IMP, T('MAIO DE 2024', 540, 190, col='#FFD23F'), ST('São Paulo', 1450, 820, t_in=.6))),
+("Segundo o Portal Metrópoles", lambda a, b: stamp_icon(a, b, 'JUSTIÇA DE SÃO PAULO', 'law', 'COBRANÇA')),
 ("fez uma busca nas contas bancárias", lambda a, b: prop_scene(a, b, 'BUSCA NAS CONTAS', search_svg(), 'PROCESSO DE COBRANÇA', sticker='ordem da Justiça')),
 ("de um dos empresários mais conhecidos", lambda a, b: prop_scene(a, b, 'UM EMPRESÁRIO DA TV', tv_svg(960, 620, 1.3, content='<text y="25" text-anchor="middle" font-family="Anton" font-size="90" fill="#3DFFB0">?</text>'), 'DOS MAIS CONHECIDOS DO BRASIL')),
 ("A dívida cobrada passava de", lambda a, b: counter_card(a, b, 0, 24, 'R$ {} MILHÕES', 'A DÍVIDA COBRADA', 'MAIS DE', bg='filme')),
@@ -211,7 +212,7 @@ S = [
 ("No final do vídeo, eu vou te mostrar", lambda a, b: side_cards(a, b, 'PROMETIDO × ENTREGUE', ('2026', 'PROMETEU', '?', AMAR_), ('2026', 'ENTREGOU', '?', CORAL_), 'bust')),
 ("Se você gosta de entender", withscreen(RM('shopping_corredor_movimento', 'mp4', 'Corredor de shopping con gente caminando (time-lapse o cámara lenta, sin caras en primer plano).', 'shopping center corredor pessoas time lapse', P, IMP, CO('TODA SEMANA, UM KARMA')), SUB(1.2))),
 # ================= ERRO 1 (película) 2:59–5:18 =================
-("Erro número 1", lambda a, b: chapter(a, b, '1', 'COBRAR PELA NOVIDADE', 'filme')),
+("Erro número 1", lambda a, b: chapter(a, b, '1', 'COBRAR PELA NOVIDADE', 'grid')),
 ("O modelo da Polishop tinha uma base", lambda a, b: neon(a, b, 'bar', 'Uma base', 'invisível.', LIMA)),
 ("o cliente brasileiro não tinha como comparar", lambda a, b: side_cards(a, b, 'SEM COMO COMPARAR', ('NA TV', 'VIU', 'DE MADRUGADA', AMAR_), ('NO SHOPPING', 'COMPROU', 'E PRONTO', MENTA_), 'bust')),
 ("Não existia um aplicativo", lambda a, b: prop_scene(a, b, 'SEM APLICATIVO', phone(960, 600, 1.3) + '<g transform="translate(960,600)"><path d="M-170,-170 L170,170 M170,-170 L-170,170" stroke="#FF4F5E" stroke-width="22" stroke-linecap="round"/></g>', 'NENHUM COMPARADOR NO BOLSO')),
@@ -241,7 +242,7 @@ S = [
 ("A loja que vendia novidade virou vitrine", lambda a, b: stamp_icon(a, b, 'A LOJA DA NOVIDADE', 'store', 'VITRINE')),
 ("Mas esse foi só o começo", lambda a, b: neon(a, b, 'down', 'Só o começo.', 'O 2º erro custava caro.', CORAL)),
 # ================= ERRO 2 (cuadrícula) 5:18–7:35 =================
-("Erro número 2", lambda a, b: chapter(a, b, '2', 'APOSTAR NO PONTO MAIS CARO', 'grid')),
+("Erro número 2", lambda a, b: chapter(a, b, '2', 'APOSTAR NO PONTO MAIS CARO', 'papel')),
 ("A Polishop não tinha franquias", lambda a, b: hero(a, b, '100%', 'LOJAS PRÓPRIAS · SEM FRANQUIAS', 'store', MENTA_)),
 ("cada uma das quase 300", lambda a, b: counter_card(a, b, 0, 300, 'QUASE {}', 'UNIDADES PRÓPRIAS', bg='mapa')),
 ("tinha aluguel de shopping", lambda a, b: seq(a, b, 'CADA LOJA PAGAVA', [('store', 'ALUGUEL'), ('bank', 'CONDOMÍNIO'), ('chart', 'PROMOÇÃO'), ('people', 'SALÁRIOS'), ('box', 'ESTOQUE')], 'grid')),
@@ -267,7 +268,7 @@ S = [
 ("Eu quero ver quantas", lambda a, b: seq(a, b, 'NOS COMENTÁRIOS', [('fire', 'AIR FRYERS'), ('box', 'PANELAS'), ('chip', 'GRILLS')], 'grid')),
 ("Porque o terceiro", lambda a, b: neon(a, b, 'bar', 'O terceiro erro', 'é o mais revelador.', LIMA)),
 # ================= ERRO 3 (papel) 7:35–9:46 =================
-("Erro número 3", lambda a, b: chapter(a, b, '3', 'PROMETER MAIS DO QUE O CAIXA AGUENTAVA', 'papel')),
+("Erro número 3", lambda a, b: chapter(a, b, '3', 'PROMETER MAIS DO QUE O CAIXA AGUENTAVA', 'filme')),
 ("Olha que dado curioso", lambda a, b: hero(a, b, '?', 'UM DADO CURIOSO', 'magnifier', AMAR_, size=380)),
 ("a Polishop faturou", lambda a, b: counter_card(a, b, 0, 1112, lambda v: f'R$ {v/1000:.3f} BI'.replace('.', ','), 'FATUROU EM 2023', 'PLANO DE RECUPERAÇÃO', bg='mapa', col='#3DFFB0')),
 ("Mais do que nos dois anos", RM('loja_cheia_clientes', 'mp4', 'Tienda de electrodomésticos con varios clientes comprando (banco).', 'loja cheia clientes comprando eletrodomésticos', P, IMP, T('VENDIA MAIS', 540, 170, col='#3DFFB0'))),
@@ -293,7 +294,7 @@ S = [
 ("Pensa nisso por um segundo", lambda a, b: closeup_word(a, b, 'stage', 'smug', 'PENSA.', AMAR_)),
 ("A empresa que", lambda a, b: side_cards(a, b, 'EM PARCELAS', ('O CLIENTE', '10X', 'NO CARTÃO', MENTA_), ('A POLISHOP', 'SOBREVIVÊNCIA', 'EM PARCELAS', CORAL_), 'bust')),
 # ================= O KARMA 9:46–11:02 =================
-("Aqui começa o karma", TR(lambda a, b: title_card(a, b, 'AQUI COMEÇA\nO KARMA', 'grid', flash=True), 'glitch')),
+("Aqui começa o karma", TR(lambda a, b: prop_scene(a, b, 'AQUI COMEÇA O KARMA', store_svg(960, 640, 1.1, lit=False), 'A LOJA QUE VENDIA O FUTURO', sticker='a conta chegou'), 'whip')),
 ("A primeira coisa que mudou foi a cadeira", lambda a, b: prop_scene(a, b, 'A CADEIRA', chair_svg(960, 640, 1.5), 'A PRIMEIRA COISA QUE MUDOU')),
 ("O homem que passou oito temporadas", RM('estudio_tv_vazio', 'mp4', 'Plató de TV vacío con luces apagándose (banco).', 'estúdio de TV vazio luzes apagando', P, IMP, T('8 TEMPORADAS', 540, 170))),
 ("ficou fora da nona temporada", lambda a, b: prop_scene(a, b, 'FORA DA 9ª TEMPORADA', chairs_row(True), 'SHARK TANK BRASIL', sticker='segundo a emissora')),
@@ -391,7 +392,7 @@ S = [
 ("A Polishop passou duas décadas", lambda a, b: prop_scene(a, b, 'PARECIA MÁGICA', magic_tv(), '20 ANOS NA TELA')),
 ("Mas a única mágica", lambda a, b: prop_scene(a, b, 'A MÁGICA QUE FALTOU', phone_price(960, 620, 1.0), 'IMPEDIR O CLIENTE DE COMPARAR')),
 ("Porque nenhuma marca", lambda a, b: title_card(a, b, 'NENHUMA MARCA É\nGRANDE DEMAIS…', 'stage')),
-("Bem feito", lambda a, b: title_card(a, b, 'BEM FEITO.', 'grid', flash=True)),
+("Bem feito", lambda a, b: prop_scene(a, b, 'BEM FEITO.', store_svg(960, 640, 1.1, closed=True), 'NENHUMA MARCA É GRANDE DEMAIS')),
 ]
 
 EXTRA = [
@@ -457,6 +458,24 @@ EXTRA += [
 ("produtos que pareciam mágica", RM('cozinha_brilho_produto', 'mp4', 'Electrodoméstico brillante girando bajo luz de estudio (banco), sin marca.', 'eletrodoméstico girando estúdio luz', P, DES, T('PARECIA MÁGICA', 540, 170, col='#FFD23F'))),
 ]
 
+EXTRA += [
+("ensinou o brasileiro a", RM('vitrine_novidades_cozinha', 'mp4', 'Vitrina con utensilios de cocina "novedosos" iluminados (sin marca).', 'vitrine utensílios cozinha novidade', P, IMP, T('PRODUTOS QUE NINGUÉM CONHECIA', 540, 140))),
+("chegou a ter cerca", RM('shopping_aereo_noite', 'mp4', 'Shopping center iluminado de noche, plano aéreo (banco).', 'shopping center noite aéreo drone', P, IMP, T('280 LOJAS', 540, 180, col='#FFD23F'))),
+("filosofia assim, numa", RM('cafe_entrevista_mesa', 'mp4', 'Mesa con café y libreta de entrevista (sin personas identificables).', 'mesa café caderno entrevista', P, DES, T('A FILOSOFIA', 540, 170))),
+("salário de vendedor treinado", RM('vendedor_uniforme_loja', 'mp4', 'Vendedor de espaldas con uniforme en una tienda (sin cara).', 'vendedor uniforme loja costas', P, IMP, T('VENDEDOR TREINADO', 540, 170))),
+("o ano em 23", RM('placa_aluguel_reajuste', 'mp4', 'Manos con calculadora y contrato de alquiler, resaltando un porcentaje (banco).', 'calculadora contrato aluguel porcentagem', P, IMP, T('23,14%', 540, 190, col='#FF4F5E'))),
+("franquias em 2026", RM('franquia_fachada_generica', 'mp4', 'Fachada de una franquicia pequeña genérica en un shopping (sin logo legible).', 'franquia loja pequena shopping', P, IMP, T('182 FRANQUIAS?', 540, 170, col='#FFD23F'))),
+("70 milhões e meio", RM('notas_reais_contagem', 'mp4', 'Billetes de real siendo contados a mano (banco).', 'contando notas de real', P, IMP, T('R$ 70,5 MILHÕES', 540, 170))),
+("e pouco mais de 400", RM('escritorio_mesas_vazias', 'mp4', 'Oficina con escritorios vacíos (banco).', 'escritório mesas vazias', P, IMP, T('~400 FUNCIONÁRIOS', 540, 170, col='#FF4F5E'))),
+("415 milhões de reais", RM('grafico_barras_papel_queda', 'mp4', 'Gráfico de barras impreso, mano señalando la barra más baja (banco).', 'gráfico barras papel caindo', P, IMP, T('R$ 415 MILHÕES', 540, 170))),
+("garantias pessoais em", RM('caneta_assinatura_garantia', 'mp4', 'Primer plano de una firma en un contrato (banco).', 'assinatura contrato close', P, IMP, T('GARANTIAS PESSOAIS', 540, 160))),
+("decidir cada um desses", RM('balanca_justica', 'mp4', 'Balanza de la justicia sobre una mesa (banco).', 'balança da justiça mesa', P, IMP, T('A JUSTIÇA DECIDE', 540, 170))),
+("dizer o outro lado", RM('balanca_pesos', 'mp4', 'Balanza antigua equilibrándose (banco).', 'balança equilíbrio pesos', P, DES, T('O OUTRO LADO', 540, 170, col='#3DFFB0'))),
+("contra uma projeção de 182", RM('loja_franquia_vazia', 'mp4', 'Local comercial con vidriera vacía en un shopping (banco).', 'loja vazia vitrine shopping', P, IMP, T('11 CONTRA 182', 540, 180, col='#FF4F5E'))),
+("Eu leio tudo", RM('maos_digitando_celular', 'mp4', 'Manos escribiendo un comentario en el celular (pantalla genérica).', 'mãos digitando celular comentário', P, IMP, COM(.1), T('COMENTA AQUI', 540, 170, col='#FFD23F'))),
+("decidiu na televisão quem", RM('estudio_tv_cadeiras_vazias', 'mp4', 'Estudio de TV vacío con sillas (banco), sin logos.', 'estúdio tv cadeiras vazias', P, IMP, T('QUEM MERECIA INVESTIMENTO', 540, 150))),
+]
+
 END = 1079.0
 def plan():
     out = []; last = 0
@@ -468,6 +487,7 @@ def plan():
     return out
 def build():
     entries = plan(); shots = []; n = 0
+    import random as _r; global _TRR, _LASTTR; _TRR = _r.Random(77); _LASTTR = [-9]
     global MATERIAL; MATERIAL = []
     for i, (t0, ph, fn) in enumerate(entries):
         t1 = entries[i + 1][0] if i + 1 < len(entries) else END
@@ -479,7 +499,10 @@ def build():
             MATERIAL.append(dict(num=num, fname=f'{num}_{sp["key"]}.{sp["ext"]}', t0=t0, dur=t1 - t0, phrase=ph, **sp))
         else:
             sh = fn(t0, t1)
-            if not getattr(sh, 'trans', None) and not sh.flash and i % 3 == 1: sh.trans = 'whip'
+            if not getattr(sh, 'trans', None) and not sh.flash:
+                x = _TRR.random()
+                if x < .16 and _LASTTR[0] < i - 1: sh.trans = 'whip'; _LASTTR[0] = i
+                elif x < .24 and _LASTTR[0] < i - 1: sh.trans = 'glitch'; _LASTTR[0] = i
         sh.name = sh.name or ph; sh.anchor = ph
         if not getattr(sh, 'real', None):
             bright = float(sh.plate.mean()) > 110
