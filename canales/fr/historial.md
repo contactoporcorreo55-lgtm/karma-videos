@@ -70,3 +70,12 @@ Títulos: misma fórmula como máximo en 2 de cada 5 y nunca en dos videos segui
 
 - **Corrección anti-repetición (19-dic, tras la desmonetización del canal principal en español):** en Doritos se cambiaron 3 cosas para que no se repitan respecto de Dacia: Karma = mapa de EE. UU. que se pinta (antes cifra + cuenta atrás, igual que Dacia) · Verdict = título sobre tablero de bolsa con balanza (antes escenario con mascota, igual que Dacia) · pregunta para comentarios en pantalla con botón COMMENTER al ~45 % (antes solo al ~93 %, igual que Dacia; la del final se queda porque está en la narración). Sin cambios de tiempos: la pista de overlays y las tomas del editor siguen iguales.
 - **Pendiente de repetición (no se puede cambiar en edición):** frase de cierre versión 1 en los tres guiones; gancho de guion parecido al de Dacia (fecha + contraste + promesa); llamados a suscribirse en ~14/57/95 % (Dacia ~17/57/95 %) porque los dice la narración.
+
+## Revisión anti-repetición de títulos y descripciones (19-dic, guía «anti-desmonetización»)
+| Video | Título actual | Título propuesto | Estructura |
+|---|---|---|---|
+| McDonald's (16-dic) | Le KARMA rattrape (enfin) McDonald's… | Sin cambio | frase de karma |
+| Dacia (18-dic) | Le KARMA rattrape (enfin) Dacia… | De 11 563 € à 22 063 € : comment Dacia a trahi sa promesse | cifra |
+| Doritos (20-dic, sin publicar) | Le KARMA rattrape (enfin) Doritos… | Moins de chips, plus cher : l'erreur qui se retourne contre Doritos (alternativa: Pourquoi PepsiCo a dû baisser le prix des Doritos ?) | error concreto (alt.: pregunta) |
+| Gillette (siguiente) | — | Gillette vend moins de lames… mais plus cher | consecuencia |
+Descripciones nuevas escritas desde cero para los tres (aperturas: cifra / escena / prueba; listas: números / flechas / viñetas; orden de piezas distinto). Pendiente: el dueño decide y las cambia en YouTube Studio.
