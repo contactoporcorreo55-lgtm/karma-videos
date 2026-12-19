@@ -409,10 +409,6 @@ class RealFrame:
             for (x, y, dx, dy) in ((m, m, 1, 1), (W - m, m, -1, 1), (m, H - m, 1, -1), (W - m, H - m, -1, -1)):
                 cv2.line(t, (x, y), (x + dx * L_, y), (72, 52, 255, 255), 6, cv2.LINE_AA)
                 cv2.line(t, (x, y), (x, y + dy * L_), (72, 52, 255, 255), 6, cv2.LINE_AA)
-            # viñeta suave en los bordes para que el material se sienta "dentro" del canal
-            yy, xx = np.ogrid[:H, :W]; d = np.maximum(np.abs(xx - W / 2) / (W / 2), np.abs(yy - H / 2) / (H / 2))
-            v = np.clip((d - .82) / .18, 0, 1) ** 2 * 120
-            t[..., 3] = np.maximum(t[..., 3], v.astype(np.uint8))
             RealFrame._t = t
         self.tile = RealFrame._t
     def draw(self, fr, lt, d): blend(fr, self.tile, 0, 0, min(1, lt / .2))
