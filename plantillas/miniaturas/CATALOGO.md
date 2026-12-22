@@ -176,7 +176,14 @@ Posición: f = fila, n = número de izquierda a derecha.
 | ES Ya Les Tocó | KFC | 16-dic-2026 | (pendiente de clasificar: la hizo el dueño) | | |
 | ES Ya Les Tocó | McDonald's | 18-dic-2026 | (pendiente de clasificar: la hizo el dueño) | | |
 | ES Ya Les Tocó | Pizza Hut | 20-dic-2026 | (pendiente de clasificar: la hizo el dueño) | | |
-| DE Selbst Schuld | | | | | |
+| DE Selbst Schuld | Milka | 29-nov-2026 | E01 (papel + flechas + prueba roja) | flechas | KEINER ZAHLT MEHR |
+| DE Selbst Schuld | McDonald's | 1-dic-2026 | E01 (papel + flechas + prueba de precio 8,39 €) | flechas | KEINER ZAHLT DAS MEHR |
+| DE Selbst Schuld | Gillette | 5-dic-2026 | E01 + E10 (palabra tachada) | flechas | SIE ~~RASIEREN~~ ZOCKEN DICH AB |
+| DE Selbst Schuld | Nordsee | 10-dic-2026 | E01 (papel + flechas + precio 10,99 €) | flechas | REINE ABZOCKE |
+| DE Selbst Schuld | Porsche | 14-dic-2026 | E01 (papel + flechas + −91 %) | flechas | TOTAL GESCHEITERT |
+| DE Selbst Schuld | Toblerone | 17-dic-2026 | E01 (papel + flechas + prueba roja) | flechas | REINE ABZOCKE |
+| DE Selbst Schuld | Prime | 21-dic-2026 | E15 (etiqueta 20 £ tachada → 31p, fondo morado, flechas) | flechas + botella derramada con moho | VOM HYPE ZUM MÜLL |
+| DE Selbst Schuld | **Siguiente video** | — | **Excluidas: E15, E01** (últimos 4). E01 ya se usó 6 veces: no volver a usarla en un buen tiempo. Señal de caída distinta a flechas. Veredicto sin «REINE ___» ni «KEINER ZAHLT ___». | | |
 | FR Ils l'ont cherché | | | | | |
 
 Cada chat agrega aquí sus filas (solo filas nuevas; no borrar las de otros canales).
