@@ -79,3 +79,9 @@ Narración: se recortaron 9 fallas de la voz (6:47, 8:15, 9:51, 12:40, 12:59, 13
 
 ## Miniaturas (desde el 21-dic-2026)
 Antes de cualquier miniatura: leer plantillas/miniaturas/CATALOGO.md, excluir las estructuras de los últimos 4 videos del canal, cambiar señal de caída y fórmula de veredicto, y anotar la fila en la tabla de uso del catálogo. Las miniaturas de KFC, McDonald's y Pizza Hut las hizo el dueño: falta clasificarlas en la tabla.
+
+## Títulos elegidos (21-dic-2026)
+- Prime (martes 22): «A Prime de Logan Paul (por fin) le está llegando su KARMA…» — fórmula karma (primer video del canal). Miniatura propuesta: E19 «¿ESTAFA O MODA?».
+- Labubu (sábado 26): «Labubu causaba PELEAS… hoy vale menos que en la tienda» — contraste antes/ahora, sin "karma". Miniatura propuesta: E11 «−75 %».
+- Regla: escritura normal + UNA palabra emocional en mayúsculas; ≤60 caracteres. El siguiente título no puede usar ni la fórmula karma ni la de contraste.
+- Pendiente: el guion de Labubu cierra con «Esto fue Se Lo Buscaron…»; si la narración lo dice, cortar y grabar cierre propio antes del 26.
