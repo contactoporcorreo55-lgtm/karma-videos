@@ -75,3 +75,7 @@ Ficha de variación (distinta a KFC y McDonald's):
 11. Título: estructura fuera de la fórmula "A [Marca] (por fin) le está llegando su KARMA…" (usada en KFC y McD). Opciones entregadas al dueño: «[Marca] se lo buscó (y …)», contraste antes/ahora, el error concreto.
 Novedades v3 (referencia "Prime", solo el dinamismo): marco de marca + destello rojo al entrar en cada toma real, etiqueta de sección arriba a la izquierda, palabras eco en primeros planos, 18 cortes por minuto, sonido en cada etiqueta, tachado y transición.
 Narración: se recortaron 9 fallas de la voz (6:47, 8:15, 9:51, 12:40, 12:59, 13:10, 15:52, 18:13 y 18:27 aprox. del audio original) y una frase repetida ("un gigante dentro del gigante").
+
+
+## Miniaturas (desde el 21-dic-2026)
+Antes de cualquier miniatura: leer plantillas/miniaturas/CATALOGO.md, excluir las estructuras de los últimos 4 videos del canal, cambiar señal de caída y fórmula de veredicto, y anotar la fila en la tabla de uso del catálogo. Las miniaturas de KFC, McDonald's y Pizza Hut las hizo el dueño: falta clasificarlas en la tabla.

@@ -173,7 +173,9 @@ Posición: f = fila, n = número de izquierda a derecha.
 | PT Bem Feito | Garoto | 16-dic-2026 | E01 | flechas | SOBROU SÓ A CAIXA |
 | PT Bem Feito | Doritos | dic-2026 | E16 | luz partida + bolsa rasgada | PASSOU DO LIMITE |
 | PT Bem Feito | Polishop | 20-dic-2026 | (pendiente de anotar) | | |
-| ES Ya Les Tocó | | | | | |
+| ES Ya Les Tocó | KFC | 16-dic-2026 | (pendiente de clasificar: la hizo el dueño) | | |
+| ES Ya Les Tocó | McDonald's | 18-dic-2026 | (pendiente de clasificar: la hizo el dueño) | | |
+| ES Ya Les Tocó | Pizza Hut | 20-dic-2026 | (pendiente de clasificar: la hizo el dueño) | | |
 | DE Selbst Schuld | | | | | |
 | FR Ils l'ont cherché | | | | | |
 
