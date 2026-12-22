@@ -197,6 +197,8 @@ Posición: f = fila, n = número de izquierda a derecha.
 | ES Ya Les Tocó | KFC | 16-dic-2026 | (pendiente de clasificar: la hizo el dueño) | | |
 | ES Ya Les Tocó | McDonald's | 18-dic-2026 | (pendiente de clasificar: la hizo el dueño) | | |
 | ES Ya Les Tocó | Pizza Hut | 20-dic-2026 | (pendiente de clasificar: la hizo el dueño) | | |
+| ES Ya Les Tocó | Prime | 22-dic-2026 | E16 (luz partida dorado/rojo, sin flechas ni precio) | misma botella llena vs. arrugada y vacía con vapor | SE EVAPORÓ |
+| ES Ya Les Tocó | Labubu | 26-dic-2026 | E01 (la hizo el dueño) | flechas + etiqueta $27→$6 | YA NO VALEN |
 | DE Selbst Schuld | Milka | 29-nov-2026 | E01 (papel + flechas + prueba roja) | flechas | KEINER ZAHLT MEHR |
 | DE Selbst Schuld | McDonald's | 1-dic-2026 | E01 (papel + flechas + prueba de precio 8,39 €) | flechas | KEINER ZAHLT DAS MEHR |
 | DE Selbst Schuld | Gillette | 5-dic-2026 | E01 + E10 (palabra tachada) | flechas | SIE ~~RASIEREN~~ ZOCKEN DICH AB |
