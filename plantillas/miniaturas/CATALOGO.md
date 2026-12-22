@@ -148,7 +148,7 @@ Posición: f = fila, n = número de izquierda a derecha.
 - **Armado:** estudio oscuro con neblina; el producto de pie al centro, iluminado mitad con luz cálida/verde (éxito) y mitad hundiéndose en luz roja (crisis), rasgado del lado rojo con piezas cayendo congeladas en el aire; en una esquina, una mano con la prueba (terminal de pago, ticket, celular); veredicto arriba.
 - **Mensaje:** "pasó de éxito a abuso, y aquí está la prueba".
 - **Usar cuando:** el karma combina precio y calidad.
-- **Ya usada:** PT Doritos (dic-2026).
+- **Ya usada:** ninguna (la versión PT Doritos se cambió por E12).
 
 ### E17 · Emblema de metal roto sobre fuego
 - **Imagen modelo:** `estructuras/E17.jpg` (Jaguar "IRREVERSIBLE").
@@ -192,7 +192,7 @@ Posición: f = fila, n = número de izquierda a derecha.
 | Canal | Video | Fecha | Estructura | Señal de caída | Veredicto |
 |---|---|---|---|---|---|
 | PT Bem Feito | Garoto | 16-dic-2026 | E01 | flechas | SOBROU SÓ A CAIXA |
-| PT Bem Feito | Doritos | dic-2026 | E16 | luz partida + bolsa rasgada | PASSOU DO LIMITE |
+| PT Bem Feito | Doritos | dic-2026 | E12 | cartel de oferta + bolsa desgastada + flecha en zigzag | BAIXOU A CRISTA |
 | PT Bem Feito | Polishop | 20-dic-2026 | (pendiente de anotar) | | |
 | ES Ya Les Tocó | KFC | 16-dic-2026 | (pendiente de clasificar: la hizo el dueño) | | |
 | ES Ya Les Tocó | McDonald's | 18-dic-2026 | (pendiente de clasificar: la hizo el dueño) | | |
