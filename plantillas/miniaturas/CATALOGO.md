@@ -3,7 +3,7 @@
 **Para los 4 canales: ES Ya Les Tocó · DE Selbst Schuld · FR Ils l'ont cherché · PT Bem Feito.**
 Léelo antes de diseñar o pedir CUALQUIER miniatura. Creado el 21-dic-2026 a partir de 17 capturas de canales referentes del nicho.
 
-**Imágenes oficiales:** `estructuras/E01.jpg` … `E16.jpg` (una miniatura modelo por estructura) y `estructuras/00_TODAS_LAS_ESTRUCTURAS.jpg` (las 16 en una sola hoja con su nombre). **Usa solo esas.** Las capturas completas de `referencias/` (R01–R17) son el archivo de origen: no se mandan a nadie ni al generador de imágenes, porque confunden.
+**Imágenes oficiales:** `estructuras/E01.jpg` … `E19.jpg` (una miniatura modelo por estructura) y `estructuras/00_TODAS_LAS_ESTRUCTURAS.jpg` (las 19 en una sola hoja con su nombre). **Usa solo esas.** Las capturas completas de `referencias/` (R01–R17) son el archivo de origen: no se mandan a nadie ni al generador de imágenes, porque confunden.
 
 ---
 
@@ -32,7 +32,7 @@ Toda miniatura nuestra debe tener los 6, cambie la estructura que cambie:
 
 ---
 
-## 1. Las 16 estructuras
+## 1. Las 19 estructuras
 
 Cada ficha: dónde verla (captura y posición), cómo se arma, qué mensaje da, cuándo usarla y cómo hacerla nuestra.
 Posición: f = fila, n = número de izquierda a derecha.
@@ -60,14 +60,14 @@ Posición: f = fila, n = número de izquierda a derecha.
 - **Hacerla nuestra:** sticker con veredicto propio en el idioma del canal (no "RIP OFF"); trazo a mano con el color del canal.
 
 ### E04 · El logo tallado en piedra que se rompe
-- **Imagen modelo:** `estructuras/E04.jpg` y `estructuras/E04_ejemplo2_Jaguar.jpg` (emblema de metal agrietado sobre fuego) · **Otros ejemplos (solo para consulta):** R13 (GTA "NOBODY CARE", Uber "PURE GREED"), R02 f2 n1 (DAZN, placa rota).
+- **Imagen modelo:** `estructuras/E04.jpg` · **Otros ejemplos (solo para consulta):** R13 (GTA "NOBODY CARE", Uber "PURE GREED"), R02 f2 n1 (DAZN, placa rota).
 - **Armado:** el logo de la marca como una losa de piedra/placa gruesa, agrietada y desmoronándose; fondo oscuro con línea de gráfica roja y fuego/chispas abajo; veredicto blanco metálico arriba.
 - **Mensaje:** "el imperio se está desmoronando".
 - **Usar cuando:** la marca es más conocida por su logo que por un producto físico (apps, servicios, tecnología, bancos, telecom).
 - **Hacerla nuestra:** material distinto según el canal (piedra, concreto, metal oxidado, vidrio); fuego solo si el canal no lo usó en el video anterior.
 
 ### E05 · Veredicto con caja + flecha curva al producto (fondo humo)
-- **Imagen modelo:** `estructuras/E05.jpg` y `estructuras/E05_ejemplo2_Smirnoff.jpg` (pregunta en caja + flecha curva, producto con brillo y signos $) · **Otros ejemplos (solo para consulta):** R04 completo (Popeyes "BETRAYAL DIDN'T SELL", KFC "HOW TO KILL AN EMPIRE", McDonald's "THEY ARE TOO GREEDY").
+- **Imagen modelo:** `estructuras/E05.jpg` · **Otros ejemplos (solo para consulta):** R04 completo (Popeyes "BETRAYAL DIDN'T SELL", KFC "HOW TO KILL AN EMPIRE", McDonald's "THEY ARE TOO GREEDY").
 - **Armado:** fondo negro con humo rojo; texto blanco a la izquierda en 2–3 líneas, la palabra clave dentro de una caja roja; flecha blanca curva que apunta al producto a la derecha, sobre una roca/pedestal oscuro.
 - **Mensaje:** "esto es lo que pasó con ESTE producto".
 - **Usar cuando:** el veredicto es una frase (3–5 palabras) y el producto se ve bien "limpio".
@@ -88,7 +88,7 @@ Posición: f = fila, n = número de izquierda a derecha.
 - **Hacerla nuestra:** humo y color de luz del canal; prueba pequeña (precio) en una etiqueta.
 
 ### E08 · La tienda abandonada
-- **Imagen modelo:** `estructuras/E08.jpg` y `estructuras/E08_ejemplo2_SmileDirectClub.jpg` (edificio en llamas + flecha roja + veredicto entre comillas abajo) · **Otros ejemplos (solo para consulta):** R05 f1 n1 (CrossFit "FIN DEL JUEGO"), R05 f2 n2 (lululemon "SE DESCOSE"), R03 f1 n2 (flunch "À VENDRE 1€"), R01 f2 n1 (SmileDirectClub en llamas), R04/R07 (Buffalo Wild Wings).
+- **Imagen modelo:** `estructuras/E08.jpg` · **Otros ejemplos (solo para consulta):** R05 f1 n1 (CrossFit "FIN DEL JUEGO"), R05 f2 n2 (lululemon "SE DESCOSE"), R03 f1 n2 (flunch "À VENDRE 1€"), R01 f2 n1 (SmileDirectClub en llamas), R04/R07 (Buffalo Wild Wings).
 - **Armado:** la fachada de la tienda/sede con su letrero, deteriorada: vidrios rotos, maleza, polvo, cartel de "se vende/se renta" o etiqueta de precio colgando; veredicto arriba.
 - **Mensaje:** "ya nadie entra / cerraron".
 - **Usar cuando:** cadenas con tiendas físicas que cierran (retail, restaurantes, gimnasios).
@@ -116,7 +116,7 @@ Posición: f = fila, n = número de izquierda a derecha.
 - **Hacerla nuestra:** la cifra del guion, en el formato numérico del país (coma/punto, moneda).
 
 ### E12 · Cartel de oferta / sticker de tienda
-- **Imagen modelo:** `estructuras/E12.jpg` (= Milka; copia en `E12_ejemplo2_Milka.jpg`) · **Otros ejemplos (solo para consulta):** R02 f1 n2 (Milka "NUR NOCH IM ANGEBOT" + sticker "AKTION JETZT BILLIGER"), R02 f1 n1 (ZEISS, banda de periódico rasgado azul).
+- **Imagen modelo:** `estructuras/E12.jpg` · **Otros ejemplos (solo para consulta):** R02 f1 n2 (Milka "NUR NOCH IM ANGEBOT" + sticker "AKTION JETZT BILLIGER"), R02 f1 n1 (ZEISS, banda de periódico rasgado azul).
 - **Armado:** banda de papel rasgado de color en la parte superior con el veredicto; producto grande; sticker amarillo de oferta tipo supermercado pegado en diagonal.
 - **Mensaje:** "ya solo se vende en oferta / la marca perdió valor".
 - **Usar cuando:** la marca tuvo que bajar precios o vive de promociones.
@@ -149,6 +149,27 @@ Posición: f = fila, n = número de izquierda a derecha.
 - **Mensaje:** "pasó de éxito a abuso, y aquí está la prueba".
 - **Usar cuando:** el karma combina precio y calidad.
 - **Ya usada:** PT Doritos (dic-2026).
+
+### E17 · Emblema de metal roto sobre fuego
+- **Imagen modelo:** `estructuras/E17.jpg` (Jaguar "IRREVERSIBLE").
+- **Armado:** el emblema/mascota de la marca en 3D, cromado o metálico, agrietado; fondo papel cuadriculado con una gráfica roja de picos que cae y llamas grandes abajo; veredicto entre comillas, negro, arriba (como una cita).
+- **Mensaje:** "el símbolo de la marca se está quemando, y no tiene vuelta".
+- **Usar cuando:** la marca tiene un emblema icónico (autos, lujo, moda) y el error fue un cambio de imagen o una decisión de dirección.
+- **Hacerla nuestra:** material y fuego con la paleta del canal; veredicto propio entre comillas, que sea algo dicho en el guion (cita real atribuida) o un veredicto corto.
+
+### E18 · Edificio en llamas + veredicto entre comillas abajo
+- **Imagen modelo:** `estructuras/E18.jpg` (SmileDirectClub "WE GIVE UP").
+- **Armado:** la sede o tienda con su letrero gigante, en llamas y con humo; una flecha roja enorme que baja en diagonal de izquierda a derecha cruzando la fachada; el veredicto entre comillas en blanco, ABAJO (no arriba).
+- **Mensaje:** "se acabó: la empresa misma se rindió".
+- **Usar cuando:** quiebra, cierre total o la empresa anunció que se retira.
+- **Hacerla nuestra:** la frase entre comillas debe ser real y del guion; flecha y fuego con la paleta del canal.
+
+### E19 · Pregunta en caja + producto brillante
+- **Imagen modelo:** `estructuras/E19.jpg` (Smirnoff "¿ESTO ES ILEGAL?").
+- **Armado:** fondo negro con resplandor rojo; el producto perfecto y brillante a la derecha (gotas, luz de estudio); a la izquierda una pregunta en blanco con la palabra clave dentro de una caja roja; flecha blanca curva hacia el producto; signos de dinero dorados flotando.
+- **Mensaje:** "algo raro hay detrás de este producto" (curiosidad, no caída).
+- **Usar cuando:** el gancho es una pregunta o una polémica (engaño, ingrediente, truco de precio).
+- **Hacerla nuestra:** pregunta propia en el idioma del canal; sin signos de dinero si el canal ya los usó.
 
 **Prohibida para nosotros:** la estructura de **rostro del fundador/CEO en primer plano** (R01 f2 n2 Oracle, R02 f1 n3 Würth, R17 f1 n2 Buffett). Es contra la regla del canal (personas reales). Si una historia depende de una persona, usar silueta o un objeto que la represente (silla vacía, corona caída).
 
