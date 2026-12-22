@@ -60,14 +60,14 @@ Posición: f = fila, n = número de izquierda a derecha.
 - **Hacerla nuestra:** sticker con veredicto propio en el idioma del canal (no "RIP OFF"); trazo a mano con el color del canal.
 
 ### E04 · El logo tallado en piedra que se rompe
-- **Imagen modelo:** `estructuras/E04.jpg` · **Otros ejemplos (solo para consulta):** R13 (GTA "NOBODY CARE", Uber "PURE GREED"), R02 f2 n1 (DAZN, placa rota).
+- **Imagen modelo:** `estructuras/E04.jpg` y `estructuras/E04_ejemplo2_Jaguar.jpg` (emblema de metal agrietado sobre fuego) · **Otros ejemplos (solo para consulta):** R13 (GTA "NOBODY CARE", Uber "PURE GREED"), R02 f2 n1 (DAZN, placa rota).
 - **Armado:** el logo de la marca como una losa de piedra/placa gruesa, agrietada y desmoronándose; fondo oscuro con línea de gráfica roja y fuego/chispas abajo; veredicto blanco metálico arriba.
 - **Mensaje:** "el imperio se está desmoronando".
 - **Usar cuando:** la marca es más conocida por su logo que por un producto físico (apps, servicios, tecnología, bancos, telecom).
 - **Hacerla nuestra:** material distinto según el canal (piedra, concreto, metal oxidado, vidrio); fuego solo si el canal no lo usó en el video anterior.
 
 ### E05 · Veredicto con caja + flecha curva al producto (fondo humo)
-- **Imagen modelo:** `estructuras/E05.jpg` · **Otros ejemplos (solo para consulta):** R04 completo (Popeyes "BETRAYAL DIDN'T SELL", KFC "HOW TO KILL AN EMPIRE", McDonald's "THEY ARE TOO GREEDY").
+- **Imagen modelo:** `estructuras/E05.jpg` y `estructuras/E05_ejemplo2_Smirnoff.jpg` (pregunta en caja + flecha curva, producto con brillo y signos $) · **Otros ejemplos (solo para consulta):** R04 completo (Popeyes "BETRAYAL DIDN'T SELL", KFC "HOW TO KILL AN EMPIRE", McDonald's "THEY ARE TOO GREEDY").
 - **Armado:** fondo negro con humo rojo; texto blanco a la izquierda en 2–3 líneas, la palabra clave dentro de una caja roja; flecha blanca curva que apunta al producto a la derecha, sobre una roca/pedestal oscuro.
 - **Mensaje:** "esto es lo que pasó con ESTE producto".
 - **Usar cuando:** el veredicto es una frase (3–5 palabras) y el producto se ve bien "limpio".
@@ -88,7 +88,7 @@ Posición: f = fila, n = número de izquierda a derecha.
 - **Hacerla nuestra:** humo y color de luz del canal; prueba pequeña (precio) en una etiqueta.
 
 ### E08 · La tienda abandonada
-- **Imagen modelo:** `estructuras/E08.jpg` · **Otros ejemplos (solo para consulta):** R05 f1 n1 (CrossFit "FIN DEL JUEGO"), R05 f2 n2 (lululemon "SE DESCOSE"), R03 f1 n2 (flunch "À VENDRE 1€"), R01 f2 n1 (SmileDirectClub en llamas), R04/R07 (Buffalo Wild Wings).
+- **Imagen modelo:** `estructuras/E08.jpg` y `estructuras/E08_ejemplo2_SmileDirectClub.jpg` (edificio en llamas + flecha roja + veredicto entre comillas abajo) · **Otros ejemplos (solo para consulta):** R05 f1 n1 (CrossFit "FIN DEL JUEGO"), R05 f2 n2 (lululemon "SE DESCOSE"), R03 f1 n2 (flunch "À VENDRE 1€"), R01 f2 n1 (SmileDirectClub en llamas), R04/R07 (Buffalo Wild Wings).
 - **Armado:** la fachada de la tienda/sede con su letrero, deteriorada: vidrios rotos, maleza, polvo, cartel de "se vende/se renta" o etiqueta de precio colgando; veredicto arriba.
 - **Mensaje:** "ya nadie entra / cerraron".
 - **Usar cuando:** cadenas con tiendas físicas que cierran (retail, restaurantes, gimnasios).
@@ -116,7 +116,7 @@ Posición: f = fila, n = número de izquierda a derecha.
 - **Hacerla nuestra:** la cifra del guion, en el formato numérico del país (coma/punto, moneda).
 
 ### E12 · Cartel de oferta / sticker de tienda
-- **Imagen modelo:** `estructuras/E12.jpg` · **Otros ejemplos (solo para consulta):** R02 f1 n2 (Milka "NUR NOCH IM ANGEBOT" + sticker "AKTION JETZT BILLIGER"), R02 f1 n1 (ZEISS, banda de periódico rasgado azul).
+- **Imagen modelo:** `estructuras/E12.jpg` (= Milka; copia en `E12_ejemplo2_Milka.jpg`) · **Otros ejemplos (solo para consulta):** R02 f1 n2 (Milka "NUR NOCH IM ANGEBOT" + sticker "AKTION JETZT BILLIGER"), R02 f1 n1 (ZEISS, banda de periódico rasgado azul).
 - **Armado:** banda de papel rasgado de color en la parte superior con el veredicto; producto grande; sticker amarillo de oferta tipo supermercado pegado en diagonal.
 - **Mensaje:** "ya solo se vende en oferta / la marca perdió valor".
 - **Usar cuando:** la marca tuvo que bajar precios o vive de promociones.
