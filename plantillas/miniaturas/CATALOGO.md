@@ -208,8 +208,8 @@ Posición: f = fila, n = número de izquierda a derecha.
 | DE Selbst Schuld | Prime | 21-dic-2026 | E15 (etiqueta 20 £ tachada → 31p, fondo morado, flechas) | flechas + botella derramada con moho | VOM HYPE ZUM MÜLL |
 | DE Selbst Schuld | **Siguiente video** | — | **Excluidas: E15, E01** (últimos 4). E01 ya se usó 6 veces: no volver a usarla en un buen tiempo. Señal de caída distinta a flechas. Veredicto sin «REINE ___» ni «KEINER ZAHLT ___». | | |
 | FR Ils l'ont cherché | McDonald's | 16-dic-2026 | E01 (papel crema con cuadrícula azul + flechas verde/frambuesa + Big Mac aplastado y frío + etiqueta 6,90 €) | flechas | PLUS LES MOYENS |
-| FR Ils l'ont cherché | Dacia | 18-dic-2026 | (sin miniatura todavía) | | |
+| FR Ils l'ont cherché | Dacia | 18-dic-2026 | E08 (concesionario Dacia abandonado sobre papel, SIN flechas, Sandero olvidado, sticker −24 %) | lugar abandonado (letrero caído, vidrios rotos, FERMÉ) | ILS SONT PARTIS |
 | FR Ils l'ont cherché | Doritos | 20-dic-2026 | (sin miniatura todavía) | | |
-| FR Ils l'ont cherché | **Siguiente video (Gillette)** | — | Excluida: E01 (McDonald's). Propuestas: Dacia E13, Doritos E12. Karma = precio por cuchilla → candidatas E15, E19 o E02. No usar el juego de palabras alemán de Gillette (E10 «RASIEREN»): si se usa E10, juego de palabras propio en francés. | señal distinta a la del video anterior | fórmula distinta a la de los últimos 2 |
+| FR Ils l'ont cherché | **Siguiente video (Gillette)** | — | Excluidas: E01 (McDonald's), E08 (Dacia). Doritos: cambiar también el fondo (no papel + texto negro por 3.ª vez seguida): E12 o E07. Karma = precio por cuchilla → candidatas E15, E19 o E02. No usar el juego de palabras alemán de Gillette (E10 «RASIEREN»): si se usa E10, juego de palabras propio en francés. | señal distinta a la del video anterior | fórmula distinta a la de los últimos 2 |
 
 Cada chat agrega aquí sus filas (solo filas nuevas; no borrar las de otros canales).
